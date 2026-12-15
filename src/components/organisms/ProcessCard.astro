@@ -1,0 +1,25 @@
+---
+// Figma: Process card (Step = 1..4)
+const steps = [
+  ['Tìm hiểu và nghiên cứu', 'Để phác thảo ra được một giao diện (UI) có đầy đủ cơ sở thông tin, trước tiên mình cần phải hiểu được sản phẩm mình làm phục vụ điều gì.'],
+  ['Định hình phong cách thiết kế', 'Với mỗi sản phẩm sẽ có mỗi chân dung người dùng cần tiếp cận đến chính xác. Vì vậy, việc lựa chọn ngôn ngữ thiết kế phù hợp là một bước đệm để thành công.'],
+  ['Xây dựng hệ thống thư viện thiết kế', 'Màu sắc, kiểu chữ và component được gom về một thư viện chung, giúp giao diện nhất quán và dễ mở rộng về sau.'],
+  ['Bàn giao, bảo hành và thử nghiệm người dùng', 'Bàn giao kèm tài liệu rõ ràng, đồng hành cùng dev khi triển khai và thử nghiệm với người dùng thật để tiếp tục cải thiện, cải tiến sản phẩm.'],
+];
+---
+<div class="process" data-steps={JSON.stringify(steps)}>
+  <div class="txt"><h3 id="p-title">{steps[3][0]}</h3><p id="p-desc">{steps[3][1]}</p>
+    <div class="steps" role="tablist" aria-label="Các bước trong quy trình">{steps.map((_, i) => <button role="tab" data-step={i} aria-selected={i === 3}>{i + 1}</button>)}</div>
+  </div>
+  <img id="p-img" src="/img/step4.svg" alt="" width="384" height="314" />
+</div>
+<script>
+const el = document.querySelector('.process') as HTMLElement;
+const S = JSON.parse(el.dataset.steps!);
+el.querySelectorAll<HTMLButtonElement>('.steps button').forEach((b) => (b.onclick = () => {
+  const i = +b.dataset.step!;
+  document.getElementById('p-title')!.textContent = S[i][0]; document.getElementById('p-desc')!.textContent = S[i][1];
+  (document.getElementById('p-img') as HTMLImageElement).src = `/img/step${i + 1}.svg`;
+  el.querySelectorAll('.steps button').forEach((x, k) => x.setAttribute('aria-selected', String(k === i)));
+}));
+</script>

@@ -1,0 +1,29 @@
+---
+// Trang tổng quan dự án: tab lọc, 2 thẻ nổi bật, lưới thẻ, phân trang (10 dự án mỗi trang)
+import Breadcrumb from '../molecules/Breadcrumb.astro';
+import ProjectCard from '../molecules/ProjectCard.astro';
+import Pagination from '../molecules/Pagination.astro';
+import EmptyState from '../molecules/EmptyState.astro';
+import Button from '../atoms/Button.astro';
+import { CATEGORIES, PAGE_SIZE, type Category, type Project } from '../../lib/types';
+interface Props { all: Project[]; page: number; cat?: Category }
+const { all, page, cat } = Astro.props;
+const list = cat ? all.filter((p) => p.category === cat) : all;
+const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+const start = (page - 1) * PAGE_SIZE;
+const items = list.slice(start, start + PAGE_SIZE);
+const feat = page === 1 && !cat ? items.slice(0, 2) : [];
+const rest = items.slice(feat.length);
+const base = cat ? `/du-an/loai/${cat}` : '/du-an';
+const hrefFor = (n: number) => (n === 1 ? base : cat ? `${base}/${n}` : `/du-an/trang/${n}`);
+---
+<section class="pad" style="padding-top:clamp(20px,3vw,56px)"><div class="wrap">
+  <div class="page-head"><Breadcrumb items={[{ label: 'Trang chủ', href: '/' }, { label: 'Dự án' }]} /><h1>Tất cả dự án</h1><p class="sub">Toàn bộ sản phẩm mình đã thiết kế, sắp xếp từ mới nhất.</p></div>
+  <div class="toolbar">
+    <nav class="tabs" aria-label="Lọc theo loại"><a href="/du-an" aria-current={!cat ? 'page' : undefined}>Tất cả</a>{CATEGORIES.map((c) => <a href={`/du-an/loai/${c.key}`} aria-current={cat === c.key ? 'page' : undefined}>{c.label}</a>)}</nav>
+    {list.length > 0 && <span>Hiển thị {start + 1} – {start + items.length} trong {list.length} dự án</span>}
+  </div>
+  {feat.length > 0 && <div class="feat">{feat.map((p) => <ProjectCard project={p} featured />)}</div>}
+  <div class="grid">{rest.map((p) => <ProjectCard project={p} />)}{list.length === 0 && <EmptyState><Button href="/du-an">Xem tất cả dự án</Button></EmptyState>}</div>
+  <Pagination page={page} pages={pages} hrefFor={hrefFor} />
+</div></section>

@@ -1,0 +1,16 @@
+---
+// Figma: Project card (Size = Large | Compact theo màn hình) và Project card / Featured
+import Chip from '../atoms/Chip.astro';
+import Icon from '../atoms/Icon.astro';
+import { catLabel, type Project } from '../../lib/types';
+import { sized } from '../../lib/sanity';
+interface Props { project: Project; featured?: boolean }
+const { project: p, featured = false } = Astro.props;
+---
+<a class:list={['card', { featured }]} href={`/du-an/${p.slug}`} data-cat={p.category}>
+  <div class="pic">{p.cover && <img src={sized(p.cover, featured ? 1400 : 700)} alt="" loading="lazy" />}</div>
+  <div class="chips">{featured && <Chip brand>Nổi bật</Chip>}<Chip>{catLabel(p.category)}</Chip>{(p.tags ?? []).slice(0, 2).map((t) => <Chip>{t}</Chip>)}</div>
+  <h3>{p.title}</h3>
+  <p>{p.summary}</p>
+  <div class="store"><span>{p.status}</span>{featured ? <span class="go">Xem chi tiết <Icon name="arrow" /></span> : p.category === 'mobile' && <Icon name="apple" />}</div>
+</a>

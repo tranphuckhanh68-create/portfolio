@@ -1,0 +1,6 @@
+---
+// Figma: Quote
+interface Props { text: string; by?: string }
+const { text, by } = Astro.props;
+---
+<blockquote class="quote"><p>“{text}”</p>{by && <span>{by}</span>}</blockquote>

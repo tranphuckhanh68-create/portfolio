@@ -1,0 +1,21 @@
+---
+// Figma: Footer (Device = Desktop | Mobile)
+import Logo from '../atoms/Logo.astro';
+import LanguageSwitch from '../atoms/LanguageSwitch.astro';
+import { CATEGORIES } from '../../lib/types';
+---
+<footer id="lien-he">
+  <div class="decor"><span class="tag r">[ FOOTER ]</span></div>
+  <div class="wrap"><div class="fcard">
+    <div class="ftop">
+      <div class="fbrand"><Logo /><p>Product Designer. Thiết kế sản phẩm số để được dùng mỗi ngày.</p></div>
+      <div class="fcols">
+        <div><h4>Điều hướng</h4><a href="/">Trang chủ</a><a href="/du-an">Dự án</a><a href="/#tieu-su">Tiểu sử</a><a href="/#kinh-nghiem">Kinh nghiệm</a></div>
+        <div><h4>Dự án</h4>{CATEGORIES.map((c) => <a href={`/du-an/loai/${c.key}`}>{c.label}</a>)}</div>
+        <div><h4>Liên hệ</h4><a href="#lien-he">Gửi một email</a><a href="/#kinh-nghiem">Sơ yếu lý lịch</a></div>
+        <div><h4>Mạng xã hội</h4><div class="soc"><a href="#lien-he" aria-label="LinkedIn">in</a><a href="#lien-he" aria-label="Behance">Bē</a><a href="#lien-he" aria-label="Dribbble">Dr</a></div></div>
+      </div>
+    </div>
+    <div class="fbot"><span>© {new Date().getFullYear()} Trần Phúc Khánh. Thiết kế và xây dựng bởi mình.</span><LanguageSwitch /></div>
+  </div></div>
+</footer>

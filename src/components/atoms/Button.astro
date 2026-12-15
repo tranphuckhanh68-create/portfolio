@@ -1,0 +1,7 @@
+---
+// Figma: Button (Type = Black | Brand; trạng thái Hover/Pressed nằm trong CSS)
+interface Props { href?: string; type?: 'black' | 'brand'; class?: string; id?: string }
+const { href, type = 'black', class: cls = '', id } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+<Tag class={`btn ${type} ${cls}`} href={href} id={id}><slot /></Tag>

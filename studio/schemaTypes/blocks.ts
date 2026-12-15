@@ -1,0 +1,34 @@
+import { defineArrayMember, defineField, defineType } from 'sanity';
+
+// Một ảnh kèm mô tả và chú thích, dùng lại trong các khối bên dưới
+const shotFields = [
+  defineField({ name: 'image', title: 'Ảnh', type: 'image', options: { hotspot: true }, validation: (r) => r.required() }),
+  defineField({ name: 'alt', title: 'Mô tả ảnh (cho người dùng trình đọc màn hình)', type: 'string' }),
+  defineField({ name: 'caption', title: 'Chú thích dưới ảnh', type: 'string' }),
+];
+const shot = defineArrayMember({ type: 'object', name: 'shot', title: 'Ảnh', fields: shotFields, preview: { select: { title: 'caption', media: 'image' } } });
+
+export const sectionBlock = defineType({
+  name: 'sectionBlock', title: 'Phần mới (tiêu đề + đoạn văn)', type: 'object',
+  fields: [
+    defineField({ name: 'title', title: 'Tiêu đề phần', type: 'string', description: 'Hiện trong mục lục, ví dụ: Bối cảnh, Vấn đề, Giải pháp', validation: (r) => r.required() }),
+    defineField({ name: 'text', title: 'Nội dung', type: 'text', rows: 6, description: 'Xuống dòng hai lần để tách đoạn' }),
+  ],
+  preview: { select: { title: 'title', subtitle: 'text' } },
+});
+export const imageBlock = defineType({ name: 'imageBlock', title: 'Một ảnh lớn', type: 'object', fields: shotFields, preview: { select: { title: 'caption', media: 'image' }, prepare: (v) => ({ ...v, title: v.title || 'Ảnh lớn' }) } });
+export const pairBlock = defineType({
+  name: 'pairBlock', title: 'Hai ảnh cạnh nhau (trước / sau)', type: 'object',
+  fields: [defineField({ name: 'items', title: 'Ảnh', type: 'array', of: [shot], validation: (r) => r.length(2) })],
+  preview: { prepare: () => ({ title: 'Hai ảnh cạnh nhau' }) },
+});
+export const galleryBlock = defineType({
+  name: 'galleryBlock', title: 'Bộ ảnh màn hình (dọc)', type: 'object',
+  fields: [defineField({ name: 'items', title: 'Ảnh', type: 'array', of: [shot], validation: (r) => r.min(2).max(6) })],
+  preview: { select: { items: 'items' }, prepare: ({ items }) => ({ title: `Bộ ảnh (${items?.length ?? 0})` }) },
+});
+export const quoteBlock = defineType({
+  name: 'quoteBlock', title: 'Trích dẫn', type: 'object',
+  fields: [defineField({ name: 'text', title: 'Câu trích', type: 'text', rows: 3, validation: (r) => r.required() }), defineField({ name: 'by', title: 'Của ai', type: 'string' })],
+  preview: { select: { title: 'text', subtitle: 'by' } },
+});

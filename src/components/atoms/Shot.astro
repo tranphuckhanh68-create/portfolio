@@ -1,0 +1,7 @@
+---
+// Ô ảnh: có ảnh thì hiện ảnh, chưa có thì hiện ô giữ chỗ
+import { sized } from '../../lib/sanity';
+interface Props { src?: string; alt?: string; caption?: string; width?: number; label?: string }
+const { src, alt = '', caption, width = 1200, label = 'ẢNH' } = Astro.props;
+---
+<figure><div class="shot">{src ? <img src={sized(src, width)} alt={alt} loading="lazy" /> : <span class="ph">[ {label} ]</span>}</div>{caption && <figcaption>{caption}</figcaption>}</figure>

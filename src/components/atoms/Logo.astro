@@ -1,0 +1,7 @@
+---
+// Figma: Logo mark
+interface Props { href?: string }
+const { href } = Astro.props;
+const Tag = href ? 'a' : 'span';
+---
+<Tag class="logo" href={href} data-svg="/img/logo.svg" aria-label={href ? 'Trang chủ' : undefined}></Tag>

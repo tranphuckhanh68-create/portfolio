@@ -1,0 +1,6 @@
+---
+// Figma: Breadcrumb
+interface Props { items: { label: string; href?: string }[] }
+const { items } = Astro.props;
+---
+<nav class="crumb" aria-label="Đường dẫn">{items.map((it, i) => <>{i > 0 && <i>/</i>}{it.href ? <a href={it.href}>{it.label}</a> : <b>{it.label}</b>}</>)}</nav>

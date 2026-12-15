@@ -1,0 +1,6 @@
+---
+// Figma: Chip
+interface Props { brand?: boolean }
+const { brand = false } = Astro.props;
+---
+<span class:list={['chip', { brand }]}><slot /></span>

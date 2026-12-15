@@ -1,0 +1,21 @@
+---
+// Figma: Nav bar (desktop) + Nav bar / Mobile (Menu = Closed | Open)
+import Logo from '../atoms/Logo.astro';
+import Button from '../atoms/Button.astro';
+import LanguageSwitch from '../atoms/LanguageSwitch.astro';
+interface Props { active?: 'home' | 'projects' }
+const { active = 'home' } = Astro.props;
+const links = [
+  { href: '/', label: 'Trang chủ', key: 'home' }, { href: '/du-an', label: 'Dự án', key: 'projects' },
+  { href: '/#tieu-su', label: 'Tiểu sử' }, { href: '/#kinh-nghiem', label: 'Kinh nghiệm' }, { href: '#lien-he', label: 'Liên hệ' },
+];
+---
+<header>
+  <div class="wrap nav">
+    <div class="nav-left"><Logo href="/" /><nav class="links" aria-label="Điều hướng chính">{links.map((l) => <a href={l.href} class:list={{ on: l.key === active }}>{l.label}</a>)}</nav></div>
+    <div class="nav-right"><LanguageSwitch /><Button href="#lien-he">Gửi một email</Button>
+      <button class="burger" aria-label="Mở menu" aria-expanded="false"><svg width="20" height="20" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round"><path class="b1" d="M3 6h14M3 10h14M3 14h14" /></svg></button>
+    </div>
+  </div>
+  <div class="menu" id="menu"><div>{links.map((l) => <a class="item" href={l.href}>{l.label}<span>›</span></a>)}</div><Button href="#lien-he">Gửi một email</Button></div>
+</header>
