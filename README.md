@@ -59,7 +59,7 @@ Trang tổng quan hiện 10 dự án mỗi trang và tự thêm trang khi vượ
 
 ## Đưa lên mạng
 
-1. **Studio:** đã đưa lên https://tranphuckhanh-portfolio.sanity.studio. Khi sửa mẫu nhập liệu, vào `studio` chạy `npx sanity login` rồi `npm run deploy` để cập nhật.
+1. **Studio:** đã đưa lên https://hanhthikve.sanity.studio. Khi sửa mẫu nhập liệu, vào `studio` chạy `npx sanity login` rồi `npm run deploy` để cập nhật.
 2. **Trang web:** đưa thư mục `portfolio` lên một repo GitHub, kết nối repo với Netlify (hoặc Cloudflare Pages, Vercel). Lệnh build `npm run build`, thư mục xuất `dist`. Khai báo hai biến môi trường `SANITY_PROJECT_ID` và `SANITY_DATASET`.
 3. **Tự cập nhật khi đăng bài:** trang là trang tĩnh, nên cần build lại sau mỗi lần Publish. Tạo một *build hook* ở nơi lưu trữ, rồi vào sanity.io/manage → API → Webhooks, dán địa chỉ hook đó. Từ đó mỗi lần Publish, trang tự build lại sau khoảng một phút.
 
