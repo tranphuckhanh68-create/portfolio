@@ -1,0 +1,216 @@
+/* Nền trang trí: lưới, dấu cộng, chấm, nhãn */
+.under-nav {
+  margin-top: calc(var(--nav)*-1);
+  padding-top: var(--nav)!important;
+}
+
+.decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.decor::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--n300);
+}
+
+.decor.bare::before {
+  display: none;
+}
+
+.gut {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--pad);
+  background: linear-gradient(90deg, transparent calc(50% - .5px), var(--n300) calc(50% - .5px), var(--n300) calc(50% + .5px), transparent calc(50% + .5px)), repeating-linear-gradient(180deg, transparent 0 179px, var(--n300) 179px 180px);
+}
+
+.gut.l {
+  left: 0;
+  border-right: 1px solid var(--n300);
+}
+
+.gut.r {
+  right: 0;
+  border-left: 1px solid var(--n300);
+}
+
+/* dấu cộng ở góc và các cụm chấm */
+.orn {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--pad) + 8px);
+}
+
+.orn::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  width: 16px;
+  height: 16px;
+  background: linear-gradient(var(--brand), var(--brand)) center/100% 1px no-repeat, linear-gradient(var(--brand), var(--brand)) center/1px 100% no-repeat;
+}
+
+.orn.l {
+  left: 0;
+}
+
+.orn.l::before {
+  right: 0;
+}
+
+.orn.r {
+  right: 0;
+}
+
+.orn.r::before {
+  left: 0;
+}
+
+.orn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.orn.l::after {
+  background: url(/img/dots-a.svg) right 32px top 200px no-repeat, url(/img/dots-c.svg) left 22px top 560px no-repeat;
+}
+
+.orn.r::after {
+  background: url(/img/dots-b.svg) right 34px top 380px no-repeat, url(/img/dots-a.svg) left 26px top 740px no-repeat;
+}
+
+.bare .orn {
+  display: none;
+}
+
+.tag {
+  position: absolute;
+  top: 18px;
+  font: 11px "JetBrains Mono", monospace;
+  color: var(--n600);
+  letter-spacing: .06em;
+}
+
+.tag.l {
+  left: 24px;
+}
+
+.tag.r {
+  right: 24px;
+}
+
+.mb {
+  display: none!important;
+}
+
+@media (min-width: 901px) and (max-width: 1439px) {
+  .gut {
+    background: none;
+  }
+
+  .orn::after,
+  .tag {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .mb {
+    display: block!important;
+  }
+
+  .dt {
+    display: none!important;
+  }
+
+  .gut {
+    width: 10px;
+    background: none;
+  }
+
+  .orn {
+    width: 18px;
+  }
+
+  .orn::before {
+    top: -7px;
+    width: 14px;
+    height: 14px;
+  }
+
+  .orn.l::before {
+    right: auto;
+    left: 3px;
+  }
+
+  .orn.r::before {
+    left: auto;
+    right: 3px;
+  }
+
+  .bare::before,
+  .bare .orn {
+    display: block;
+  }
+
+  .orn.l::after {
+    background: url(/img/margin.svg) 0 260px repeat-y;
+  }
+
+  .orn.r::after {
+    background: url(/img/margin-r.svg) 0 420px repeat-y;
+  }
+
+  .tag {
+    top: 12px;
+    font-size: 10px;
+  }
+
+  .tag.l {
+    left: 20px;
+  }
+
+  .tag.r {
+    right: 20px;
+  }
+
+  /* ánh cam nhạt và lưới mờ ở đầu trang */
+  .decor.first {
+    background: linear-gradient(#fff0e5, #fff 440px);
+  }
+
+  .decor.first::before {
+    top: 68px;
+  }
+
+  .decor.first .orn::before {
+    top: 61px;
+  }
+
+  .decor.first::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 440px;
+    background: linear-gradient(90deg, transparent calc(35% - .5px), #f3e6dc calc(35% - .5px) calc(35% + .5px), transparent calc(35% + .5px) calc(65% - .5px), #f3e6dc calc(65% - .5px) calc(65% + .5px), transparent calc(65% + .5px)), repeating-linear-gradient(180deg, transparent 0 116px, #f3e6dc 116px 117px);
+    background-position: 0 0, 0 68px;
+    mask-image: linear-gradient(#000, transparent);
+  }
+
+  footer .decor {
+    display: none;
+  }
+}

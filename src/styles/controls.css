@@ -1,0 +1,60 @@
+/* Nút và chip */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  padding: 0 24px;
+  border-radius: 16px;
+  font-weight: 600;
+  font-size: 16px;
+  transition: background .15s, transform .1s;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: scale(.98);
+}
+
+.btn.black {
+  background: var(--ink);
+  color: #fff;
+}
+
+.btn.black:hover {
+  background: var(--n900);
+}
+
+.btn.black:active {
+  background: var(--n800);
+}
+
+.btn.brand {
+  background: var(--brand);
+  color: var(--ink);
+}
+
+.btn.brand:hover {
+  background: var(--brand7);
+}
+
+.btn.brand:active {
+  background: var(--brand8);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--n300);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.chip.dark {
+  background: var(--ink);
+  color: #fff;
+}

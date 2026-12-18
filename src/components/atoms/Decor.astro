@@ -1,0 +1,11 @@
+---
+// Figma: nền trang trí. Màn lớn: lưới hai bên, dấu cộng, chấm và nhãn. Mobile: đường biên, dấu cộng, chấm, nhãn.
+// n/tag: nhãn trên màn lớn; mn/mtag: nhãn riêng cho mobile khi số thứ tự khác nhau
+interface Props { n?: string; tag?: string; mn?: string; mtag?: string; first?: boolean }
+const { n, tag, mn = n, mtag = tag, first = false } = Astro.props;
+---
+<div class:list={['decor', { first, bare: !n && !first }]} aria-hidden="true">
+  <i class="gut l"></i><i class="gut r"></i><i class="orn l"></i><i class="orn r"></i>
+  {n && <span class="tag l dt">[ {n} ]</span>}{tag && <span class="tag r dt">[ {tag} ]</span>}
+  {mn && !first && <span class="tag l mb">[ {mn} ]</span>}{mtag && !first && <span class="tag r mb">[ {mtag} ]</span>}
+</div>

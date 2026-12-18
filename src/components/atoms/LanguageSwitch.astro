@@ -1,4 +1,17 @@
 ---
-// Figma: Language switch (chưa có bản tiếng Anh, nút chỉ đổi trạng thái)
+// Figma: Language switch. Mặc định: mở cùng trang ở ngôn ngữ kia. cv: chỉ đổi ngôn ngữ của CV trong popup.
+import { pathIn, useI18n } from '../../i18n';
+interface Props { cv?: boolean }
+const { cv = false } = Astro.props;
+const { lang, t } = useI18n(Astro.url);
+const path = Astro.url.pathname;
 ---
-<div class="lang" role="group" aria-label="Ngôn ngữ"><button aria-pressed="true">VN</button><button aria-pressed="false">ENG</button></div>
+<div class="lang" role="group" aria-label={cv ? t('Ngôn ngữ CV') : t('Ngôn ngữ')}>
+  {cv ? <>
+    <button type="button" data-lang="vn" aria-pressed={lang === 'vi' ? 'true' : 'false'}>VN</button>
+    <button type="button" data-lang="en" aria-pressed={lang === 'en' ? 'true' : 'false'}>ENG</button>
+  </> : <>
+    <a href={pathIn(path, 'vi')} hreflang="vi" aria-current={lang === 'vi' ? 'true' : undefined}>VN</a>
+    <a href={pathIn(path, 'en')} hreflang="en" aria-current={lang === 'en' ? 'true' : undefined}>ENG</a>
+  </>}
+</div>

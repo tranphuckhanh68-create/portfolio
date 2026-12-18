@@ -1,0 +1,56 @@
+---
+// Tiêu đề gõ kiểu đánh máy: gõ một câu, dừng, xoá, gõ câu kế tiếp rồi lặp lại từ đầu.
+// Mỗi câu là một mảng dòng; phần nằm giữa *dấu sao* có nét cọ bên dưới.
+interface Props { sentences: string[][]; start?: number; step?: number; erase?: number; hold?: number }
+const { sentences, start = 350, step = 55, erase = 22, hold = 2600 } = Astro.props;
+const list = sentences.map((lines) => {
+  let n = 0;
+  const rows = lines.map((line) => line.normalize('NFC').split('*').map((text, i) => {
+    const chars = [...text].map((c) => ({ c, i: n++ }));
+    return { hl: i % 2 === 1, chars, end: n };
+  }));
+  return { rows, n };
+});
+const label = sentences[0].join(' ').replaceAll('*', '');
+---
+<h1 class="type" aria-label={label} data-hold={hold} style={`--start:${start}ms;--step:${step}ms;--erase:${erase}ms`}><span class="stack" aria-hidden="true">{list.map(({ rows, n }, k) => <span class:list={['say', k === 0 && 'play']} data-in={start + n * step} data-out={n * erase + 150}>{rows.map((parts, r) => <>{r > 0 && <br />}{parts.map((p) => <span class:list={[p.hl && 'hl']} style={p.hl ? `--i:${p.end}` : undefined}>{p.chars.map(({ c, i }) => c === ' ' ? ' ' : <i class:list={['ch', i === n - 1 && 'last']} style={`--i:${i};--r:${n - 1 - i}`}>{c}</i>)}</span>)}</>)}</span>)}</span></h1>
+<style>
+  /* Các câu xếp chồng cùng một ô, nên chiều cao không đổi khi chuyển câu */
+  .type { width: 100%; }
+  @media (max-width: 480px) { .type { font-size: clamp(20px, 6.4vw, 30px); } }
+  .stack { display: grid; }
+  .say { grid-area: 1 / 1; visibility: hidden; }
+  .say.play, .say.erase { visibility: visible; }
+  .ch { font-style: normal; position: relative; }
+  /* Người tắt hiệu ứng chuyển động trên máy chỉ thấy câu đầu, đầy đủ và đứng yên */
+  @media (prefers-reduced-motion: no-preference) {
+    .ch::after { content: ""; position: absolute; left: calc(100% + .04em); top: .12em; width: .06em; height: .95em; background: var(--brand); opacity: 0; }
+    .play .ch { --d: calc(var(--start) + var(--i) * var(--step)); animation: show 1ms var(--d) both; }
+    .play .ch::after { animation: caret var(--step) var(--d) step-end; }
+    .play .ch.last::after { animation: blink .9s var(--d) infinite step-end; }
+    .play .hl::after { --d: calc(var(--start) + var(--i) * var(--step)); animation: draw .5s var(--d) ease-out both; }
+    .erase .ch { --d: calc(var(--r) * var(--erase)); animation: show 1ms calc(var(--d) + var(--erase)) reverse both; }
+    .erase .ch::after { animation: caret var(--erase) var(--d) step-end; }
+    .erase .hl::after { animation: draw .25s ease-in reverse both; }
+  }
+  @keyframes show { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes caret { from, to { opacity: 1; } }
+  @keyframes blink { 0% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  @keyframes draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+</style>
+<script>
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  document.querySelectorAll<HTMLElement>('.type').forEach(async (h) => {
+    const says = [...h.querySelectorAll<HTMLElement>('.say')];
+    if (says.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    await window.pageReady;
+    for (let k = 0; ; k = (k + 1) % says.length) {
+      const s = says[k];
+      s.classList.add('play');
+      await wait(Number(s.dataset.in) + Number(h.dataset.hold));
+      s.classList.replace('play', 'erase');
+      await wait(Number(s.dataset.out));
+      s.classList.remove('erase');
+    }
+  });
+</script>

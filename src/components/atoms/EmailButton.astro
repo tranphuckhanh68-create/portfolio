@@ -1,0 +1,8 @@
+---
+// Nút "Gửi một email": mở popup email
+import Button from './Button.astro';
+import { useI18n } from '../../i18n';
+interface Props { type?: 'black' | 'brand' }
+const { t, l } = useI18n(Astro.url);
+---
+<Button type={Astro.props.type} href={l('/lien-he')} open="email">{t('Gửi một email')}</Button>

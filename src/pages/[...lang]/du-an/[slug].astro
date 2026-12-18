@@ -1,0 +1,59 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Decor from '../../../components/atoms/Decor.astro';
+import Button from '../../../components/atoms/Button.astro';
+import Chip from '../../../components/atoms/Chip.astro';
+import Icon from '../../../components/atoms/Icon.astro';
+import LinkButton from '../../../components/atoms/LinkButton.astro';
+import MetaItem from '../../../components/atoms/MetaItem.astro';
+import ResultTile from '../../../components/atoms/ResultTile.astro';
+import Blocks from '../../../components/molecules/Blocks.astro';
+import Toc from '../../../components/molecules/Toc.astro';
+import FigmaEmbed from '../../../components/molecules/FigmaEmbed.astro';
+import GithubRepoCard from '../../../components/molecules/GithubRepoCard.astro';
+import ProjectCard from '../../../components/molecules/ProjectCard.astro';
+import { getProjects, sized } from '../../../lib/sanity';
+import { groupParts, num, type Part } from '../../../lib/parts';
+import { catLabel } from '../../../lib/types';
+import { inBothLangs, useI18n } from '../../../i18n';
+export async function getStaticPaths() {
+  return inBothLangs((await getProjects()).map((p) => ({ params: { slug: p.slug } })));
+}
+const { t, l } = useI18n(Astro.url);
+const all = t(await getProjects());
+const p = all.find((x) => x.slug === Astro.params.slug)!;
+const next = all.filter((x) => x.slug !== p.slug).slice(0, 4);
+const parts: (Part & { kind?: 'figma' | 'github' | 'results' })[] = groupParts(p.body, t('Tổng quan'));
+if (p.figmaUrl || p.figmaTitle) parts.push({ title: t('File thiết kế'), kind: 'figma', blocks: [] });
+if (p.githubRepo) parts.push({ title: t('Mã nguồn'), kind: 'github', blocks: [] });
+if (p.results?.length) parts.push({ title: t('Kết quả'), kind: 'results', blocks: [] });
+---
+<Base title={`${p.title} · ${t('Dự án')}`} description={p.summary} active="projects">
+<section class="under-nav"><Decor n="01 / 05" tag="HERO" first /><div class="wrap">
+  <div class="d-head">
+    <a class="back" href={l('/du-an')}><Icon name="back" />{t('Tất cả dự án')}</a>
+    <div class="d-title">
+      <div><div class="row" style="justify-content:flex-start;gap:8px"><Chip>{catLabel(p.category)}</Chip>{(p.tags ?? []).map((t) => <Chip>{t}</Chip>)}</div><h1>{p.title}</h1><p class="lead">{p.summary}</p></div>
+      <div class="d-actions">{p.figmaUrl && <LinkButton href={p.figmaUrl} icon="figma">{t('File Figma')}</LinkButton>}{p.githubRepo && <LinkButton href={`https://github.com/${p.githubRepo}`} icon="github">{t('Repo GitHub')}</LinkButton>}{p.demoUrl && <Button href={p.demoUrl}>{t('Xem bản chạy thử')}</Button>}</div>
+    </div>
+  </div>
+  <div class="cover">{p.cover ? <img src={sized(p.cover, 2000)} alt="" /> : <span class="ph">[ COVER ]</span>}</div>
+  <div class="meta"><MetaItem label={t('Vai trò')} value={p.role} /><MetaItem label={t('Thời gian')} value={p.period} /><MetaItem label={t('Nền tảng')} value={p.platform} /><MetaItem label={t('Nhóm')} value={p.team} /><MetaItem label={t('Công cụ')} value={p.tools} /></div>
+  <div class="article">
+    <Toc titles={parts.map((s) => s.title)} share={t('Chia sẻ dự án')} />
+    <div class="content">
+      {parts.map((s, i) => (
+        <section class="block" id={`phan-${i + 1}`}>
+          <span class="num">[ {num(i)} ]</span><h2>{s.title}</h2>
+          {s.text && <p>{s.text}</p>}
+          <Blocks blocks={s.blocks} />
+          {s.kind === 'figma' && <FigmaEmbed url={p.figmaUrl} title={p.figmaTitle} />}
+          {s.kind === 'github' && <GithubRepoCard repo={p.githubRepo!} description={p.githubDescription} language={p.githubLanguage} />}
+          {s.kind === 'results' && <div class="results">{p.results!.map((r) => <ResultTile {...r} />)}</div>}
+        </section>
+      ))}
+    </div>
+  </div>
+</div></section>
+{next.length > 0 && <section class="next"><div class="wrap"><div class="bar"><h2>{t('Dự án tiếp theo')}</h2><a class="go" href={l('/du-an')}>{t('Xem tất cả dự án')} <Icon name="arrow" /></a></div><div class="grid">{next.map((x) => <ProjectCard project={x} />)}</div></div></section>}
+</Base>

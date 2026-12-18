@@ -26,7 +26,7 @@ export const sampleProjects: Project[] = names.map(([title, category, tags], i) 
   status: category === 'mobile' ? 'Đã có trên App store' : 'Đang hoạt động',
   role: 'Product Designer', period: '03 — 08 / 2025', platform: 'iOS, Android', team: '1 designer, 4 dev, 1 PM', tools: 'Figma, Maze, GitHub',
   figmaTitle: title + ' · UI Kit & Prototype', githubRepo: 'ten-github/' + slugify(title) + '-ui',
-  githubDescription: 'Bộ component cho ' + title + ', kèm Storybook và bài kiểm tra tương phản.', githubLanguage: 'TypeScript',
+  githubDescription: 'Bộ component của dự án, kèm Storybook và bài kiểm tra tương phản.', githubLanguage: 'TypeScript',
   results: [{ value: '3 bước', label: 'thay cho 7 bước trước đây' }, { value: '+41%', label: 'tỉ lệ hoàn tất giao dịch' }, { value: '−58%', label: 'cuộc gọi hỗ trợ về chuyển tiền' }],
   body,
 }));

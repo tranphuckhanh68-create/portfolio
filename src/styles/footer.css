@@ -1,0 +1,124 @@
+/* Chân trang và icon mạng xã hội */
+footer {
+  background: var(--n200);
+  padding: 48px 0;
+  position: relative;
+  z-index: 0;
+}
+
+.fcard {
+  padding: 48px clamp(0px, 3.3vw, 64px);
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.ftop {
+  display: flex;
+  justify-content: space-between;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+
+.fbrand {
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--n700);
+}
+
+.fcols {
+  display: flex;
+  gap: clamp(32px, 4.2vw, 80px);
+  flex-wrap: wrap;
+}
+
+.fcols > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.fcols h4 {
+  font-weight: 400;
+  color: var(--n700);
+  font-size: 16px;
+}
+
+.fcols a {
+  font-weight: 600;
+}
+
+.fcols > div > a:hover {
+  color: var(--brand7);
+}
+
+.soc {
+  display: flex;
+  gap: 12px;
+}
+
+.soc a {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--n300);
+  display: grid;
+  place-items: center;
+  transition: background .15s;
+}
+
+.soc a:hover {
+  background: var(--n400);
+}
+
+.soc.hero a {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+}
+
+.soc.hero svg {
+  width: 16px;
+  height: 16px;
+}
+
+.fbot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  color: var(--n700);
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  footer {
+    padding: 20px 0;
+  }
+
+  .fcard {
+    background: #fff;
+    border-radius: 24px;
+    padding: 32px 24px;
+    gap: 40px;
+  }
+
+  .ftop {
+    gap: 32px;
+  }
+
+  .fcols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 20px;
+    width: 100%;
+  }
+
+  .fcols > div:last-child {
+    grid-column: 1/-1;
+  }
+}

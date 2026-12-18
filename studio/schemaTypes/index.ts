@@ -1,3 +1,4 @@
+import { post } from './post';
 import { project } from './project';
-import { galleryBlock, imageBlock, pairBlock, quoteBlock, sectionBlock } from './blocks';
-export const schemaTypes = [project, sectionBlock, imageBlock, pairBlock, galleryBlock, quoteBlock];
+import { formulaBlock, galleryBlock, imageBlock, listBlock, pairBlock, quoteBlock, sectionBlock, tableBlock, textBlock } from './blocks';
+export const schemaTypes = [project, post, sectionBlock, imageBlock, pairBlock, galleryBlock, quoteBlock, textBlock, listBlock, tableBlock, formulaBlock];

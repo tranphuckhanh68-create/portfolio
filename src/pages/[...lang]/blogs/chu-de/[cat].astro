@@ -1,0 +1,14 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import BlogsList from '../../../../components/organisms/BlogsList.astro';
+import { getPosts } from '../../../../lib/sanity';
+import { POST_CATEGORIES, postCatLabel, type PostCategory } from '../../../../lib/types';
+import { inBothLangs, useI18n } from '../../../../i18n';
+export function getStaticPaths() {
+  return inBothLangs(POST_CATEGORIES.map((c) => ({ params: { cat: c.key } })));
+}
+const { t, lang } = useI18n(Astro.url);
+const cat = Astro.params.cat as PostCategory;
+const all = await getPosts(lang);
+---
+<Base title={`${t(postCatLabel(cat))} · Blogs`} active="blogs"><BlogsList all={all} cat={cat} /></Base>

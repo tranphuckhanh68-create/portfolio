@@ -1,7 +1,0 @@
----
-import Base from '../../layouts/Base.astro';
-import ProjectsList from '../../components/organisms/ProjectsList.astro';
-import { getProjects } from '../../lib/sanity';
-const all = await getProjects();
----
-<Base title="Tất cả dự án" active="projects"><ProjectsList all={all} page={1} /></Base>

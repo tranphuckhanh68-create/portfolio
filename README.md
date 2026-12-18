@@ -6,9 +6,14 @@ Trang web đọc danh sách dự án từ Sanity. Khi chưa khai báo mã projec
 
 ```
 src/components/atoms/       Cấp 1: Button, Chip, Icon, LinkButton, MetaItem, ResultTile, Shot...
-src/components/molecules/   Cấp 2: ProjectCard, Pagination, Breadcrumb, Quote, FigmaEmbed, GithubRepoCard...
-src/components/organisms/   Cấp 3: NavBar, Footer, ProcessCard, ProjectsList
-src/pages/                  index (home), du-an (tổng quan), du-an/[slug] (chi tiết), 404
+src/components/molecules/   Cấp 2: ProjectCard, BlogCard, ContactForm, TypeTitle (tiêu đề đánh máy), HeroVideo, Toc, Blocks, Pagination, Breadcrumb, Quote, FigmaEmbed, GithubRepoCard...
+src/components/organisms/   Cấp 3: NavBar, Footer, ProcessCard, ProjectsList, BlogsList, EmailPopup, CvPopup, Loader (màn hình loading)
+src/pages/[...lang]/        index (home), du-an (tổng quan), du-an/[slug] (chi tiết), tieu-su, blogs, blogs/[slug], lien-he, 404
+src/styles/                 CSS chia theo trang, index.css gom lại theo thứ tự
+src/scripts/                Popup, form email, nút sao chép
+src/i18n/                   Tiếng Anh: en.ts chứa bản dịch, index.ts chứa hàm t() và l()
+src/data/                   site.ts (email, mạng xã hội, kênh liên hệ), cv.ts (nội dung CV), posts.ts (bài viết mẫu)
+public/cv/                  Hai file PDF: CV tiếng Việt và tiếng Anh
 src/lib/sanity.ts           Lấy dữ liệu từ Sanity, hoặc dữ liệu mẫu
 studio/                     Sanity Studio: trang quản trị để đăng dự án
 ```
@@ -57,15 +62,30 @@ Phần **Nội dung bài** là danh sách khối: bắt đầu bằng "Phần m�
 
 Trang tổng quan hiện 10 dự án mỗi trang và tự thêm trang khi vượt quá 10.
 
+## Bài viết (Blogs)
+
+Trong Studio có thêm loại **Bài viết**. Khi Sanity chưa có bài nào, trang dùng `src/data/posts.ts` (tiếng Việt) và `src/data/posts.en.ts` (tiếng Anh). Bài chưa có nội dung hiện "Sắp đăng" và không bấm vào được.
+
+## Hai ngôn ngữ
+
+Tiếng Việt ở `/`, tiếng Anh ở `/en/`, dùng chung một tệp trang trong `src/pages/[...lang]/`. Thêm câu mới thì viết `t('câu tiếng Việt')` trong trang rồi thêm bản dịch vào `src/i18n/en.ts`.
+
+## Form gửi email
+
+Form dùng Netlify Forms, tên form là `lien-he`. Trong Netlify, vào **Forms** để bật nhận form, rồi thêm thông báo về email của bạn. Chạy trên máy thì form luôn báo "Chưa gửi được", vì không có Netlify nhận thư.
+
+## Đổi CV
+
+Sửa `src/data/cv.ts` cho phần hiện trên web, và thay hai file trong `public/cv/` cho phần tải về.
+
 ## Đưa lên mạng
 
 1. **Studio:** đã đưa lên https://hanhthikve.sanity.studio. Khi sửa mẫu nhập liệu, vào `studio` chạy `npx sanity login` rồi `npm run deploy` để cập nhật.
-2. **Trang web:** đưa thư mục `portfolio` lên một repo GitHub, kết nối repo với Netlify (hoặc Cloudflare Pages, Vercel). Lệnh build `npm run build`, thư mục xuất `dist`. Khai báo hai biến môi trường `SANITY_PROJECT_ID` và `SANITY_DATASET`.
+2. **Trang web:** Netlify lấy code từ repo GitHub và đưa lên https://hanhthikve.netlify.app. Lệnh build `npm run build`, thư mục xuất `dist`. Khai báo hai biến môi trường `SANITY_PROJECT_ID` và `SANITY_DATASET`.
 3. **Tự cập nhật khi đăng bài:** trang là trang tĩnh, nên cần build lại sau mỗi lần Publish. Tạo một *build hook* ở nơi lưu trữ, rồi vào sanity.io/manage → API → Webhooks, dán địa chỉ hook đó. Từ đó mỗi lần Publish, trang tự build lại sau khoảng một phút.
 
 ## Việc còn để ngỏ
 
-- Nội dung trang home (số liệu, kỹ năng, kinh nghiệm) còn viết trong `src/pages/index.astro`, chưa đưa vào Sanity.
-- Nút VN/ENG chưa có bản tiếng Anh.
-- Font: trang gọi Clash Grotesk VN đang cài trên máy; người khác sẽ thấy Be Vietnam Pro. Muốn nhúng font thì kiểm tra giấy phép trước.
-- Các link "Gửi một email", "Sơ yếu lý lịch" và mạng xã hội chưa trỏ ra ngoài.
+- Nội dung trang home (số liệu, kỹ năng, kinh nghiệm) còn viết trong `src/pages/[...lang]/index.astro`, chưa đưa vào Sanity.
+- Dự án và bài viết đăng trong Sanity mới có một ngôn ngữ. Trang /en/ hiện nguyên văn nội dung đó cho tới khi Studio có thêm ô tiếng Anh.
+- Font: web nhúng Alexandria (giấy phép mở OFL, đủ dấu tiếng Việt). Không dùng Clash Grotesk VN vì giấy phép của Clash Grotesk cấm sửa font và cấm phát hành bản đã sửa. Đổi font ở biến `--font` trong `src/styles/base.css`.

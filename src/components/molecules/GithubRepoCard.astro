@@ -2,11 +2,13 @@
 // Figma: GitHub repo card
 import Icon from '../atoms/Icon.astro';
 import Button from '../atoms/Button.astro';
+import { useI18n } from '../../i18n';
 interface Props { repo: string; description?: string; language?: string }
+const { t } = useI18n(Astro.url);
 const { repo, description, language } = Astro.props;
 ---
 <div class="repo">
-  <div class="top"><div class="name"><span><Icon name="github" size={24} /></span><div><code>{repo}</code><small>GitHub</small></div></div><Button href={`https://github.com/${repo}`}>Xem trên GitHub</Button></div>
+  <div class="top"><div class="name"><span><Icon name="github" size={24} /></span><div><code>{repo}</code><small>GitHub</small></div></div><Button href={`https://github.com/${repo}`}>{t('Xem trên GitHub')}</Button></div>
   {description && <p>{description}</p>}
   {language && <ul><li>{language}</li></ul>}
 </div>

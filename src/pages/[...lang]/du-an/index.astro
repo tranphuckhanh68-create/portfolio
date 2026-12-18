@@ -1,0 +1,10 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ProjectsList from '../../../components/organisms/ProjectsList.astro';
+import { getProjects } from '../../../lib/sanity';
+import { inBothLangs, useI18n } from '../../../i18n';
+export const getStaticPaths = () => inBothLangs();
+const { t } = useI18n(Astro.url);
+const all = t(await getProjects());
+---
+<Base title={t('Tất cả dự án')} active="projects"><ProjectsList all={all} page={1} /></Base>

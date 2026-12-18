@@ -1,7 +1,9 @@
 ---
 // Figma: Logo mark
+import { useI18n } from '../../i18n';
+const { t } = useI18n(Astro.url);
 interface Props { href?: string }
 const { href } = Astro.props;
 const Tag = href ? 'a' : 'span';
 ---
-<Tag class="logo" href={href} data-svg="/img/logo.svg" aria-label={href ? 'Trang chủ' : undefined}></Tag>
+<Tag class="logo" href={href} aria-label={href ? t('Trang chủ') : undefined}><img src="/img/logo.svg" alt="" width="44" height="38" /></Tag>

@@ -1,21 +1,26 @@
 ---
 // Figma: Footer (Device = Desktop | Mobile)
+import Decor from '../atoms/Decor.astro';
 import Logo from '../atoms/Logo.astro';
 import LanguageSwitch from '../atoms/LanguageSwitch.astro';
+import Socials from '../atoms/Socials.astro';
 import { CATEGORIES } from '../../lib/types';
+import { CV, NAV } from '../../data/site';
+import { useI18n } from '../../i18n';
+const { t, l, lang } = useI18n(Astro.url);
 ---
-<footer id="lien-he">
-  <div class="decor"><span class="tag r">[ FOOTER ]</span></div>
+<footer>
+  <Decor n="05 / 05" tag="FOOTER" />
   <div class="wrap"><div class="fcard">
     <div class="ftop">
-      <div class="fbrand"><Logo /><p>Product Designer. Thiết kế sản phẩm số để được dùng mỗi ngày.</p></div>
+      <div class="fbrand"><Logo /><p>{t('Product Designer. Thiết kế sản phẩm số để được dùng mỗi ngày.')}</p></div>
       <div class="fcols">
-        <div><h4>Điều hướng</h4><a href="/">Trang chủ</a><a href="/du-an">Dự án</a><a href="/#tieu-su">Tiểu sử</a><a href="/#kinh-nghiem">Kinh nghiệm</a></div>
-        <div><h4>Dự án</h4>{CATEGORIES.map((c) => <a href={`/du-an/loai/${c.key}`}>{c.label}</a>)}</div>
-        <div><h4>Liên hệ</h4><a href="#lien-he">Gửi một email</a><a href="/#kinh-nghiem">Sơ yếu lý lịch</a></div>
-        <div><h4>Mạng xã hội</h4><div class="soc"><a href="#lien-he" aria-label="LinkedIn">in</a><a href="#lien-he" aria-label="Behance">Bē</a><a href="#lien-he" aria-label="Dribbble">Dr</a></div></div>
+        <div><h4>{t('Điều hướng')}</h4>{NAV.filter((n) => n.key !== 'contact').map((n) => <a href={l(n.href)}>{t(n.label)}</a>)}</div>
+        <div><h4>{t('Dự án')}</h4>{CATEGORIES.map((c) => <a href={l(`/du-an/loai/${c.key}`)}>{c.label}</a>)}</div>
+        <div><h4>{t('Liên hệ')}</h4><a href={l('/lien-he')} data-open="email">{t('Gửi một email')}</a><a href={lang === 'en' ? CV.en : CV.vn} data-open="cv">{t('Sơ yếu lý lịch')}</a></div>
+        <div><h4>{t('Mạng xã hội')}</h4><Socials /></div>
       </div>
     </div>
-    <div class="fbot"><span>© {new Date().getFullYear()} Trần Phúc Khánh. Thiết kế và xây dựng bởi mình.</span><LanguageSwitch /></div>
+    <div class="fbot"><span>{t('© {year} Trần Phúc Khánh. Thiết kế và xây dựng bởi mình.', { year: new Date().getFullYear() })}</span><LanguageSwitch /></div>
   </div></div>
 </footer>

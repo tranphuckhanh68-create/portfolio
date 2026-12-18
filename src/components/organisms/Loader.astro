@@ -1,0 +1,107 @@
+---
+// Màn hình loading: sóng ô vuông toả từ hai đầu vào giữa, theo mẫu Symmetric Wave của loading-ui.com.
+// Hiện ở lần mở web đầu tiên trong mỗi phiên, và khi chuyển trang mất hơn 0,3 giây.
+import { useI18n } from '../../i18n';
+const { t } = useI18n(Astro.url);
+const phases = [1, 2, 3, 4, 5, 5, 4, 3, 2, 1];
+---
+<div class="loader" role="status"><span class="wave" aria-hidden="true">{phases.map((n) => <i class={`p${n}`}></i>)}</span><span class="label">{t('Đang tải')}</span></div>
+<script is:inline>
+  // Chạy ngay khi trang vừa mở để nội dung không loé lên trước. pageReady: phần khác chờ loading xong mới chạy.
+  window.pageReady = (async () => {
+    try {
+      if (sessionStorage.getItem('seen') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      sessionStorage.setItem('seen', '1');
+    } catch { return; }
+    const root = document.documentElement;
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    root.classList.add('loading');
+    await Promise.all([wait(1500), Promise.race([new Promise((r) => addEventListener('load', r, { once: true })), wait(4000)])]);
+    root.classList.remove('loading');
+  })();
+</script>
+<script>
+  const root = document.documentElement;
+  let timer = 0;
+  const hide = () => { clearTimeout(timer); root.classList.remove('loading'); };
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest('a');
+    if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.target || a.hasAttribute('download')) return;
+    // Bỏ qua liên kết ra ngoài, tệp (PDF) và mục lục trong cùng trang
+    if (a.origin !== location.origin || /\.\w+$/.test(a.pathname) || (a.pathname === location.pathname && a.hash)) return;
+    clearTimeout(timer);
+    timer = window.setTimeout(() => { root.classList.add('loading'); timer = window.setTimeout(hide, 8000); }, 300);
+  });
+  // Bấm nút quay lại: trình duyệt dựng lại trang cũ, gỡ màn hình loading còn sót
+  addEventListener('pageshow', (e) => { if (e.persisted) hide(); });
+</script>
+<style>
+  .loader {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    background: #fff;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .35s, visibility 0s .35s;
+  }
+
+  :global(.loading) .loader {
+    opacity: 1;
+    visibility: visible;
+    transition: none;
+  }
+
+  /* Hiệu ứng của trang đứng chờ, loading xong mới bắt đầu */
+  :global(.loading body > :not(.loader)),
+  :global(.loading body > :not(.loader) *),
+  :global(.loading body > :not(.loader) *::before),
+  :global(.loading body > :not(.loader) *::after) {
+    animation-play-state: paused !important;
+  }
+
+  /* Nền chấm mờ của cả dải, mỗi ô đặc sáng lên theo nhịp riêng */
+  .wave {
+    position: relative;
+    display: flex;
+    width: 160px;
+    height: 28px;
+  }
+
+  .wave::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, var(--brand) 1px, transparent 1.4px) 0 0 / 4px 4px;
+    opacity: .4;
+  }
+
+  .wave i {
+    position: relative;
+    flex: 1;
+    background: var(--brand);
+    opacity: 0;
+  }
+
+  :global(.loading) .wave .p1 { animation: wave-1 2s linear infinite; }
+  :global(.loading) .wave .p2 { animation: wave-2 2s linear infinite; }
+  :global(.loading) .wave .p3 { animation: wave-3 2s linear infinite; }
+  :global(.loading) .wave .p4 { animation: wave-4 2s linear infinite; }
+  :global(.loading) .wave .p5 { animation: wave-5 2s linear infinite; }
+
+  .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  @keyframes wave-1 { 0%, 100% { opacity: 1; } 12.5%, 87.5% { opacity: .6; } 25%, 75% { opacity: .3; } 37.5%, 62.5% { opacity: 0; } }
+  @keyframes wave-2 { 0%, 100% { opacity: .6; } 12.5%, 87.5% { opacity: 1; } 25%, 75% { opacity: .6; } 37.5%, 62.5% { opacity: .3; } 50% { opacity: 0; } }
+  @keyframes wave-3 { 0%, 100% { opacity: .3; } 12.5%, 87.5% { opacity: .6; } 25%, 75% { opacity: 1; } 37.5%, 62.5% { opacity: .6; } 50% { opacity: .3; } }
+  @keyframes wave-4 { 0%, 100% { opacity: 0; } 12.5%, 87.5% { opacity: .3; } 25%, 75% { opacity: .6; } 37.5%, 62.5% { opacity: 1; } 50% { opacity: .6; } }
+  @keyframes wave-5 { 0%, 12.5%, 87.5%, 100% { opacity: 0; } 25%, 75% { opacity: .3; } 37.5%, 62.5% { opacity: .6; } 50% { opacity: 1; } }
+</style>

@@ -1,0 +1,287 @@
+/* Form gửi email và trang Liên hệ */
+.cform {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: left;
+}
+
+.cform .two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.field input,
+.field textarea {
+  font: inherit;
+  color: var(--ink);
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border-radius: 16px;
+  border: 1px solid var(--n400);
+  background: #fff;
+  transition: border-color .15s;
+}
+
+.field textarea {
+  height: 144px;
+  padding: 14px 16px;
+  resize: vertical;
+}
+
+.field ::placeholder {
+  color: var(--n600);
+  opacity: 1;
+}
+
+.field :hover {
+  border-color: var(--n500);
+}
+
+.field :focus-visible {
+  border-color: var(--brand);
+  outline: 2px solid rgba(245, 139, 61, .25);
+  outline-offset: 0;
+  border-radius: 16px;
+}
+
+.field [aria-invalid=true] {
+  border: 2px solid #e5484d;
+}
+
+.field :disabled {
+  background: var(--n200);
+  color: var(--n600);
+  border-color: var(--n400);
+}
+
+.err {
+  color: #d13438;
+  font-size: 14px;
+}
+
+.err:empty {
+  display: none;
+}
+
+.cform .btn {
+  width: 100%;
+  font-size: 18px;
+}
+
+.cform .btn:disabled {
+  background: var(--n400);
+  color: var(--n700);
+  cursor: default;
+}
+
+.cform .fail {
+  background: #ffeeee;
+  color: #c62a2f;
+  border-radius: 16px;
+  padding: 14px 16px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.cform .fail a {
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.cform .note {
+  text-align: center;
+  color: var(--n700);
+  font-size: 14px;
+  margin-top: -8px;
+}
+
+/* ---------- Liên hệ ---------- */
+.contact {
+  padding-bottom: 96px;
+}
+
+.c-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.c-head .page-head {
+  padding-top: 140px;
+  margin-bottom: 56px;
+}
+
+.c-head > img {
+  width: min(400px, 34%);
+  height: auto;
+  margin: 40px 2% 32px 0;
+  flex: none;
+}
+
+.c-body {
+  display: grid;
+  grid-template-columns: 600fr 760fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.c-card {
+  background: var(--n200);
+  border-radius: 32px;
+  padding: 40px;
+}
+
+.c-card h2 {
+  font-size: 32px;
+  margin-bottom: 24px;
+}
+
+.channels {
+  list-style: none;
+  padding: 0;
+}
+
+.channels li {
+  border-bottom: 1px solid var(--n400);
+}
+
+.channels a,
+.channels button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 22px 0;
+  text-align: left;
+}
+
+.channels i {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: var(--tint);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.channels small {
+  display: block;
+  font-size: 14px;
+  color: var(--n700);
+}
+
+.channels b {
+  font-size: 24px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  transition: color .15s;
+}
+
+.channels a:hover b,
+.channels button:hover b {
+  color: var(--brand7);
+}
+
+.channels em {
+  margin-left: auto;
+  font-style: normal;
+  font-size: 14px;
+  color: var(--n700);
+}
+
+.also {
+  margin-top: 40px;
+}
+
+.also small {
+  font-size: 14px;
+  color: var(--n700);
+}
+
+.also div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 8px;
+}
+
+.also a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.also a:hover {
+  color: var(--brand7);
+}
+
+@media (max-width: 1200px) {
+  .c-body {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 900px) {
+  .contact {
+    padding-bottom: 48px;
+  }
+
+  .c-head > img {
+    display: none;
+  }
+
+  .c-head .page-head {
+    padding-top: 20px;
+    margin-bottom: 20px;
+  }
+
+  .c-body {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+  }
+
+  .c-card {
+    padding: 24px 20px;
+    border-radius: 24px;
+  }
+
+  .c-card h2 {
+    font-size: 24px;
+  }
+
+  .channels a,
+  .channels button {
+    padding: 16px 0;
+  }
+
+  .channels b {
+    font-size: 18px;
+  }
+
+  .also {
+    margin-top: 28px;
+  }
+
+  .cform .two {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}

@@ -1,0 +1,13 @@
+/* Thứ tự quan trọng: tệp sau có thể ghi đè tệp trước */
+@import './base.css';
+@import './decor.css';
+@import './controls.css';
+@import './nav.css';
+@import './cards.css';
+@import './home.css';
+@import './footer.css';
+@import './projects.css';
+@import './bio.css';
+@import './blogs.css';
+@import './contact.css';
+@import './popups.css';

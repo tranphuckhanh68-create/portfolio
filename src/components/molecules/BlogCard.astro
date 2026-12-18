@@ -1,0 +1,18 @@
+---
+// Figma: Blog card. Bài chưa có nội dung hiện "Sắp đăng" và không bấm được.
+import Chip from '../atoms/Chip.astro';
+import { isPublished, postCatLabel, type Post } from '../../lib/types';
+import { sized } from '../../lib/sanity';
+import { useI18n } from '../../i18n';
+interface Props { post: Post }
+const { t, l } = useI18n(Astro.url);
+const { post: p } = Astro.props;
+const on = isPublished(p);
+const Tag = on ? 'a' : 'div';
+---
+<Tag class:list={['bcard', { soon: !on }]} href={on ? l(`/blogs/${p.slug}`) : undefined}>
+  <div class:list={['bpic', { art: p.cover?.startsWith('/img/') }]}>{p.cover && <img src={sized(p.cover, 900)} alt="" loading="lazy" />}</div>
+  <div class="bmeta"><Chip>{t(postCatLabel(p.category))}</Chip><span>{on ? t('{n} phút đọc', { n: p.minutes }) : t('Sắp đăng')}</span></div>
+  <h3>{p.title}</h3>
+  <p>{p.summary}</p>
+</Tag>

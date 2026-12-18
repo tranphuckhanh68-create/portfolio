@@ -1,0 +1,143 @@
+/* Biến màu, chữ và kiểu gốc, khớp với variable trong Figma */
+:root {
+  --ink: #141414;
+  --n900: #353535;
+  --n800: #565656;
+  --n700: #787878;
+  --n600: #a3a3a3;
+  --n500: #cbcbcb;
+  --n400: #e4e4e4;
+  --n300: #f2f2f2;
+  --n200: #fafafa;
+  --white: #fff;
+  --brand: #f58b3d;
+  --brand7: #d66c1e;
+  --brand8: #b65712;
+  --tint: #fef6f1;
+  --nav: 100px;
+
+  /* Font nhúng sẵn trong web (@fontsource-variable/alexandria), máy nào xem cũng giống nhau */
+  --font: "Alexandria Variable", system-ui, sans-serif;
+
+  /* Lề hai bên: nội dung rộng tối đa 1440 như Figma, màn hẹp hơn thì lề co lại */
+  --pad: max(40px, min(12.5vw, calc((100vw - 1200px)/2)), calc((100vw - 1440px)/2));
+}
+
+@media (max-width: 900px) {
+  :root {
+    --pad: 20px;
+    --nav: 68px;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font);
+  letter-spacing: -.015em; /* Alexandria hơi rộng, bóp nhẹ cho gần Clash Grotesk */
+  color: var(--ink);
+  background: var(--white);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.wrap {
+  padding: 0 var(--pad);
+  position: relative;
+}
+
+section {
+  position: relative;
+  scroll-margin-top: 84px;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(32px, 5.2vw, 64px);
+}
+
+h2 {
+  font-size: clamp(24px, 3.6vw, 48px);
+}
+
+.sub {
+  font-size: clamp(16px, 1.6vw, 22px);
+  color: var(--n800);
+  text-wrap: pretty;
+}
+
+.hl {
+  position: relative;
+  white-space: nowrap;
+  isolation: isolate;
+}
+
+.hl::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -4%;
+  right: -11%;
+  bottom: -.14em;
+  height: .56em;
+  background: url(/img/brush.svg) center/100% 100% no-repeat;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none!important;
+    transition: none!important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

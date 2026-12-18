@@ -1,13 +1,15 @@
 ---
 // Figma: Pagination (Pagination item + Pagination button)
 import Icon from '../atoms/Icon.astro';
+import { useI18n } from '../../i18n';
 interface Props { page: number; pages: number; hrefFor: (n: number) => string }
+const { t } = useI18n(Astro.url);
 const { page, pages, hrefFor } = Astro.props;
 ---
 {pages > 1 && (
-  <nav class="pager" aria-label="Phân trang">
-    {page > 1 ? <a class="pg" href={hrefFor(page - 1)}><Icon name="prev" />Trước</a> : <span class="pg off"><Icon name="prev" />Trước</span>}
+  <nav class="pager" aria-label={t('Phân trang')}>
+    {page > 1 ? <a class="pg" href={hrefFor(page - 1)}><Icon name="prev" />{t('Trước')}</a> : <span class="pg off"><Icon name="prev" />{t('Trước')}</span>}
     {Array.from({ length: pages }, (_, i) => i + 1).map((n) => <a class="pg" href={hrefFor(n)} aria-current={n === page ? 'page' : undefined}>{n}</a>)}
-    {page < pages ? <a class="pg" href={hrefFor(page + 1)}>Sau<Icon name="next" /></a> : <span class="pg off">Sau<Icon name="next" /></span>}
+    {page < pages ? <a class="pg" href={hrefFor(page + 1)}>{t('Sau')}<Icon name="next" /></a> : <span class="pg off">{t('Sau')}<Icon name="next" /></span>}
   </nav>
 )}

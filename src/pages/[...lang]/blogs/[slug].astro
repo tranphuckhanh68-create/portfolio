@@ -1,0 +1,46 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Decor from '../../../components/atoms/Decor.astro';
+import Button from '../../../components/atoms/Button.astro';
+import Chip from '../../../components/atoms/Chip.astro';
+import Icon from '../../../components/atoms/Icon.astro';
+import Blocks from '../../../components/molecules/Blocks.astro';
+import Toc from '../../../components/molecules/Toc.astro';
+import BlogCard from '../../../components/molecules/BlogCard.astro';
+import { getPosts, sized } from '../../../lib/sanity';
+import { groupParts, num } from '../../../lib/parts';
+import { isPublished, postCatLabel } from '../../../lib/types';
+import { inBothLangs, useI18n } from '../../../i18n';
+export async function getStaticPaths() {
+  return inBothLangs((await getPosts()).filter(isPublished).map((p) => ({ params: { slug: p.slug } })));
+}
+const { t, l, lang } = useI18n(Astro.url);
+const all = await getPosts(lang);
+const p = all.find((x) => x.slug === Astro.params.slug)!;
+const next = all.filter((x) => x.slug !== p.slug).sort((a, b) => Number(isPublished(b)) - Number(isPublished(a))).slice(0, 3);
+const parts = groupParts(p.body, t('Mở đầu'));
+---
+<Base title={`${p.title} · Blogs`} description={p.summary} active="blogs">
+<section class="under-nav"><Decor n="01 / 05" tag="HERO" first /><div class="wrap">
+  <div class="d-head post">
+    <a class="back" href={l('/blogs')}><Icon name="back" />{t('Tất cả bài viết')}</a>
+    <div class="chips"><Chip>{t(postCatLabel(p.category))}</Chip>{(p.tags ?? []).map((t) => <Chip>{t}</Chip>)}</div>
+    <h1>{p.title}</h1><p class="lead">{p.summary}</p>
+    <div class="author"><img src="/img/portrait.webp" alt="" width="48" height="48" /><div><b>{t('Trần Phúc Khánh')}</b><span>{t('Product Designer, {n} phút đọc', { n: p.minutes })}</span></div></div>
+  </div>
+  <div class:list={['cover', 'bcover', { art: p.cover?.startsWith('/img/') }]}>{p.cover && <img src={sized(p.cover, 2000)} alt="" />}</div>
+  <div class="article post">
+    <Toc titles={parts.map((s) => s.title)} share={t('Chia sẻ bài viết')} />
+    <div class="content">
+      {parts.map((s, i) => (
+        <section class="block" id={`phan-${i + 1}`}>
+          <span class="num">[ {num(i)} ]</span><h2>{s.title}</h2>
+          {s.text && <p>{s.text}</p>}
+          <Blocks blocks={s.blocks} />
+        </section>
+      ))}
+    </div>
+  </div>
+</div></section>
+{next.length > 0 && <section class="next blog"><div class="wrap"><div class="bar"><h2>{t('Đọc tiếp')}</h2><a class="go" href={l('/blogs')}>{t('Xem tất cả bài viết')} <Icon name="arrow" /></a></div><div class="bgrid swipe">{next.map((x) => <BlogCard post={x} />)}</div><div class="more-m"><Button href={l('/blogs')}>{t('Xem tất cả bài viết')}</Button></div></div></section>}
+</Base>

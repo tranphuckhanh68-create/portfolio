@@ -1,9 +1,11 @@
 ---
+import { useI18n } from '../../i18n';
 // Figma: Experience item (State = Closed | Open)
 interface Props { period: string; role: string; company: string; description?: string; current?: boolean; open?: boolean }
+const { t } = useI18n(Astro.url);
 const { period, role, company, description, current = false, open = false } = Astro.props;
 ---
 <div class:list={['item', { open }]}>
-  <button aria-expanded={open}><span class="yr">{period}</span><span class="ttl"><b>{role}</b><span>{company}</span>{current && <em>Hiện tại</em>}</span><span class="pm"></span></button>
-  <div class="body"><div><p>{description || 'Mô tả công việc sẽ được cập nhật.'}</p></div></div>
+  <button aria-expanded={open}><span class="yr">{period}</span><span class="ttl"><b>{role}</b><span>{company}</span>{current && <em>{t('Hiện tại')}</em>}</span><span class="pm"></span></button>
+  <div class="body"><div><p>{description || t('Mô tả công việc sẽ được cập nhật.')}</p></div></div>
 </div>

@@ -32,3 +32,18 @@ export const quoteBlock = defineType({
   fields: [defineField({ name: 'text', title: 'Câu trích', type: 'text', rows: 3, validation: (r) => r.required() }), defineField({ name: 'by', title: 'Của ai', type: 'string' })],
   preview: { select: { title: 'text', subtitle: 'by' } },
 });
+
+// ---------- Khối chỉ dùng trong bài viết ----------
+export const textBlock = defineType({ name: 'textBlock', title: 'Đoạn văn', type: 'object', fields: [defineField({ name: 'text', title: 'Nội dung', type: 'text', rows: 4, validation: (r) => r.required() })], preview: { select: { title: 'text' } } });
+export const listBlock = defineType({
+  name: 'listBlock', title: 'Danh sách gạch đầu dòng', type: 'object',
+  fields: [defineField({ name: 'lines', title: 'Các dòng', type: 'array', of: [defineArrayMember({ type: 'string' })], validation: (r) => r.min(1) })],
+  preview: { select: { lines: 'lines' }, prepare: ({ lines }) => ({ title: `Danh sách (${lines?.length ?? 0} dòng)` }) },
+});
+const row = defineArrayMember({
+  type: 'object', name: 'row', title: 'Dòng',
+  fields: [defineField({ name: 'name', title: 'Tên', type: 'string', validation: (r) => r.required() }), defineField({ name: 'code', title: 'Mã hoặc ví dụ', type: 'string' }), defineField({ name: 'text', title: 'Giải thích', type: 'string' })],
+  preview: { select: { title: 'name', subtitle: 'code' } },
+});
+export const tableBlock = defineType({ name: 'tableBlock', title: 'Bảng ba cột (tên, mã, giải thích)', type: 'object', fields: [defineField({ name: 'rows', title: 'Các dòng', type: 'array', of: [row], validation: (r) => r.min(1) })], preview: { prepare: () => ({ title: 'Bảng ba cột' }) } });
+export const formulaBlock = defineType({ name: 'formulaBlock', title: 'Công thức (các phần ghép lại)', type: 'object', fields: [defineField({ name: 'rows', title: 'Các phần', type: 'array', of: [row], validation: (r) => r.min(2).max(4) })], preview: { prepare: () => ({ title: 'Công thức' }) } });

@@ -9,8 +9,8 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@fontsource-variable/alexandria": "^5.3.1",
     "@sanity/client": "^8.18.0",
-    "@sanity/image-url": "^2.2.0",
     "astro": "^7.5.1"
   }
 }

@@ -1,21 +1,20 @@
 ---
 // Figma: Nav bar (desktop) + Nav bar / Mobile (Menu = Closed | Open)
 import Logo from '../atoms/Logo.astro';
-import Button from '../atoms/Button.astro';
+import EmailButton from '../atoms/EmailButton.astro';
 import LanguageSwitch from '../atoms/LanguageSwitch.astro';
-interface Props { active?: 'home' | 'projects' }
-const { active = 'home' } = Astro.props;
-const links = [
-  { href: '/', label: 'Trang chủ', key: 'home' }, { href: '/du-an', label: 'Dự án', key: 'projects' },
-  { href: '/#tieu-su', label: 'Tiểu sử' }, { href: '/#kinh-nghiem', label: 'Kinh nghiệm' }, { href: '#lien-he', label: 'Liên hệ' },
-];
+import Socials from '../atoms/Socials.astro';
+import { NAV, type NavKey } from '../../data/site';
+import { useI18n } from '../../i18n';
+interface Props { active?: NavKey }
+const { t, l } = useI18n(Astro.url);
+const { active } = Astro.props;
 ---
-<header>
+<header class="top">
   <div class="wrap nav">
-    <div class="nav-left"><Logo href="/" /><nav class="links" aria-label="Điều hướng chính">{links.map((l) => <a href={l.href} class:list={{ on: l.key === active }}>{l.label}</a>)}</nav></div>
-    <div class="nav-right"><LanguageSwitch /><Button href="#lien-he">Gửi một email</Button>
-      <button class="burger" aria-label="Mở menu" aria-expanded="false"><svg width="20" height="20" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round"><path class="b1" d="M3 6h14M3 10h14M3 14h14" /></svg></button>
-    </div>
+    <button class="burger" aria-label={t('Mở menu')} data-close-label={t('Đóng menu')} aria-expanded="false" aria-controls="menu"><svg width="20" height="20" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round"><path class="b1" d="M3 6h14M3 10h14M3 14h14" /></svg></button>
+    <div class="nav-left"><Logo href={l('/')} /><nav class="links" aria-label={t('Điều hướng chính')}>{NAV.map((n) => <a href={l(n.href)} class:list={{ on: n.key === active }} aria-current={n.key === active ? 'page' : undefined} data-text={t(n.label)}>{t(n.label)}</a>)}</nav></div>
+    <div class="nav-right"><LanguageSwitch /><EmailButton /></div>
   </div>
-  <div class="menu" id="menu"><div>{links.map((l) => <a class="item" href={l.href}>{l.label}<span>›</span></a>)}</div><Button href="#lien-he">Gửi một email</Button></div>
+  <div class="menu" id="menu"><nav aria-label="Menu">{NAV.map((n) => <a class:list={['menu-link', { on: n.key === active }]} href={l(n.href)}>{t(n.label)}<span aria-hidden="true">›</span></a>)}</nav><div class="menu-foot"><EmailButton /><Socials hero /></div></div>
 </header>

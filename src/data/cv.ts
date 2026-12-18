@@ -1,0 +1,48 @@
+// Nội dung CV trong popup, khớp với hai file PDF trong public/cv
+export type Job = { period: string; mode: string; company: string; role: string; intro: string; points: string[]; products: string };
+export type Resume = {
+  name: string; title: string; contact: [string, string, string?][]; aboutLabel: string; about: string; expLabel: string; jobs: Job[];
+  lists: { label: string; items: string[] }[]; eduLabel: string; edu: string[]; linksLabel: string;
+};
+export const resume: Record<'vn' | 'en', Resume> = {
+  vn: {
+    name: 'Trần Phúc Khánh', title: 'Product Designer & Design Lead',
+    contact: [['Email', 'tranphuckhanh68@gmail.com', 'mailto:tranphuckhanh68@gmail.com'], ['Điện thoại / Zalo', '(+84) 867 689 482', 'tel:+84867689482'], ['Telegram', '@axestudio2698', 'https://t.me/axestudio2698']],
+    aboutLabel: 'Giới thiệu',
+    about: 'Product Designer với hơn 6 năm kinh nghiệm trong các sản phẩm SaaS, ứng dụng di động, giao dịch P2P và hệ thống đặt phòng. Mình đi cùng sản phẩm từ nghiên cứu, luồng người dùng đến giao diện hoàn chỉnh, và xây design system giúp cả đội làm việc nhanh, nhất quán.',
+    expLabel: 'Kinh nghiệm làm việc',
+    jobs: [
+      { period: 'Cuối 2026 – Nay', mode: 'Làm từ xa', company: 'Moebit', role: 'Product Designer', intro: 'Các sản phẩm số cho ACV (Cảng hàng không Việt Nam).', points: ['Thiết kế trải nghiệm đổi điểm dành cho hành khách tại sân bay.', 'Thiết kế các cổng quản trị (admin) cho hệ thống, đưa nghiệp vụ phức tạp về những màn hình rõ ràng, nhất quán.', 'Quản lý design system dùng chung giữa các sản phẩm.', 'Làm việc từ xa, báo cáo công việc hằng ngày để cả đội luôn nắm tiến độ.'], products: 'Đổi điểm tại sân bay, cổng quản trị hệ thống' },
+      { period: '2025 – Nay', mode: 'Bán thời gian', company: 'Lutech', role: 'Design Lead, Mobile App', intro: 'Dẫn dắt thiết kế cho nhóm ứng dụng native iOS và Android, song song với công việc chính.', points: ['Định hướng visual cho từng ứng dụng, từ ý tưởng đầu tiên đến giao diện cuối.', 'Xây dựng kịch bản tiếp cận người dùng với gói Premium và quảng cáo, rồi thiết kế luồng mua gói và hiển thị ads.', 'Lên kế hoạch triển khai cho team, điều phối dự án và quản lý đội nhóm.'], products: 'AI Chat, AI Hair, GLP (sức khỏe), Subscriptions Management, Alarm Clock (báo thức), Holy Quran, AreaMap' },
+      { period: '2023 – 2026', mode: 'Toàn thời gian', company: 'Nevel', role: 'Lead UX/UI Designer', intro: 'Công việc chính: sản phẩm SaaS, nền tảng giao dịch P2P, website và ứng dụng fitness.', points: ['Cùng BA phân tích yêu cầu và logic nghiệp vụ, biến vấn đề của người dùng thành cơ hội cho sản phẩm.', 'Xây dựng persona, user flow, site map, storyboard và wireframe làm nền cho từng sản phẩm.', 'Dẫn dắt UI từ ý tưởng, mood board đến hình ảnh hoàn thiện.', 'Xây dựng design system gồm guideline, semantic token, variables và variants, giúp bàn giao cho dev trơn tru hơn.', 'Ứng dụng AI để tối ưu tài liệu và phác thảo sơ đồ người dùng.', 'Lên kế hoạch công việc hằng tuần và lộ trình phát triển cho từng thành viên.'], products: 'ano.trade, gate.com, 2am-studio.com, Prime Fit' },
+      { period: '2022 – 2023', mode: 'Marketing agency', company: 'Plan A Marketing', role: 'UX/UI Designer', intro: 'Website, dashboard và branding cho khách hàng của agency.', points: ['Nghiên cứu sản phẩm tương tự, luồng sử dụng và phản hồi người dùng để định hình MVP.', 'Thiết kế landing page hiển thị tốt trên nhiều thiết bị, chuẩn SEO, đúng thương hiệu và thông điệp của khách hàng.', 'Thiết kế luồng dashboard khách sạn: mini-bar, gift shop, quản lý phòng và đặt dịch vụ F&B.', 'Phát triển và duy trì thư viện design system cùng BA, PM, PO, SEO và marketing.'], products: 'Lazhost, Danang Fantasticity, Toomsara, Chân Trời Góc Bể, Lady Fit' },
+      { period: '2020 – 2022', mode: 'CPA network', company: 'Dynu In Media', role: 'Web Designer', intro: 'Mạng lưới CPA toàn cầu, kết nối nhà quảng cáo và publisher.', points: ['Thiết kế website công ty từ nghiên cứu, wireframe đến bản UI hoàn chỉnh đầu tiên.', 'Đo tốc độ tải trang, hiệu năng trên các thiết bị, thời lượng phiên và lưu lượng để rút ra insight người dùng.', 'Đề xuất key visual và thiết kế ấn phẩm thương hiệu cho mạng xã hội.', 'Học cùng mentor về visual design, UX và nền tảng design system.'], products: 'dynuinmedia.com' },
+    ],
+    lists: [
+      { label: 'Kỹ năng', items: ['Thiết kế sản phẩm', 'Design systems', 'Nghiên cứu UX', 'Key visual', 'Atomic Design', 'Auto layout', 'Prototyping', 'Quản lý đội nhóm', 'Ứng dụng AI'] },
+      { label: 'Công cụ', items: ['Figma', 'Photoshop', 'Illustrator', 'Claude'] },
+      { label: 'Lĩnh vực', items: ['Tài chính', 'Hàng không', 'Sức khỏe', 'Giáo dục', 'Thể thao', 'Thể hình', 'Gaming'] },
+    ],
+    eduLabel: 'Học vấn', edu: ['Đại học FPT Đà Nẵng', 'Ngành Digital Marketing, xếp loại Xuất sắc', 'Chứng chỉ Google trên Coursera'], linksLabel: 'Liên kết',
+  },
+  en: {
+    name: 'Tran Phuc Khanh', title: 'Product Designer & Design Lead',
+    contact: [['Email', 'tranphuckhanh68@gmail.com', 'mailto:tranphuckhanh68@gmail.com'], ['Phone / Zalo', '(+84) 867 689 482', 'tel:+84867689482'], ['Telegram', '@axestudio2698', 'https://t.me/axestudio2698']],
+    aboutLabel: 'Profile',
+    about: 'Product designer with 6+ years of experience across SaaS, mobile apps, P2P trading and booking platforms. I take products from research and user flows to polished UI, and build the design systems that keep teams fast and consistent.',
+    expLabel: 'Experience',
+    jobs: [
+      { period: 'Late 2026 – Present', mode: 'Remote', company: 'Moebit', role: 'Product Designer', intro: 'Digital products for ACV (Airports Corporation of Vietnam).', points: ['Design the points redemption experience passengers use at the airport.', 'Design the admin portals behind these systems, turning complex operations into clear, consistent screens.', 'Manage the design system shared across products.', 'Work fully remotely, with daily progress reports that keep the team aligned.'], products: 'Airport points redemption, admin portals' },
+      { period: '2025 – Present', mode: 'Part-time', company: 'Lutech', role: 'Design Lead, Mobile Apps', intro: 'Lead design for a portfolio of native iOS and Android apps, alongside my main job.', points: ['Set the visual direction for each app, from first concept to final UI.', 'Map how users reach premium plans and ads, then design the paywall and ad flows.', 'Plan the team’s roadmap, run projects and manage the design team day to day.'], products: 'AI Chat, AI Hair, GLP (health), Subscriptions Management, Alarm Clock, Holy Quran, AreaMap' },
+      { period: '2023 – 2026', mode: 'Full-time', company: 'Nevel', role: 'Lead UX/UI Designer', intro: 'My main role, covering SaaS products, P2P trading platforms, web and fitness.', points: ['Worked with business analysts on requirements and business logic, turning user problems into product opportunities.', 'Created personas, user flows, site maps, storyboards and low-fidelity wireframes as the base for each product.', 'Led UI from ideation and mood board to final visuals.', 'Built a design system with guidelines, semantic tokens, variables and variants, making handoff to developers smoother.', 'Used AI to refine documents and sketch user diagrams.', 'Planned the team’s weekly work and a growth roadmap for each member.'], products: 'ano.trade, gate.com, 2am-studio.com, Prime Fit' },
+      { period: '2022 – 2023', mode: 'Marketing agency', company: 'Plan A Marketing', role: 'UX/UI Designer', intro: 'Websites, dashboards and branding for agency clients.', points: ['Studied comparable products, their flows and user feedback to shape the MVP.', 'Designed responsive, SEO-friendly landing pages that carry each client’s brand and message.', 'Designed hotel dashboard flows: mini-bar, gift shop, room management and F&B booking.', 'Maintained the design system library with BA, PM, PO, SEO and marketing teams.'], products: 'Lazhost, Danang Fantasticity, Toomsara, Chan Troi Goc Be, Lady Fit' },
+      { period: '2020 – 2022', mode: 'CPA network', company: 'Dynu In Media', role: 'Web Designer', intro: 'A global CPA network connecting advertisers and publishers.', points: ['Took the company website from research and wireframes to its first complete UI.', 'Measured load speed, device performance, session length and traffic to give the business user insights.', 'Proposed key visuals and designed brand materials for social channels.', 'Trained with a mentor in visual design, UX and design system basics.'], products: 'dynuinmedia.com' },
+    ],
+    lists: [
+      { label: 'Skills', items: ['Product design', 'Design systems', 'UX research', 'Key visuals', 'Atomic Design', 'Auto layout', 'Prototyping', 'Team management', 'AI in design'] },
+      { label: 'Tools', items: ['Figma', 'Photoshop', 'Illustrator', 'Claude'] },
+      { label: 'Industries', items: ['Finance', 'Aviation', 'Health', 'Education', 'Sports', 'Bodybuilding', 'Gaming'] },
+    ],
+    eduLabel: 'Education', edu: ['FPT University Da Nang', 'Digital Marketing, GPA: Excellent', 'Google certificates on Coursera'], linksLabel: 'Links',
+  },
+};

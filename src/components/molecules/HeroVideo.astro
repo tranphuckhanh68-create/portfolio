@@ -1,0 +1,30 @@
+---
+import { useI18n } from '../../i18n';
+// Minh hoạ động ở đầu trang chủ. Trình duyệt không phát được WebM sẽ giữ ảnh poster.
+// Kích thước video chia hết cho 64 để card đồ hoạ không thêm viền đệm đen ở mép.
+const { t } = useI18n(Astro.url);
+---
+<video class="hero-img" width="1024" height="576" poster="/img/hero-poster.webp" autoplay muted loop playsinline disablepictureinpicture role="img" aria-label={t('Hình minh hoạ: nhà thiết kế bận rộn với nhiều cánh tay')}>
+  <source src="/img/hero.webm" type="video/webm" />
+</video>
+<style>
+  video {
+    display: block;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    /* cắt 2px ở mép phòng khi trình duyệt vẽ lẹm viền */
+    clip-path: inset(2px);
+    /* hoà nền trắng của video vào nền trang; trình duyệt cũng vẽ video chung với trang thay vì một lớp riêng */
+    mix-blend-mode: multiply;
+  }
+</style>
+<script>
+  // Tôn trọng cài đặt giảm chuyển động của máy
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLVideoElement>('video.hero-img').forEach((v) => {
+      v.autoplay = false;
+      v.pause();
+      v.currentTime = 0;
+    });
+  }
+</script>

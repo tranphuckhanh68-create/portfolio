@@ -18,3 +18,19 @@ export const CATEGORIES: { key: Category; label: string }[] = [
 ];
 export const catLabel = (c: Category) => CATEGORIES.find((x) => x.key === c)?.label ?? c;
 export const PAGE_SIZE = 10;
+
+// ---------- Bài viết ----------
+export type PostCategory = 'design-system' | 'ux-research' | 'mobile' | 'process';
+export type Row = { name: string; code: string; text: string };
+export type PostBlock = Block
+  | { type: 'text'; text: string }
+  | { type: 'list'; items: string[] }
+  | { type: 'table'; rows: Row[] }
+  | { type: 'formula'; rows: Row[] };
+export type Post = { title: string; slug: string; summary: string; category: PostCategory; tags?: string[]; minutes: number; cover?: string; body?: PostBlock[] };
+export const POST_CATEGORIES: { key: PostCategory; label: string }[] = [
+  { key: 'design-system', label: 'Design system' }, { key: 'ux-research', label: 'UX research' }, { key: 'mobile', label: 'Mobile app' }, { key: 'process', label: 'Quy trình' },
+];
+export const postCatLabel = (c: PostCategory) => POST_CATEGORIES.find((x) => x.key === c)?.label ?? c;
+/** Bài đã có nội dung mới có trang riêng; bài còn lại hiện "Sắp đăng" */
+export const isPublished = (p: Post) => Boolean(p.body?.length);

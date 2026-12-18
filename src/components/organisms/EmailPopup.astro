@@ -1,0 +1,15 @@
+---
+// Figma: Email popup (default, error, sending, failed, success)
+import Icon from '../atoms/Icon.astro';
+import Button from '../atoms/Button.astro';
+import PaperPlane from '../atoms/PaperPlane.astro';
+import ContactForm from '../molecules/ContactForm.astro';
+import { useI18n } from '../../i18n';
+const { t, l } = useI18n(Astro.url);
+---
+<dialog class="pop email" id="pop-email" aria-labelledby="pe-title">
+  <button class="x" type="button" data-close aria-label={t('Đóng')}><Icon name="close" size={20} /></button>
+  <PaperPlane />
+  <div data-view="form"><h2 id="pe-title">{t('Gửi mình một')} <span class="hl">email</span></h2><p class="sub">{t('Kể mình nghe về dự án hoặc câu hỏi của bạn.')}</p><ContactForm id="mail" /></div>
+  <div data-view="done" hidden><h2 tabindex="-1">{t('Đã gửi, cảm')} <span class="hl">{t('ơn bạn!')}</span></h2><p class="sub">{t('Mình sẽ trả lời bạn qua')} <span data-to></span>.</p><Button href={l('/')}>{t('Về trang chủ')}</Button></div>
+</dialog>

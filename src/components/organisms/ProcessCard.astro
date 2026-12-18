@@ -1,25 +1,57 @@
 ---
-// Figma: Process card (Step = 1..4)
-const steps = [
+import { useI18n } from '../../i18n';
+// Figma: Process card (Step = 1..4). Các bước tự trượt ngang rồi lặp lại; bấm số hoặc vuốt để xem bước khác.
+const { t } = useI18n(Astro.url);
+const steps = t([
   ['Tìm hiểu và nghiên cứu', 'Để phác thảo ra được một giao diện (UI) có đầy đủ cơ sở thông tin, trước tiên mình cần phải hiểu được sản phẩm mình làm phục vụ điều gì.'],
   ['Định hình phong cách thiết kế', 'Với mỗi sản phẩm sẽ có mỗi chân dung người dùng cần tiếp cận đến chính xác. Vì vậy, việc lựa chọn ngôn ngữ thiết kế phù hợp là một bước đệm để thành công.'],
   ['Xây dựng hệ thống thư viện thiết kế', 'Màu sắc, kiểu chữ và component được gom về một thư viện chung, giúp giao diện nhất quán và dễ mở rộng về sau.'],
   ['Bàn giao, bảo hành và thử nghiệm người dùng', 'Bàn giao kèm tài liệu rõ ràng, đồng hành cùng dev khi triển khai và thử nghiệm với người dùng thật để tiếp tục cải thiện, cải tiến sản phẩm.'],
-];
+]);
+// Bước 1 được nhân bản ở cuối để vòng lặp trượt tiếp sang phải thay vì chạy ngược về đầu
+const slides = [...steps, steps[0]];
 ---
-<div class="process" data-steps={JSON.stringify(steps)}>
-  <div class="txt"><h3 id="p-title">{steps[3][0]}</h3><p id="p-desc">{steps[3][1]}</p>
-    <div class="steps" role="tablist" aria-label="Các bước trong quy trình">{steps.map((_, i) => <button role="tab" data-step={i} aria-selected={i === 3}>{i + 1}</button>)}</div>
+<div class="process" role="group" aria-label={t('Quy trình làm việc')}>
+  <div class="slides">
+    {slides.map(([title, text], i) => (
+      <article class="step-slide" aria-hidden={i === steps.length ? 'true' : undefined}>
+        <div class="txt"><h3>{title}</h3><p>{text}</p></div>
+        <img src={`/img/art-${(i % steps.length) + 1}.webp`} alt="" width="656" height="546" />
+      </article>
+    ))}
   </div>
-  <img id="p-img" src="/img/step4.svg" alt="" width="384" height="314" />
+  <div class="steps">{steps.map(([title], i) => <button type="button" aria-label={t('Bước {n}: {title}', { n: i + 1, title })} aria-current={i === 0 ? 'step' : undefined}>{i + 1}</button>)}</div>
 </div>
 <script>
-const el = document.querySelector('.process') as HTMLElement;
-const S = JSON.parse(el.dataset.steps!);
-el.querySelectorAll<HTMLButtonElement>('.steps button').forEach((b) => (b.onclick = () => {
-  const i = +b.dataset.step!;
-  document.getElementById('p-title')!.textContent = S[i][0]; document.getElementById('p-desc')!.textContent = S[i][1];
-  (document.getElementById('p-img') as HTMLImageElement).src = `/img/step${i + 1}.svg`;
-  el.querySelectorAll('.steps button').forEach((x, k) => x.setAttribute('aria-selected', String(k === i)));
-}));
+  const DELAY = 4500;
+  const card = document.querySelector<HTMLElement>('.process')!;
+  const track = card.querySelector<HTMLElement>('.slides')!;
+  const buttons = [...card.querySelectorAll<HTMLButtonElement>('.steps button')];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let index = 0;
+  let visible = false;
+  let touching = false;
+  let timer: ReturnType<typeof setTimeout>;
+
+  const go = (i: number, behavior: ScrollBehavior = calm ? 'instant' : 'smooth') => track.scrollTo({ left: i * track.clientWidth, behavior });
+  // Dừng khi đang rê chuột, chạm, dùng bàn phím, hoặc khi phần này nằm ngoài màn hình
+  const paused = () => !visible || touching || document.hidden || card.matches('.process:has(:focus-visible)') || (matchMedia('(hover: hover)').matches && card.matches(':hover'));
+  const schedule = () => {
+    clearTimeout(timer);
+    if (!calm) timer = setTimeout(() => (paused() ? schedule() : go(index + 1)), DELAY);
+  };
+
+  track.addEventListener('scroll', () => {
+    const pos = track.scrollLeft / track.clientWidth;
+    // Tới bản sao của bước 1 thì nhảy về bước 1 thật, mắt không nhận ra
+    if (pos > buttons.length - 0.01) return go(0, 'instant');
+    index = Math.round(pos);
+    buttons.forEach((b, i) => (i === index % buttons.length ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
+    schedule();
+  }, { passive: true });
+  track.addEventListener('touchstart', () => (touching = true), { passive: true });
+  for (const e of ['touchend', 'touchcancel']) track.addEventListener(e, () => (touching = false));
+  buttons.forEach((b, i) => b.addEventListener('click', () => go(i)));
+  addEventListener('resize', () => go(index % buttons.length, 'instant'));
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; schedule(); }, { threshold: 0.5 }).observe(card);
 </script>

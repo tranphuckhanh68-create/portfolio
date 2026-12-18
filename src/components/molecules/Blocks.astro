@@ -1,0 +1,20 @@
+---
+// Các khối nội dung soạn trong Sanity, dùng chung cho dự án và bài viết
+import Shot from '../atoms/Shot.astro';
+import Quote from './Quote.astro';
+import type { PostBlock } from '../../lib/types';
+interface Props { blocks: PostBlock[] }
+const { blocks } = Astro.props;
+---
+{blocks.map((b) => {
+  switch (b.type) {
+    case 'text': return <p>{b.text}</p>;
+    case 'quote': return <Quote text={b.text} by={b.by} />;
+    case 'list': return <ul class="ul">{b.items.map((x) => <li>{x}</li>)}</ul>;
+    case 'table': return <dl class="tbl">{b.rows.map((r) => <div><dt>{r.name}</dt><dd><code>{r.code}</code></dd><dd>{r.text}</dd></div>)}</dl>;
+    case 'formula': return <div class="formula">{b.rows.map((r) => <div><code>{r.code}</code><b>{r.name}</b><span>{r.text}</span></div>)}</div>;
+    case 'image': return <Shot src={b.src} alt={b.alt} caption={b.caption} width={1600} />;
+    case 'pair': return <div class="pair">{b.items.map((x) => <Shot {...x} width={900} />)}</div>;
+    case 'gallery': return <div class="gallery">{b.items.map((x) => <Shot {...x} width={700} />)}</div>;
+  }
+})}

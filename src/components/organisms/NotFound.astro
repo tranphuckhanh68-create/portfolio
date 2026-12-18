@@ -1,0 +1,8 @@
+---
+import Base from '../../layouts/Base.astro';
+import Decor from '../atoms/Decor.astro';
+import Button from '../atoms/Button.astro';
+import { useI18n } from '../../i18n';
+const { t, l } = useI18n(Astro.url);
+---
+<Base title={t('Không tìm thấy trang')}><section class="under-nav"><Decor first /><div class="wrap nf"><b>404</b><h2>{t('Trang này đi lạc mất rồi')}</h2><p class="sub">{t('Đường dẫn có thể đã đổi hoặc không còn tồn tại. Bạn quay về trang chủ để xem tiếp nhé.')}</p><div class="row"><Button href={l('/')}>{t('Về trang chủ')}</Button><Button type="brand" href={l('/du-an')}>{t('Xem dự án')}</Button></div></div></section></Base>

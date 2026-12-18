@@ -1,6 +1,6 @@
 ---
-// Figma: Quote
+// Figma: Quote. Có tên người nói thì thêm dấu ngoặc kép.
 interface Props { text: string; by?: string }
 const { text, by } = Astro.props;
 ---
-<blockquote class="quote"><p>“{text}”</p>{by && <span>{by}</span>}</blockquote>
+<blockquote class="quote"><p>{by ? `“${text}”` : text}</p>{by && <span>{by}</span>}</blockquote>

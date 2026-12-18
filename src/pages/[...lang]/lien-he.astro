@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Decor from '../../components/atoms/Decor.astro';
+import Icon from '../../components/atoms/Icon.astro';
+import Breadcrumb from '../../components/molecules/Breadcrumb.astro';
+import ContactForm from '../../components/molecules/ContactForm.astro';
+import { CHANNELS, LINKS } from '../../data/site';
+import { inBothLangs, useI18n } from '../../i18n';
+export const getStaticPaths = () => inBothLangs();
+const { t, l } = useI18n(Astro.url);
+const more = [['LinkedIn', LINKS.linkedin], ['Behance', LINKS.behance], ['Facebook', LINKS.facebook], ['Upwork', LINKS.upwork]];
+---
+<Base title={t('Liên hệ · Trần Phúc Khánh')} description={t('Các kênh liên hệ với Trần Phúc Khánh: email, điện thoại, Telegram, Discord.')} active="contact">
+<section class="under-nav contact"><Decor n="01 / 05" tag="HERO" first /><div class="wrap">
+  <div class="c-head"><div class="page-head"><Breadcrumb items={[{ label: t('Trang chủ'), href: l('/') }, { label: t('Liên hệ') }]} /><h1>{t('Liên hệ')}</h1><p class="sub">{t('Bạn có dự án cần thiết kế hoặc muốn trao đổi công việc? Chọn kênh bạn thấy tiện nhất.')}</p></div><img src="/img/char-email.svg" alt="" width="759" height="438" /></div>
+  <div class="c-body">
+    <div>
+      <ul class="channels">{CHANNELS.map((c) => (
+        <li>{'href' in c
+          ? <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener"><i><Icon name={c.icon} size={24} /></i><span><small>{t(c.label)}</small><b>{c.value}</b></span></a>
+          : <button type="button" data-copy={c.value}><i><Icon name={c.icon} size={24} /></i><span><small>{t(c.label)}</small><b>{c.value}</b></span><em data-copy-label aria-live="polite">{t('Sao chép')}</em></button>}</li>
+      ))}</ul>
+      <div class="also"><small>{t('Xem thêm về mình')}</small><div>{more.map(([l, h]) => <a href={h} target="_blank" rel="noopener">{l}</a>)}</div></div>
+    </div>
+    <div class="c-card"><h2>{t('Gửi mình một email')}</h2><ContactForm id="page" /></div>
+  </div>
+</div></section>
+</Base>
+<script>import '../../scripts/copy';</script>

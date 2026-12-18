@@ -1,26 +1,41 @@
 ---
-import '../styles/global.css';
+import '@fontsource-variable/alexandria/wght.css';
+import fontLatin from '@fontsource-variable/alexandria/files/alexandria-latin-wght-normal.woff2?url';
+import fontViet from '@fontsource-variable/alexandria/files/alexandria-vietnamese-wght-normal.woff2?url';
+import '../styles/index.css';
+import Loader from '../components/organisms/Loader.astro';
 import NavBar from '../components/organisms/NavBar.astro';
 import Footer from '../components/organisms/Footer.astro';
-interface Props { title: string; description?: string; active?: 'home' | 'projects' }
-const { title, description = 'Portfolio của một Product Designer: dự án, quy trình và kinh nghiệm làm việc.', active } = Astro.props;
+import EmailPopup from '../components/organisms/EmailPopup.astro';
+import CvPopup from '../components/organisms/CvPopup.astro';
+import { useI18n } from '../i18n';
+import type { NavKey } from '../data/site';
+interface Props { title: string; description?: string; active?: NavKey }
+const { lang, t } = useI18n(Astro.url);
+const { title, description = t('Portfolio của Trần Phúc Khánh, Product Designer: dự án, bài viết và kinh nghiệm làm việc.'), active } = Astro.props;
 ---
 <!doctype html>
-<html lang="vi">
+<html lang={lang}>
 <head>
 <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{title}</title><meta name="description" content={description} />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet" />
+{[fontLatin, fontViet].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
+<link rel="preload" href="/img/ring.svg" as="image" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap" rel="stylesheet" />
 </head>
 <body>
+<Loader />
 <NavBar active={active} />
 <main><slot /></main>
 <Footer />
+<EmailPopup />
+<CvPopup />
 <script>
+import '../scripts/popups';
+import '../scripts/contact';
 const $ = (s: string, r: ParentNode = document) => r.querySelector(s) as HTMLElement | null;
 const $$ = (s: string, r: ParentNode = document) => [...r.querySelectorAll(s)] as HTMLElement[];
-// SVG cần viewBox ôm sát hình (logo, minh hoạ about)
+// SVG cần viewBox ôm sát hình (minh hoạ about)
 const cache: Record<string, Promise<string>> = {};
 $$('[data-svg]').forEach(async (el) => {
   try {
@@ -32,10 +47,14 @@ $$('[data-svg]').forEach(async (el) => {
 });
 // menu mobile
 const burger = $('.burger')!, menu = $('#menu')!;
-const setMenu = (o: boolean) => { menu.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); burger.setAttribute('aria-label', o ? 'Đóng menu' : 'Mở menu'); $('.b1')!.setAttribute('d', o ? 'M5 5l10 10M15 5L5 15' : 'M3 6h14M3 10h14M3 14h14'); document.body.style.overflow = o ? 'hidden' : ''; };
+const openLabel = burger.getAttribute('aria-label')!;
+const setMenu = (o: boolean) => { menu.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); burger.setAttribute('aria-label', o ? burger.dataset.closeLabel! : openLabel); $('.b1')!.setAttribute('d', o ? 'M5 5l10 10M15 5L5 15' : 'M3 6h14M3 10h14M3 14h14'); document.body.style.overflow = o ? 'hidden' : ''; };
 burger.onclick = () => setMenu(!menu.classList.contains('open'));
 $$('#menu a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
-$$('.lang').forEach((g) => $$('button', g).forEach((b) => (b.onclick = () => $$('.lang button').forEach((x) => x.setAttribute('aria-pressed', String(x.textContent === b.textContent))))));
+// nền trắng cho thanh menu khi đã cuộn
+const top = $('header.top')!;
+const stuck = () => top.classList.toggle('stuck', scrollY > 8);
+addEventListener('scroll', stuck, { passive: true }); stuck();
 </script>
 </body>
 </html>

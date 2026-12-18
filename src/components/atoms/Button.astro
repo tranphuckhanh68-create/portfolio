@@ -1,7 +1,9 @@
 ---
 // Figma: Button (Type = Black | Brand; trạng thái Hover/Pressed nằm trong CSS)
-interface Props { href?: string; type?: 'black' | 'brand'; class?: string; id?: string }
-const { href, type = 'black', class: cls = '', id } = Astro.props;
+// open: mở popup ("email" hoặc "cv"). Khi trình duyệt tắt JavaScript, nút vẫn dẫn tới href.
+interface Props { href?: string; type?: 'black' | 'brand'; open?: 'email' | 'cv' }
+const { href, type = 'black', open } = Astro.props;
+const out = href?.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {};
 const Tag = href ? 'a' : 'button';
 ---
-<Tag class={`btn ${type} ${cls}`} href={href} id={id}><slot /></Tag>
+<Tag class={`btn ${type}`} href={href} data-open={open} {...out}><slot /></Tag>

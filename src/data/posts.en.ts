@@ -1,0 +1,148 @@
+// Bản tiếng Anh của posts.ts. Mỗi bài giữ đúng "slug" như bản tiếng Việt để nút VN/ENG chuyển qua lại được.
+import type { Post } from '../lib/types';
+
+export const localPostsEn: Post[] = [
+  {
+    slug: 'dat-ten-design-token', title: 'Naming design tokens so developers never have to ask', category: 'design-system', tags: ['Design token'], minutes: 3, cover: '/img/art-3.webp',
+    summary: 'Three token layers, one naming formula and the mistakes that show up at handoff.',
+    body: [
+      { type: 'section', title: 'Why the name matters', text: 'Tokens are where designers and developers speak the same language. If a name only describes a color, like orange/500, the reader has to guess where it belongs. If the name states a role, they can use it right away.' },
+      { type: 'quote', text: 'If you have to open Figma to understand a token name, the name is not finished.' },
+      { type: 'section', title: 'Three token layers', text: 'I split tokens into three layers. Each layer takes its value from the one before it, so changing the brand color means editing one place.' },
+      { type: 'table', rows: [
+        { name: 'Palette', code: 'orange/500', text: 'The raw value, never applied directly to a screen.' },
+        { name: 'Semantic', code: 'surface/brand/default', text: 'The role a color plays in the interface.' },
+        { name: 'Component', code: 'cta/primary/surface', text: 'Used by exactly one component.' },
+      ] },
+      { type: 'section', title: 'The naming formula', text: 'I build names from three parts, from broad to narrow. Read left to right, the name tells you where the token is used, what for and in which state.' },
+      { type: 'formula', rows: [
+        { code: 'surface', name: 'Group', text: 'Background, text or border' },
+        { code: 'brand', name: 'Role', text: 'Its meaning in the interface' },
+        { code: 'hover', name: 'State', text: 'Default, hover, pressed, error' },
+      ] },
+      { type: 'text', text: 'Put together, that gives surface/brand/hover: the brand background color when a user hovers.' },
+      { type: 'section', title: 'Common mistakes' },
+      { type: 'list', items: ['Naming semantic tokens after a color, so the name is wrong once the color changes.', 'Creating tokens for a single screen, which bloats the library fast.', 'Renaming tokens without telling developers, so code and Figma drift apart.', 'Applying a hex code directly to a layer because you are in a hurry.'] },
+      { type: 'section', title: 'Checklist before handoff' },
+      { type: 'list', items: ['Every color, spacing and radius on screen is bound to a token.', 'Every token has a clear scope.', 'Hover, pressed, error and disabled states all have tokens.', 'Names that could confuse people have a one-line description.', 'Developers have reviewed the list of names before they start coding.'] },
+    ],
+  },
+  {
+    slug: 'nghien-cuu-mot-tuan', title: 'User research when you only have a week', category: 'ux-research', tags: ['Interviews'], minutes: 3, cover: '/img/art-1.webp',
+    summary: 'Pick the right question, meet the right people and turn notes into design decisions.',
+    body: [
+      { type: 'section', title: 'Start from the decision', text: 'One week is not enough to learn everything about your users. It is enough to answer one question well. Before booking anyone, I write down the decision the team has to make at the end of the week, then ask: what do we still need to know to make it?' },
+      { type: 'quote', text: 'If no answer would change the design, the question does not need asking.' },
+      { type: 'section', title: 'A five-day plan', text: 'Each day produces one specific thing, so the work does not pile up at the end of the week.' },
+      { type: 'table', rows: [
+        { name: 'Monday', code: 'Question', text: 'Agree on the decision, choose who to meet and send invitations.' },
+        { name: 'Tuesday', code: 'Script', text: 'Write 6 to 8 open questions and try them on a colleague.' },
+        { name: 'Wednesday, Thursday', code: 'Interviews', text: 'Talk to around five people from the same user group.' },
+        { name: 'Friday', code: 'Decision', text: 'Group the notes, draw conclusions and share them with the team.' },
+      ] },
+      { type: 'section', title: 'Ask about what happened', text: 'People predict their own future behavior poorly, but they remember the last time they did something quite well. Instead of "Would you use this feature?", I ask "Tell me about the last time you did this". The details in that story are the real material.' },
+      { type: 'section', title: 'From notes to decisions', text: 'After each session I spend 15 minutes writing down what stood out while it is still fresh. At the end of the week I group similar points and rewrite each group as one sentence in three parts.' },
+      { type: 'formula', rows: [
+        { code: 'Observation', name: 'What we saw', text: 'Something several people did or said' },
+        { code: 'Cause', name: 'Why', text: 'What made them act that way' },
+        { code: 'Decision', name: 'So what', text: 'What the design will change' },
+      ] },
+      { type: 'section', title: 'What to remember' },
+      { type: 'list', items: ['Five interviews reveal problems. They do not prove percentages.', 'Invite a developer or PM to at least one session, so they hear it first-hand.', 'State clearly what you still do not know, so nobody treats a guess as a conclusion.'] },
+    ],
+  },
+  {
+    slug: 'dinh-huong-visual', title: 'Setting the visual direction for a new app', category: 'mobile', tags: ['Visual'], minutes: 3, cover: '/img/art-2.webp',
+    summary: 'From mood board to a first screen the whole team reads the same way.',
+    body: [
+      { type: 'section', title: 'Words before images', text: 'A mood board easily turns into a folder of pretty pictures. I start with three adjectives for how the app should feel, plus one it should avoid. For example: calm, clear, warm, and not childish. Every image added later has to fit those words.' },
+      { type: 'section', title: 'A mood board with reasons', text: 'For each reference I note exactly what I am borrowing: the corner radius, the spacing rhythm or the way color is used. Without a note, everyone on the team looks at the same image and sees something different.' },
+      { type: 'quote', text: 'One image with a single line of reasoning is worth more than ten you simply like.' },
+      { type: 'section', title: 'Two directions, one screen', text: 'I choose the most important screen and design it in two clearly different directions. The same content on both sides helps people compare the style instead of debating features.' },
+      { type: 'list', items: ['Use real content, not filler text.', 'Pick a busy screen, because an empty one looks good in any style.', 'Try both light and dark mode if the app will support both.', 'Check it on a real phone, not only in Figma.'] },
+      { type: 'section', title: 'Lock it into rules', text: 'Once a direction is chosen, I turn it into the first set of rules. At this point only the basics need settling.' },
+      { type: 'table', rows: [
+        { name: 'Color', code: 'brand, neutral', text: 'One brand color, one neutral scale and the status colors.' },
+        { name: 'Type', code: 'title, body, caption', text: 'Three or four sizes are enough to start.' },
+        { name: 'Shape', code: 'radius, icon', text: 'One corner radius and one icon stroke weight.' },
+      ] },
+      { type: 'text', text: 'The next screens will show which rules are missing. Adding them when needed is faster than trying to think of everything up front.' },
+    ],
+  },
+  {
+    slug: 'thiet-ke-paywall', title: 'Designing a clear paywall that is easy to choose from', category: 'mobile', tags: ['Premium'], minutes: 3, cover: '/img/art-4.webp',
+    summary: 'Present plans, prices and benefits so users can decide with confidence.',
+    body: [
+      { type: 'section', title: 'What people want to know', text: 'In front of a paywall, people usually have three questions: what do I get, how much does it cost, and can I cancel? A good screen answers all three before they have to scroll or tap.' },
+      { type: 'section', title: 'Benefits first, features second', text: '"Unlimited exports" is a feature. "Send files to clients without a watermark" is a benefit. I write three or four benefits in the words users actually use, and put the one tied to what they were just doing at the top.' },
+      { type: 'section', title: 'Make prices easy to compare', text: 'A yearly plan is often shown as a monthly price so it looks smaller. That is fine, as long as the total that will be charged is clear and right next to it.' },
+      { type: 'table', rows: [
+        { name: 'Plan name', code: 'Yearly', text: 'Short, and says how long it lasts.' },
+        { name: 'Charged', code: 'Total', text: 'The exact amount leaving the account, in readable type.' },
+        { name: 'Equivalent', code: 'Per month', text: 'For comparison only, smaller than the total.' },
+      ] },
+      { type: 'quote', text: 'If users are surprised when the bill arrives, the paywall has failed, even if they tapped buy.' },
+      { type: 'section', title: 'Things I avoid' },
+      { type: 'list', items: ['Hiding the close button or making it too faint to see.', 'Countdown timers for offers that never end.', 'Preselecting the most expensive plan without making that obvious.', 'Guilt-tripping labels on the decline button.'] },
+      { type: 'section', title: 'Before release' },
+      { type: 'list', items: ['The renewal date and how to cancel are on the same screen as the buy button.', 'There is a "Restore purchases" button for people who already paid.', 'Loading, payment error and success states are all designed.', 'Prices come from the store, so every country sees its own currency.'] },
+    ],
+  },
+  {
+    slug: 'checklist-ban-giao', title: 'A design handoff checklist for developers', category: 'process', tags: ['Handoff'], minutes: 2, cover: '/img/plane.svg',
+    summary: 'What your file needs before you message "all done".',
+    body: [
+      { type: 'section', title: 'Handoff is a conversation', text: 'The file is only half of a handoff. The other half is making sure the people building it understand why the screen looks that way. This is the list I go through before every handoff.' },
+      { type: 'section', title: 'A tidy file' },
+      { type: 'list', items: ['Screens that are ready to build sit on their own page, away from drafts.', 'Frames are named after the screen and its state.', 'Every color, text style and spacing uses a token or style from the library.', 'Auto layout is set up, so stretching a frame shows how the screen responds.'] },
+      { type: 'section', title: 'Every state', text: 'Developers usually have to ask because the design only shows the ideal case. I check each screen against this table.' },
+      { type: 'table', rows: [
+        { name: 'Empty', code: 'empty', text: 'No data yet: what does the user see and what should they do?' },
+        { name: 'Loading', code: 'loading', text: 'Skeleton or spinner, and where it appears.' },
+        { name: 'Error', code: 'error', text: 'Connection lost, wrong input or no permission.' },
+        { name: 'Too long', code: 'overflow', text: 'Long names, large numbers and very long lists.' },
+      ] },
+      { type: 'section', title: 'Notes for what images cannot show' },
+      { type: 'list', items: ['Where each button leads and what happens if the action fails.', 'How long motion lasts and what triggers it.', 'Validation rules for each field.', 'What is out of scope for this release.'] },
+      { type: 'quote', text: 'A question developers ask twice should become a note in the file.' },
+      { type: 'section', title: 'After handoff', text: 'I book a short walkthrough of the file, then check the real build before release. Small differences are cheapest to fix while the code is still fresh.' },
+    ],
+  },
+  {
+    slug: 'dung-ai-trong-quy-trinh', title: 'Where to use AI in the design process', category: 'process', tags: ['AI'], minutes: 3, cover: '/img/hero.svg',
+    summary: 'What you can hand to AI, and what designers should still do themselves.',
+    body: [
+      { type: 'section', title: 'Ask who is accountable', text: 'I do not split work by what AI can or cannot do, because that line keeps moving. I ask: if the result is wrong, will I notice? If yes, I hand it over. If not, I do it myself or ask someone who knows.' },
+      { type: 'section', title: 'What I hand over' },
+      { type: 'list', items: ['Summarizing long documents, then reopening the original for the important parts.', 'Suggesting several ways to write a button or an error message.', 'Creating varied sample data to test a layout.', 'Listing states I may have missed on a screen.', 'Building a quick prototype to see how an idea feels.'] },
+      { type: 'section', title: 'What I keep' },
+      { type: 'list', items: ['Talking to users and listening to what they leave unsaid.', 'Choosing which problem is worth solving first.', 'Deciding what to remove from a screen.', 'Being accountable for the final version that ships.'] },
+      { type: 'quote', text: 'AI helps me get more options. Choosing is still my job.' },
+      { type: 'section', title: 'A good request has three parts', text: 'Vague results usually come from vague requests. I include all three parts below.' },
+      { type: 'formula', rows: [
+        { code: 'Context', name: 'For whom', text: 'Who the users are and where they are in the flow' },
+        { code: 'Limits', name: 'Constraints', text: 'Length, tone and what already exists' },
+        { code: 'Sample', name: 'Example', text: 'One good result to follow' },
+      ] },
+      { type: 'section', title: 'Two habits to keep', text: 'Do not paste customer data or confidential information into a tool the company has not approved. And always check numbers and quotes against the original source, because AI can be wrong in a very confident voice.' },
+    ],
+  },
+  {
+    slug: 'bao-cao-hang-ngay', title: 'Daily updates when you work remotely', category: 'process', tags: ['Remote'], minutes: 2, cover: '/img/char-email.svg',
+    summary: 'A short update format that keeps the whole team aware of where things stand.',
+    body: [
+      { type: 'section', title: 'Why write every day', text: 'In an office, people know what you are doing by walking past your desk. Remotely, silence is easily read as being stuck. A few lines at the end of the day cut down on check-in messages and help the team plan around each other.' },
+      { type: 'section', title: 'The format I use', text: 'Three parts, about one or two lines each. It takes less than five minutes to write and even less to read.' },
+      { type: 'formula', rows: [
+        { code: 'Done', name: 'Today', text: 'What was finished, with a link to see it' },
+        { code: 'Next', name: 'Tomorrow', text: 'The most important thing to do' },
+        { code: 'Need', name: 'Blocked', text: 'Who needs to answer what, and by when' },
+      ] },
+      { type: 'section', title: 'An example' },
+      { type: 'list', items: ['Done: the sign-up screen with its error states, file link attached.', 'Next: the password reset flow.', 'Need: the PM to confirm whether phone sign-up is included, before noon tomorrow.'] },
+      { type: 'quote', text: '"Working on the sign-up screen" says you are busy. "Error states done, waiting on copy" says where the work is.' },
+      { type: 'section', title: 'Keep it light' },
+      { type: 'list', items: ['Write about results, not hours worked.', 'Put it in one fixed place, so anyone can look back.', 'Raise anything urgent right away instead of saving it for the update.', 'If there is nothing new, one line saying so is enough.'] },
+    ],
+  },
+];

@@ -1,0 +1,22 @@
+---
+import { useI18n } from '../../i18n';
+// Form gửi email, dùng ở trang Liên hệ và popup. Gửi qua Netlify Forms (form tên "lien-he").
+// Trạng thái: mặc định, lỗi ô nhập, đang gửi, gửi hỏng, đã gửi. Xử lý trong src/scripts/contact.ts
+interface Props { id: string }
+const { t } = useI18n(Astro.url);
+const { id } = Astro.props;
+const f = (n: string) => `${id}-${n}`;
+---
+<form class="cform" name="lien-he" method="POST" action="/lien-he" data-netlify="true" netlify-honeypot="website" data-contact>
+  <input type="hidden" name="form-name" value="lien-he" />
+  <p hidden><label>{t('Bỏ trống ô này')} <input name="website" tabindex="-1" autocomplete="off" /></label></p>
+  <div class="two">
+    <div class="field"><label for={f('ten')}>{t('Tên của bạn')}</label><input id={f('ten')} name="ten" autocomplete="name" placeholder={t('Ví dụ: Minh Anh')} required aria-describedby={f('ten-e')} /><small class="err" id={f('ten-e')}></small></div>
+    <div class="field"><label for={f('email')}>{t('Email của bạn')}</label><input id={f('email')} name="email" type="email" autocomplete="email" placeholder={t('ban@email.com')} required aria-describedby={f('email-e')} /><small class="err" id={f('email-e')}></small></div>
+  </div>
+  <div class="field"><label for={f('tieu-de')}>{t('Tiêu đề')}</label><input id={f('tieu-de')} name="tieu-de" placeholder={t('Ví dụ: Thiết kế app đặt lịch')} required aria-describedby={f('tieu-de-e')} /><small class="err" id={f('tieu-de-e')}></small></div>
+  <div class="field"><label for={f('noi-dung')}>{t('Nội dung')}</label><textarea id={f('noi-dung')} name="noi-dung" rows="5" placeholder={t('Bạn đang cần thiết kế gì, khi nào cần xong?')} required aria-describedby={f('noi-dung-e')}></textarea><small class="err" id={f('noi-dung-e')}></small></div>
+  <div class="fail" role="alert" hidden>{t('Chưa gửi được. Nội dung vẫn còn nguyên, bạn kiểm tra mạng rồi thử lại nhé.')} <a data-mailto href="#">{t('Hoặc gửi bằng ứng dụng email')}</a></div>
+  <button class="btn brand" type="submit">{t('Gửi email')}</button>
+  <p class="note">{t('Mình sẽ trả lời sớm thôi')}</p>
+</form>

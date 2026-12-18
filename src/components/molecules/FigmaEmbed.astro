@@ -1,11 +1,13 @@
 ---
 // Figma: Figma embed. Có link thì nhúng file thật, chưa có thì hiện ô giữ chỗ.
 import Icon from '../atoms/Icon.astro';
+import { useI18n } from '../../i18n';
 interface Props { url?: string; title?: string }
-const { url, title = 'File thiết kế' } = Astro.props;
+const { t } = useI18n(Astro.url);
+const { url, title = t('File thiết kế') } = Astro.props;
 const src = url ? `https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(url)}` : undefined;
 ---
 <div class="embed">
-  <header><div><Icon name="figma" size={24} /><span><b>{title}</b><small>Figma</small></span></div>{url && <a class="go" href={url} target="_blank" rel="noopener">Mở trong Figma <Icon name="out" /></a>}</header>
-  <div class="stage">{src ? <iframe src={src} title={title} loading="lazy" allowfullscreen></iframe> : <span class="ph">[ CHƯA CÓ LINK FIGMA ]</span>}</div>
+  <header><div><Icon name="figma" size={24} /><span><b>{title}</b><small>Figma</small></span></div>{url && <a class="go" href={url} target="_blank" rel="noopener">{t('Mở trong Figma')} <Icon name="out" /></a>}</header>
+  <div class="frame">{src ? <iframe src={src} title={title} loading="lazy" allowfullscreen></iframe> : <span class="ph">{t('[ CHƯA CÓ LINK FIGMA ]')}</span>}</div>
 </div>

@@ -1,0 +1,10 @@
+---
+import Base from '../../../layouts/Base.astro';
+import BlogsList from '../../../components/organisms/BlogsList.astro';
+import { getPosts } from '../../../lib/sanity';
+import { inBothLangs, useI18n } from '../../../i18n';
+export const getStaticPaths = () => inBothLangs();
+const { t, lang } = useI18n(Astro.url);
+const all = await getPosts(lang);
+---
+<Base title={t('Blogs · Trần Phúc Khánh')} description={t('Ghi chép về design system, nghiên cứu người dùng và cách làm việc.')} active="blogs"><BlogsList all={all} /></Base>

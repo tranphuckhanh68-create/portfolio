@@ -1,0 +1,9 @@
+---
+// Nút "Sơ yếu lý lịch": mở popup CV
+import Button from './Button.astro';
+import { CV } from '../../data/site';
+import { useI18n } from '../../i18n';
+interface Props { type?: 'black' | 'brand' }
+const { t, lang } = useI18n(Astro.url);
+---
+<Button type={Astro.props.type} href={lang === 'en' ? CV.en : CV.vn} open="cv">{t('Sơ yếu lý lịch')}</Button>
