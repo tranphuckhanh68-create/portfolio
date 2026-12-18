@@ -171,6 +171,87 @@ a.pg:hover {
   flex-wrap: wrap;
 }
 
+/* Thanh bám dưới menu khi cuộn: cao 0 nên không đẩy nội dung */
+.has-bar {
+  --bar: 136px;
+}
+
+.p-bar {
+  position: sticky;
+  top: var(--nav);
+  height: 0;
+  z-index: 10;
+}
+
+.p-bar-in {
+  position: absolute;
+  top: 0;
+  left: calc(var(--pad)*-1);
+  right: calc(var(--pad)*-1);
+  height: var(--bar);
+  padding: 8px var(--pad) 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 48px;
+  background: rgba(255, 255, 255, .92);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-12px);
+  transition: opacity .2s, transform .2s, visibility .2s;
+}
+
+.p-bar.on .p-bar-in {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.p-bar-in > div:first-child {
+  flex: 1;
+  min-width: 0;
+  align-self: center;
+}
+
+.p-bar b {
+  display: block;
+  font-size: 32px;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.p-bar p {
+  margin-top: 8px;
+  max-width: 620px;
+  color: var(--n800);
+  font-size: 18px;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.p-bar .d-actions {
+  flex: none;
+  flex-wrap: nowrap;
+}
+
+.has-bar .block {
+  scroll-margin-top: calc(var(--nav) + var(--bar) + 24px);
+}
+
+.has-bar .toc {
+  top: calc(var(--nav) + var(--bar) + 24px);
+  max-height: calc(100vh - var(--nav) - var(--bar) - 40px);
+  overflow-y: auto;
+}
+
 .linkbtn {
   display: inline-flex;
   align-items: center;
@@ -595,6 +676,41 @@ figcaption {
   .d-actions .linkbtn {
     flex: 1;
     justify-content: center;
+  }
+
+  /* Điện thoại: chỉ giữ tên và nút chính để không che nội dung */
+  .has-bar {
+    --bar: 64px;
+  }
+
+  .p-bar-in {
+    align-items: center;
+    gap: 16px;
+    padding: 0 var(--pad) 8px;
+  }
+
+  .p-bar b {
+    font-size: 18px;
+  }
+
+  .p-bar p,
+  .p-bar .linkbtn {
+    display: none;
+  }
+
+  .p-bar .d-actions,
+  .p-bar .d-actions .btn {
+    width: auto;
+  }
+
+  .p-bar .d-actions .btn {
+    height: 44px;
+    padding: 0 16px;
+    font-size: 14px;
+  }
+
+  .has-bar .toc {
+    max-height: none;
   }
 
   .meta {

@@ -12,6 +12,7 @@ import Blocks from '../../../components/molecules/Blocks.astro';
 import Toc from '../../../components/molecules/Toc.astro';
 import FigmaEmbed from '../../../components/molecules/FigmaEmbed.astro';
 import GithubRepoCard from '../../../components/molecules/GithubRepoCard.astro';
+import ProjectBar from '../../../components/molecules/ProjectBar.astro';
 import ProjectCard from '../../../components/molecules/ProjectCard.astro';
 import { getProjects } from '../../../lib/sanity';
 import { groupParts, num, type Part } from '../../../lib/parts';
@@ -32,7 +33,7 @@ if (p.figmaUrl || p.figmaTitle) parts.push({ title: t('File thiết kế'), kind
 if (p.results?.length) parts.push({ title: t('Kết quả'), kind: 'results', blocks: [] });
 ---
 <Base title={`${p.title} · ${t('Dự án')}`} description={p.summary} active="projects">
-<section class="under-nav"><Decor n="01 / 05" tag="HERO" first /><div class="wrap">
+<section class="under-nav has-bar"><Decor n="01 / 05" tag="HERO" first /><div class="wrap">
   <div class="d-head">
     <a class="back" href={l('/du-an')}><Icon name="back" />{t('Tất cả dự án')}</a>
     <div class="d-title">
@@ -40,6 +41,7 @@ if (p.results?.length) parts.push({ title: t('Kết quả'), kind: 'results', bl
       <div class="d-actions">{p.figmaUrl && <LinkButton href={p.figmaUrl} icon="figma">{t('File Figma')}</LinkButton>}{p.stores?.includes('apple') && p.appStoreUrl && <LinkButton href={p.appStoreUrl} icon="apple">App Store</LinkButton>}{p.stores?.includes('ch-play') && p.chPlayUrl && <LinkButton href={p.chPlayUrl} icon="ch-play">CH Play</LinkButton>}{p.demoUrl && <Button href={p.demoUrl}>{t('Xem bản chạy thử')}</Button>}</div>
     </div>
   </div>
+  <ProjectBar title={p.title} summary={p.summary}>{p.figmaUrl && <LinkButton href={p.figmaUrl} icon="figma">{t('File Figma')}</LinkButton>}{p.stores?.includes('apple') && p.appStoreUrl && <LinkButton href={p.appStoreUrl} icon="apple">App Store</LinkButton>}{p.stores?.includes('ch-play') && p.chPlayUrl && <LinkButton href={p.chPlayUrl} icon="ch-play">CH Play</LinkButton>}{p.demoUrl && <Button href={p.demoUrl}>{t('Xem bản chạy thử')}</Button>}</ProjectBar>
   <div class="cover pcover">{hasCover ? <Cover pc={[p.cover, p.coverMobile, p.cardCover, p.cardCoverMobile]} mobile={[p.coverMobile, p.cover, p.cardCoverMobile, p.cardCover]} w={2560} wMobile={1440} /> : <span class="ph">[ COVER ]</span>}</div>
   <div class="meta"><MetaItem label={t('Vai trò')} value={p.role} /><MetaItem label={t('Thời gian')} value={p.period} /><MetaItem label={t('Nền tảng')} value={p.platform} /><MetaItem label={t('Nhóm')} value={p.team} /><MetaItem label={t('Công cụ')} value={p.tools} /></div>
   <div class="article">

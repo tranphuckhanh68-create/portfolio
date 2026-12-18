@@ -1,0 +1,23 @@
+---
+// Figma: trang dự án, trạng thái cuộn. Tên, tóm tắt và các nút bám dưới menu khi phần tiêu đề đã cuộn qua.
+interface Props { title: string; summary?: string }
+const { title, summary } = Astro.props;
+---
+<div class="p-bar" inert>
+  <div class="p-bar-in">
+    <div><b>{title}</b>{summary && <p>{summary}</p>}</div>
+    <div class="d-actions"><slot /></div>
+  </div>
+</div>
+<script>
+  // Hiện khi tiêu đề trôi lên sau menu; lúc ẩn thì inert để bàn phím và trình đọc màn hình bỏ qua bản lặp này
+  const bar = document.querySelector<HTMLElement>('.p-bar');
+  const title = document.querySelector('.d-title');
+  if (bar && title) {
+    new IntersectionObserver(([e]) => {
+      const on = !e.isIntersecting && e.boundingClientRect.top < 0;
+      bar.classList.toggle('on', on);
+      bar.inert = !on;
+    }, { rootMargin: '-84px 0px 0px 0px' }).observe(title);
+  }
+</script>
