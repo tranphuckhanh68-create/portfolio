@@ -11,7 +11,7 @@ export type Project = {
   /** Ảnh bìa: thẻ dự án (PC, mobile) và đầu trang dự án (PC, mobile) */
   cardCover?: string; cardCoverMobile?: string; cover?: string; coverMobile?: string;
   status?: string; role?: string; period?: string; platform?: string; team?: string; tools?: string;
-  demoUrl?: string; appStoreUrl?: string; chPlayUrl?: string; figmaUrl?: string; figmaTitle?: string;
+  demoUrl?: string; stores?: ('apple' | 'ch-play')[]; appStoreUrl?: string; chPlayUrl?: string; figmaUrl?: string; figmaTitle?: string;
   githubRepo?: string; githubDescription?: string; githubLanguage?: string;
   results?: { value: string; label: string }[]; body?: Block[];
 };

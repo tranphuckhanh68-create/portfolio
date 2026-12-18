@@ -15,7 +15,7 @@ const shot = `{ "src": image.asset->url, "alt": alt, caption }`;
 const query = `*[_type == "project" && defined(slug.current)] | order(coalesce(order, 999) asc, year desc, _createdAt desc) {
   title, "slug": slug.current, summary, category, tags, year, featured, status,
   ${img('cardCover')}, ${img('cardCoverMobile')}, ${img('cover')}, ${img('coverMobile')},
-  role, period, platform, team, tools, demoUrl, appStoreUrl, chPlayUrl, figmaUrl, figmaTitle, githubRepo, githubDescription, githubLanguage,
+  role, period, platform, team, tools, demoUrl, stores, appStoreUrl, chPlayUrl, figmaUrl, figmaTitle, githubRepo, githubDescription, githubLanguage,
   results[]{ value, label },
   body[]{
     "type": select(_type == "sectionBlock" => "section", _type == "imageBlock" => "image", _type == "pairBlock" => "pair", _type == "galleryBlock" => "gallery", _type == "quoteBlock" => "quote"),

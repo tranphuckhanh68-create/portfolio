@@ -25,7 +25,7 @@ export const sampleProjects: Project[] = names.map(([title, category, tags], i) 
   summary: 'Thiết kế lại luồng chuyển tiền để người dùng lớn tuổi hoàn tất giao dịch chỉ trong 3 bước.',
   status: category === 'mobile' ? 'Đã có trên App store' : 'Đang hoạt động',
   role: 'Product Designer', period: '03 — 08 / 2025', platform: 'iOS, Android', team: '1 designer, 4 dev, 1 PM', tools: 'Figma, Maze, GitHub',
-  appStoreUrl: 'https://apps.apple.com', chPlayUrl: 'https://play.google.com/store',
+  stores: ['apple', 'ch-play'], appStoreUrl: 'https://apps.apple.com', chPlayUrl: 'https://play.google.com/store',
   figmaTitle: title + ' · UI Kit & Prototype', githubRepo: 'ten-github/' + slugify(title) + '-ui',
   githubDescription: 'Bộ component của dự án, kèm Storybook và bài kiểm tra tương phản.', githubLanguage: 'TypeScript',
   results: [{ value: '3 bước', label: 'thay cho 7 bước trước đây' }, { value: '+41%', label: 'tỉ lệ hoàn tất giao dịch' }, { value: '−58%', label: 'cuộc gọi hỗ trợ về chuyển tiền' }],

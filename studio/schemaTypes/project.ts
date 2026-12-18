@@ -1,4 +1,4 @@
-import { defineArrayMember, defineField, defineType } from 'sanity';
+import { defineArrayMember, defineField, defineType, type ConditionalPropertyCallback } from 'sanity';
 
 /** Ô ảnh bìa: nhắc khi ảnh sai tỉ lệ hoặc quá nhỏ (kích thước nằm sẵn trong mã ảnh của Sanity) */
 const coverField = (name: string, title: string, w: number, h: number, where: string) =>
@@ -16,9 +16,18 @@ const coverField = (name: string, title: string, w: number, h: number, where: st
     }).warning(),
   });
 
+// Ô link chỉ hiện khi đã tick cửa hàng tương ứng, và khi đó bắt buộc phải điền
+const storeLink = (name: string, title: string, store: string, host: string) => defineField({
+  name, title, type: 'url', group: 'links', description: `Dạng https://${host}/...`,
+  hidden: ({ document }) => !(document?.stores as string[] | undefined)?.includes(store),
+  validation: (r) => r.custom((v, { document }) => !(document?.stores as string[] | undefined)?.includes(store) || Boolean(v) || `Điền ${title} hoặc bỏ tick`),
+});
+// Ô GitHub chỉ còn hiện ở dự án đã có repo
+const noRepo: ConditionalPropertyCallback = ({ document }) => !document?.githubRepo;
+
 export const project = defineType({
   name: 'project', title: 'Dự án', type: 'document',
-  groups: [{ name: 'main', title: 'Thông tin chính', default: true }, { name: 'meta', title: 'Thông tin phụ' }, { name: 'links', title: 'Link' }, { name: 'body', title: 'Nội dung bài' }],
+  groups: [{ name: 'main', title: 'Thông tin chính', default: true }, { name: 'meta', title: 'Thông tin phụ' }, { name: 'links', title: 'Figma & Cửa hàng app' }, { name: 'body', title: 'Nội dung bài' }],
   fieldsets: [{ name: 'covers', title: 'Ảnh bìa (4 ảnh)', description: 'Mỗi vị trí một ảnh riêng để không bị cắt.', options: { columns: 2 } }],
   fields: [
     defineField({ name: 'title', title: 'Tên dự án', type: 'string', group: 'main', validation: (r) => r.required() }),
@@ -40,13 +49,14 @@ export const project = defineType({
     defineField({ name: 'team', title: 'Nhóm', type: 'string', group: 'meta' }),
     defineField({ name: 'tools', title: 'Công cụ', type: 'string', group: 'meta' }),
     defineField({ name: 'demoUrl', title: 'Link bản chạy thử', type: 'url', group: 'links' }),
-    defineField({ name: 'appStoreUrl', title: 'Link App Store', type: 'url', group: 'links', description: 'Có link thì trang dự án hiện nút App Store' }),
-    defineField({ name: 'chPlayUrl', title: 'Link CH Play', type: 'url', group: 'links', description: 'Có link thì trang dự án hiện nút CH Play' }),
+    defineField({ name: 'stores', title: 'Nút cửa hàng', type: 'array', group: 'links', description: 'Tick cửa hàng nào thì đầu trang dự án hiện nút đó', of: [defineArrayMember({ type: 'string' })], options: { list: [{ title: 'App Store', value: 'apple' }, { title: 'CH Play', value: 'ch-play' }], layout: 'grid' } }),
+    storeLink('appStoreUrl', 'Link App Store', 'apple', 'apps.apple.com'),
+    storeLink('chPlayUrl', 'Link CH Play', 'ch-play', 'play.google.com'),
     defineField({ name: 'figmaUrl', title: 'Link file Figma', type: 'url', group: 'links', description: 'File cần bật chia sẻ "Anyone with the link can view" thì mới nhúng được' }),
     defineField({ name: 'figmaTitle', title: 'Tên file Figma', type: 'string', group: 'links' }),
-    defineField({ name: 'githubRepo', title: 'Repo GitHub', type: 'string', group: 'links', description: 'Dạng ten-tai-khoan/ten-repo', validation: (r) => r.regex(/^[\w.-]+\/[\w.-]+$/, { name: 'owner/repo' }) }),
-    defineField({ name: 'githubDescription', title: 'Mô tả repo', type: 'text', rows: 2, group: 'links' }),
-    defineField({ name: 'githubLanguage', title: 'Ngôn ngữ chính', type: 'string', group: 'links' }),
+    defineField({ name: 'githubRepo', title: 'Repo GitHub', type: 'string', group: 'links', hidden: noRepo, description: 'Dạng ten-tai-khoan/ten-repo', validation: (r) => r.regex(/^[\w.-]+\/[\w.-]+$/, { name: 'owner/repo' }) }),
+    defineField({ name: 'githubDescription', title: 'Mô tả repo', type: 'text', rows: 2, group: 'links', hidden: noRepo }),
+    defineField({ name: 'githubLanguage', title: 'Ngôn ngữ chính', type: 'string', group: 'links', hidden: noRepo }),
     defineField({ name: 'body', title: 'Nội dung bài', type: 'array', group: 'body', description: 'Bắt đầu bằng một "Phần mới", rồi thêm ảnh hoặc trích dẫn bên dưới nó',
       of: [defineArrayMember({ type: 'sectionBlock' }), defineArrayMember({ type: 'imageBlock' }), defineArrayMember({ type: 'pairBlock' }), defineArrayMember({ type: 'galleryBlock' }), defineArrayMember({ type: 'quoteBlock' })] }),
     defineField({ name: 'results', title: 'Kết quả (tối đa 3 ô)', type: 'array', group: 'body', validation: (r) => r.max(3),
