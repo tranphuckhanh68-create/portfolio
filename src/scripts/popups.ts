@@ -13,7 +13,13 @@ $$<HTMLElement>('[data-open]').forEach((el) => el.addEventListener('click', (e) 
 }));
 $$<HTMLDialogElement>('dialog.pop').forEach((d) => {
   d.addEventListener('close', lock);
-  d.addEventListener('click', (e) => { if (e.target === d || (e.target as HTMLElement).closest('[data-close]')) d.close(); });
+  // Chỉ đóng khi bắt đầu chạm ở ngoài popup. Popup CV phủ cả màn hình nên phần trống của nó là "ngoài".
+  let outside = false;
+  d.addEventListener('pointerdown', (e) => {
+    const r = d.getBoundingClientRect();
+    outside = e.target === d && (d.id === 'pop-cv' || e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom);
+  });
+  d.addEventListener('click', (e) => { if ((e.target === d && outside) || (e.target as HTMLElement).closest('[data-close]')) d.close(); });
 });
 
 function setLang(lang: string) {
@@ -24,25 +30,20 @@ function setLang(lang: string) {
 }
 $$<HTMLButtonElement>('.lang button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang!)));
 
-// Bàn phím điện thoại: ép popup email nằm gọn trong phần màn hình còn thấy được
-const vv = window.visualViewport;
-const mail = document.getElementById('pop-email') as HTMLDialogElement | null;
-if (vv && mail) {
-  let full = vv.height, width = vv.width, shift = 0;
-  const fit = (e?: Event) => {
-    if (vv.scale > 1.01) return; // đang phóng to bằng hai ngón
-    if (Math.abs(vv.width - width) > 50) { width = vv.width; full = 0; } // xoay máy
-    full = Math.max(full, vv.height);
-    const typing = mail.open && full - vv.height > 150 && matchMedia('(max-width: 600px)').matches;
-    document.documentElement.classList.toggle('typing', typing);
-    if (typing) {
-      mail.style.maxHeight = `${vv.height - 12}px`;
-      shift += vv.offsetTop + vv.height - mail.getBoundingClientRect().bottom;
-      mail.style.translate = `0 ${shift}px`;
-      if (e?.type === 'resize') mail.querySelector(':focus')?.scrollIntoView({ block: 'nearest' });
-    } else { shift = 0; mail.style.maxHeight = mail.style.translate = ''; }
+// Đang gõ trên điện thoại: popup email phủ cả màn hình, các ô nằm phía trên nên bàn phím không che.
+// Không đo chiều cao bàn phím vì iPhone báo số không ổn định.
+const mail = document.getElementById('pop-email');
+if (mail) {
+  const phone = matchMedia('(max-width: 600px) and (pointer: coarse)');
+  let timer = 0;
+  const setTyping = (on: boolean) => document.documentElement.classList.toggle('typing', on);
+  const sync = () => {
+    clearTimeout(timer);
+    const inField = () => phone.matches && mail.contains(document.activeElement) && !!document.activeElement?.matches('input, textarea');
+    if (inField()) setTyping(true);
+    else timer = window.setTimeout(() => setTyping(inField()), 250); // đợi cú chạm vào nút xong rồi mới đổi bố cục
   };
-  vv.addEventListener('resize', fit);
-  vv.addEventListener('scroll', fit);
-  mail.addEventListener('close', () => fit());
+  mail.addEventListener('focusin', sync);
+  mail.addEventListener('focusout', sync);
+  mail.addEventListener('close', () => { clearTimeout(timer); setTyping(false); });
 }

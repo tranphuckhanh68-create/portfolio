@@ -56,7 +56,8 @@ document.querySelectorAll<HTMLFormElement>('[data-contact]').forEach((form) => {
     } catch {}
     btn.disabled = false; fields.forEach((f) => (f.disabled = false));
     if (!ok) {
-      btn.textContent = text.retry; fail.hidden = false;
+      btn.textContent = text.retry; fail.hidden = false; btn.focus({ preventScroll: true });
+      setTimeout(() => btn.scrollIntoView({ block: 'nearest' }), 300); // sau khi popup trở về cỡ thường
       form.querySelector<HTMLAnchorElement>('[data-mailto]')!.href = `mailto:${EMAIL}?subject=${encodeURIComponent(get('tieu-de'))}&body=${encodeURIComponent(`${get('noi-dung')}\n\n${get('ten')}\n${get('email')}`)}`;
       return;
     }

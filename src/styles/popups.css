@@ -597,18 +597,23 @@ dialog.pop[open] {
   }
 }
 
-/* Bàn phím điện thoại đang mở: thu gọn popup email, phần dưới popup luôn trắng để không lộ trang phía sau */
+/* Đang gõ trên điện thoại: popup email phủ trắng cả màn hình, các ô nằm sát trên để bàn phím không che */
 @media (max-width: 600px) {
-  .pop.email {
-    box-shadow: 0 300px 0 #fff;
-  }
-
   .typing :is(header.top, main, footer) {
     visibility: hidden;
   }
 
   .typing .pop.email {
-    padding-top: 24px;
+    margin: 0;
+    height: 100dvh;
+    max-height: none;
+    padding-top: 16px;
+    border-radius: 0;
+    box-shadow: 0 300px 0 #fff;
+  }
+
+  .typing .pop.email .x {
+    top: 16px;
   }
 
   .typing .pop.email :is(.plane, .sub, .note) {
