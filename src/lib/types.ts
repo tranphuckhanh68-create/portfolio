@@ -8,7 +8,9 @@ export type Block =
 export type Category = 'mobile' | 'web' | 'icon';
 export type Project = {
   title: string; slug: string; summary: string; category: Category; tags?: string[]; year?: string; featured?: boolean;
-  cover?: string; status?: string; role?: string; period?: string; platform?: string; team?: string; tools?: string;
+  /** Ảnh bìa: thẻ dự án (PC, mobile) và đầu trang dự án (PC, mobile) */
+  cardCover?: string; cardCoverMobile?: string; cover?: string; coverMobile?: string;
+  status?: string; role?: string; period?: string; platform?: string; team?: string; tools?: string;
   demoUrl?: string; figmaUrl?: string; figmaTitle?: string;
   githubRepo?: string; githubDescription?: string; githubLanguage?: string;
   results?: { value: string; label: string }[]; body?: Block[];

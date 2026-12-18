@@ -60,6 +60,8 @@ Mở http://localhost:4321.
 Trong Studio, mỗi dự án có 4 nhóm ô: Thông tin chính, Thông tin phụ, Figma & GitHub, Nội dung bài.
 Phần **Nội dung bài** là danh sách khối: bắt đầu bằng "Phần mới" (tiêu đề + đoạn văn), rồi thêm bên dưới các khối Một ảnh lớn, Hai ảnh cạnh nhau, Bộ ảnh màn hình hoặc Trích dẫn. Mỗi "Phần mới" tự thành một mục trong mục lục của trang.
 
+Mỗi dự án có **4 ảnh bìa**, nằm trong Thông tin chính: Trang chủ PC (1308 × 1520), Trang chủ Mobile (668 × 760), Trang dự án PC (2880 × 1440), Trang dự án Mobile (1440 × 960). Ảnh Trang chủ dùng cho mọi thẻ dự án. Thiếu ô nào thì web tạm lấy ảnh ở ô khác.
+
 Trang tổng quan hiện 10 dự án mỗi trang và tự thêm trang khi vượt quá 10.
 
 ## Bài viết (Blogs)

@@ -13,7 +13,8 @@ const usingSanity = Boolean(projectId);
 const img = (field: string) => `"${field}": ${field}.asset->url`;
 const shot = `{ "src": image.asset->url, "alt": alt, caption }`;
 const query = `*[_type == "project" && defined(slug.current)] | order(coalesce(order, 999) asc, year desc, _createdAt desc) {
-  title, "slug": slug.current, summary, category, tags, year, featured, ${img('cover')}, status,
+  title, "slug": slug.current, summary, category, tags, year, featured, status,
+  ${img('cardCover')}, ${img('cardCoverMobile')}, ${img('cover')}, ${img('coverMobile')},
   role, period, platform, team, tools, demoUrl, figmaUrl, figmaTitle, githubRepo, githubDescription, githubLanguage,
   results[]{ value, label },
   body[]{

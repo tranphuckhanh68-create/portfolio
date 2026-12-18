@@ -1,16 +1,16 @@
 ---
 // Figma: Project card (Size = Large | Compact theo màn hình)
 import Chip from '../atoms/Chip.astro';
+import Cover from '../atoms/Cover.astro';
 import Icon from '../atoms/Icon.astro';
 import { catLabel, type Project } from '../../lib/types';
-import { sized } from '../../lib/sanity';
 import { useI18n } from '../../i18n';
 interface Props { project: Project }
 const { l } = useI18n(Astro.url);
 const { project: p } = Astro.props;
 ---
 <a class="card" href={l(`/du-an/${p.slug}`)} data-cat={p.category}>
-  <div class="pic">{p.cover && <img src={sized(p.cover, 700)} alt="" loading="lazy" />}</div>
+  <div class="pic"><Cover pc={[p.cardCover, p.cardCoverMobile, p.cover, p.coverMobile]} mobile={[p.cardCoverMobile, p.cardCover, p.coverMobile, p.cover]} w={1000} wMobile={900} lazy /></div>
   <div class="chips"><Chip>{catLabel(p.category)}</Chip>{(p.tags ?? []).slice(0, 2).map((t) => <Chip>{t}</Chip>)}</div>
   <h3>{p.title}</h3>
   <p>{p.summary}</p>

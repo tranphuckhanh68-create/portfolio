@@ -1,0 +1,9 @@
+---
+// Ảnh bìa dự án: PC và mobile dùng ảnh riêng. `pc`, `mobile` xếp theo thứ tự ưu tiên, thiếu ảnh đầu thì lấy ảnh sau.
+import { sized } from '../../lib/sanity';
+interface Props { pc: (string | undefined)[]; mobile: (string | undefined)[]; w: number; wMobile: number; lazy?: boolean }
+const { pc, mobile, w, wMobile, lazy } = Astro.props;
+const big = pc.find(Boolean);
+const small = mobile.find(Boolean);
+---
+{big && <picture><source media="(max-width: 900px)" srcset={sized(small, wMobile)} /><img src={sized(big, w)} alt="" loading={lazy ? 'lazy' : undefined} /></picture>}
