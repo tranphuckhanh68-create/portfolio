@@ -150,11 +150,6 @@
   max-width: 420px;
 }
 
-.card.featured .chip.brand,
-.card.featured .go {
-  display: none;
-}
-
 .more {
   display: flex;
   justify-content: center;

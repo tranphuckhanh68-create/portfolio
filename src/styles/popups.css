@@ -12,6 +12,10 @@ dialog.pop {
   max-height: none;
 }
 
+dialog.pop:focus {
+  outline: 0;
+}
+
 dialog.pop::backdrop {
   background: rgba(206, 206, 206, .8);
   backdrop-filter: blur(12px);
@@ -90,13 +94,41 @@ dialog.pop[open] {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 20px;
+}
+
+/* Hàng trên: đổi ngôn ngữ bên trái, nút đóng bên phải */
+.cv-bar {
+  width: min(952px, calc(100vw - 32px));
+  height: 48px;
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.cv-bar > * {
+  pointer-events: auto;
+}
+
+.cv-bar .x {
+  position: static;
+}
+
+.pop.cv > .btn {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  margin-top: 30px;
+  font-size: 18px;
 }
 
 .sheet {
   position: relative;
   width: min(630px, calc(100vw - 32px));
-  height: min(800px, calc(100dvh - 150px));
+  height: min(800px, calc(100dvh - 170px));
 }
 
 .paper {
@@ -166,22 +198,8 @@ dialog.pop[open] {
   transform: rotate(-14deg);
 }
 
-.letter .x {
-  top: 0;
-  right: -64px;
-  background: #fff;
-}
-
-.cv-act {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-
-.cv-act .lang {
-  background: #fff;
+.scroll .seal {
+  display: none;
 }
 
 .scroll b {
@@ -237,6 +255,7 @@ dialog.pop[open] {
 }
 
 .cv-top a:hover,
+.prod a:hover,
 .lk a:hover {
   color: var(--brand7);
 }
@@ -246,6 +265,11 @@ dialog.pop[open] {
   grid-template-columns: 124px 1fr;
   gap: 24px;
   margin-top: 24px;
+}
+
+.cv-row.intro b {
+  font-size: 18px;
+  font-weight: 700;
 }
 
 .cv-row.intro p {
@@ -288,6 +312,11 @@ dialog.pop[open] {
   font-size: 14px;
 }
 
+.cv-row p + .prod {
+  display: block;
+  margin-top: 12px;
+}
+
 .scroll hr {
   border: 0;
   border-top: 1px solid var(--n400);
@@ -297,13 +326,13 @@ dialog.pop[open] {
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
 }
 
 .tags span {
   background: var(--n300);
   border-radius: 99px;
-  padding: 4px 10px;
+  padding: 6px 14px;
   color: var(--ink);
 }
 
@@ -316,85 +345,12 @@ dialog.pop[open] {
 .lk a {
   color: var(--ink);
   font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
-@media (max-width: 900px) {
-  .pop.email {
-    padding: 24px 20px;
-    border-radius: 24px;
-  }
-
-  .pop.email .plane {
-    width: 240px;
-  }
-
-  .pop.email h2 {
-    font-size: 24px;
-  }
-
-  .pop.email .sub {
-    font-size: 16px;
-    margin: 8px 0 20px;
-  }
-
-  .x {
-    top: 16px;
-    right: 16px;
-  }
-
-  .paper {
-    transform: rotate(4deg);
-  }
-
-  .scroll {
-    padding: 28px 20px 64px;
-    font-size: 13px;
-  }
-
-  .seal {
-    display: none;
-  }
-
-  .pin {
-    display: none;
-  }
-
-  .letter .x {
-    top: 12px;
-    right: 12px;
-    background: var(--n300);
-  }
-
-  .cv-top {
-    grid-template-columns: 84px 1fr;
-    gap: 16px;
-  }
-
-  .cv-top img {
-    width: 84px;
-    height: 104px;
-  }
-
-  .cv-top h2 {
-    font-size: 20px;
-    margin-top: 0;
-    padding-right: 44px;
-  }
-
-  .cv-top .role {
-    margin: 4px 0 8px;
-  }
-
-  .cv-top dl > div {
-    display: block;
-  }
-
-  .cv-row {
-    grid-template-columns: 1fr;
-    gap: 6px;
-  }
+.prod a,
+.lk a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* màn hình thấp: thu hình lại để nút gửi không bị khuất */
@@ -418,5 +374,225 @@ dialog.pop[open] {
 
   .pop.email .cform {
     gap: 16px;
+  }
+}
+
+/* nút chỉ dùng khi form chia hai bước trên mobile */
+.step-next.btn,
+.back-step {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .x {
+    top: 16px;
+    right: 16px;
+  }
+
+  .pop.email {
+    padding: 24px 20px;
+    border-radius: 24px;
+  }
+
+  /* CV */
+  .cv-bar {
+    width: calc(100vw - 40px);
+    height: 60px;
+  }
+
+  .cv-bar .x {
+    width: 44px;
+    height: 44px;
+  }
+
+  .pop.cv > .btn {
+    margin-top: 16px;
+  }
+
+  .sheet {
+    width: calc(100vw - 40px);
+    height: calc(100dvh - 176px);
+  }
+
+  .paper {
+    inset: -4px 12px;
+    transform: rotate(2deg);
+  }
+
+  .letter::after {
+    height: 32px;
+  }
+
+  .scroll {
+    padding: 20px 20px 40px;
+    position: relative;
+  }
+
+  .pin {
+    right: 22px;
+    top: -7px;
+    width: 23px;
+    height: 35px;
+  }
+
+  .letter > .seal {
+    display: none;
+  }
+
+  .scroll .seal {
+    display: grid;
+    width: 54px;
+    top: 146px;
+    right: 11px;
+  }
+
+  .seal em {
+    font-size: 9px;
+  }
+
+  .cv-top {
+    grid-template-columns: 80px 1fr;
+    gap: 4px 16px;
+    padding-bottom: 16px;
+  }
+
+  .cv-top > div {
+    display: contents;
+  }
+
+  .cv-top img {
+    width: 80px;
+    height: 92px;
+    grid-row: 1 / 3;
+  }
+
+  .cv-top h2 {
+    align-self: end;
+    margin: 0;
+    line-height: 32px;
+  }
+
+  .cv-top .role {
+    margin: 0;
+    font-size: 13px;
+  }
+
+  .cv-top dl {
+    grid-column: 1 / -1;
+    margin: 8px 0 0;
+  }
+
+  .cv-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .cv-row.job > div:first-child {
+    display: grid;
+    grid-template-columns: 116px 1fr;
+    gap: 8px;
+  }
+
+  .cv-row .per {
+    margin: 0;
+  }
+}
+
+/* Popup email trên điện thoại: tấm trượt lên từ đáy, form chia hai bước */
+@media (max-width: 600px) {
+  .pop.email {
+    width: 100vw;
+    margin: auto 0 0;
+    max-height: calc(100dvh - 24px);
+    border-radius: 32px 32px 0 0;
+    padding: 40px 16px max(16px, env(safe-area-inset-bottom));
+  }
+
+  .pop.email[open] {
+    animation: sheet-up .3s cubic-bezier(.2, .8, .2, 1);
+  }
+
+  .pop.email .x {
+    top: 24px;
+    right: 24px;
+  }
+
+  .pop.email .plane {
+    width: 200px;
+    margin-bottom: 8px;
+  }
+
+  .pop.email h2 {
+    font-size: clamp(26px, 8vw, 32px);
+    line-height: 1.25;
+  }
+
+  .pop.email .sub {
+    font-size: clamp(14px, 4vw, 16px);
+    margin: 8px 0 16px;
+  }
+
+  .pop.email .cform,
+  .pop.email .cform .two {
+    gap: 16px;
+  }
+
+  .pop.email .cform .note {
+    margin: 0;
+  }
+
+  .pop.email [data-view=done] {
+    padding-bottom: 12px;
+  }
+
+  [data-step="1"] .two ~ .field,
+  [data-step="1"] [type=submit],
+  [data-step="1"] .fail,
+  [data-step="2"] .two {
+    display: none;
+  }
+
+  [data-step="1"] .step-next.btn {
+    display: inline-flex;
+  }
+
+  .pop.email:has([data-view=form]:not([hidden]) [data-step="2"]) .back-step {
+    display: grid;
+    left: 24px;
+    right: auto;
+  }
+}
+
+@media (max-width: 600px) and (min-height: 700px) {
+  .pop.email .field textarea {
+    height: 144px;
+  }
+}
+
+@media (max-width: 600px) and (max-height: 640px) {
+  .pop.email .plane {
+    width: 130px;
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+/* điện thoại hẹp: giữ tên, chức danh và email trên một dòng */
+@media (max-width: 389px) {
+  .cv-top h2 {
+    font-size: 20px;
+  }
+
+  .cv-top .role {
+    font-size: 11.5px;
+  }
+
+  .cv-top dl > div {
+    grid-template-columns: 96px 1fr;
+    gap: 6px;
   }
 }

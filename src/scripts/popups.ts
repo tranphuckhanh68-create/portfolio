@@ -8,6 +8,7 @@ $$<HTMLElement>('[data-open]').forEach((el) => el.addEventListener('click', (e) 
   if (!d || m.ctrlKey || m.metaKey || m.shiftKey) return; // giữ thao tác mở tab mới
   e.preventDefault();
   if (!d.open) d.showModal();
+  d.focus(); // iPhone tự chọn phần tử đầu tiên và hiện viền cam, nên chọn cả popup
   lock();
 }));
 $$<HTMLDialogElement>('dialog.pop').forEach((d) => {

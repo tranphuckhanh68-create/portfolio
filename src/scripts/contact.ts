@@ -25,10 +25,24 @@ document.querySelectorAll<HTMLFormElement>('[data-contact]').forEach((form) => {
   };
   fields.forEach((f) => f.addEventListener('input', () => { if (f.getAttribute('aria-invalid') === 'true') check(f); }));
 
+  // Popup trên mobile chia hai bước. Trên máy tính nút "Tiếp tục" ẩn và form hiện đủ các ô.
+  const next = form.querySelector<HTMLButtonElement>('.step-next');
+  const goTo = (step: 1 | 2) => { if (next) form.dataset.step = String(step); };
+  const toStep2 = () => {
+    const bad = fields.slice(0, 2).filter((f) => !check(f));
+    if (bad.length) return bad[0].focus();
+    goTo(2); fields[2].focus();
+  };
+  const dialog = form.closest('dialog');
+  next?.addEventListener('click', toStep2);
+  dialog?.querySelector('.back-step')?.addEventListener('click', () => { goTo(1); fields[0].focus(); });
+  dialog?.addEventListener('close', () => goTo(1));
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (next?.offsetParent) return toStep2(); // nhấn Enter ở bước 1
     const bad = fields.filter((f) => !check(f));
-    if (bad.length) return bad[0].focus();
+    if (bad.length) { if (fields.indexOf(bad[0]) < 2) goTo(1); return bad[0].focus(); }
     const data = new FormData(form);
     const get = (k: string) => String(data.get(k) ?? '').trim();
     fail.hidden = true; btn.textContent = text.sending; btn.disabled = true; fields.forEach((f) => (f.disabled = true));

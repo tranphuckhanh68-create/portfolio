@@ -4,12 +4,23 @@ export type Resume = {
   name: string; title: string; contact: [string, string, string?][]; aboutLabel: string; about: string; expLabel: string; jobs: Job[];
   lists: { label: string; items: string[] }[]; eduLabel: string; edu: string[]; linksLabel: string;
 };
+// Tên có đường dẫn trong CV (sản phẩm đã làm, chứng chỉ)
+export const CV_LINKS: Record<string, string> = {
+  'ano.trade': 'https://ano.trade/',
+  'gate.com': 'https://www.gate.com/',
+  '2am-studio.com': 'https://2am-studio.com/',
+  'Prime Fit': 'https://www.figma.com/design/pK46i92eAuGGVkbS348cNM/K001?node-id=0-1',
+  Lazhost: 'https://pms.lazhost.io.vn/',
+  'Danang Fantasticity': 'https://danangfantasticity.com/en',
+  'dynuinmedia.com': 'https://dynuinmedia.com/publishers/',
+};
+export const CERTS = 'https://www.linkedin.com/in/rintran/details/certifications/';
 export const resume: Record<'vn' | 'en', Resume> = {
   vn: {
     name: 'Trần Phúc Khánh', title: 'Product Designer & Design Lead',
     contact: [['Email', 'tranphuckhanh68@gmail.com', 'mailto:tranphuckhanh68@gmail.com'], ['Điện thoại / Zalo', '(+84) 867 689 482', 'tel:+84867689482'], ['Telegram', '@axestudio2698', 'https://t.me/axestudio2698']],
     aboutLabel: 'Giới thiệu',
-    about: 'Product Designer với hơn 6 năm kinh nghiệm trong các sản phẩm SaaS, ứng dụng di động, giao dịch P2P và hệ thống đặt phòng. Mình đi cùng sản phẩm từ nghiên cứu, luồng người dùng đến giao diện hoàn chỉnh, và xây design system giúp cả đội làm việc nhanh, nhất quán.',
+    about: 'Xin chào 🎉, mình là Trần Phúc Khánh, một Product Designer với hơn 6 năm kinh nghiệm trong các sản phẩm SaaS, ứng dụng di động, giao dịch P2P, web3 và hệ thống booking. Mình đi cùng sản phẩm từ nghiên cứu, luồng người dùng đến giao diện hoàn chỉnh, và xây design system giúp cả đội làm việc nhanh, nhất quán.',
     expLabel: 'Kinh nghiệm làm việc',
     jobs: [
       { period: 'Cuối 2026 – Nay', mode: 'Làm từ xa', company: 'Moebit', role: 'Product Designer', intro: 'Các sản phẩm số cho ACV (Cảng hàng không Việt Nam).', points: ['Thiết kế trải nghiệm đổi điểm dành cho hành khách tại sân bay.', 'Thiết kế các cổng quản trị (admin) cho hệ thống, đưa nghiệp vụ phức tạp về những màn hình rõ ràng, nhất quán.', 'Quản lý design system dùng chung giữa các sản phẩm.', 'Làm việc từ xa, báo cáo công việc hằng ngày để cả đội luôn nắm tiến độ.'], products: 'Đổi điểm tại sân bay, cổng quản trị hệ thống' },

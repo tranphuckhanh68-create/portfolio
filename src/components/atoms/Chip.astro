@@ -1,6 +1,6 @@
 ---
 // Figma: Chip
-interface Props { brand?: boolean; dark?: boolean }
-const { brand = false, dark = false } = Astro.props;
+interface Props { dark?: boolean }
+const { dark = false } = Astro.props;
 ---
-<span class:list={['chip', { brand, dark }]}><slot /></span>
+<span class:list={['chip', { dark }]}><slot /></span>

@@ -1,5 +1,5 @@
 ---
-// Trang tổng quan dự án: tab lọc, lưới thẻ (2 thẻ đầu hiện lớn trên mobile), phân trang (10 dự án mỗi trang)
+// Trang tổng quan dự án: tab lọc, lưới thẻ (mobile: 2 cột), phân trang (10 dự án mỗi trang)
 import Decor from '../atoms/Decor.astro';
 import Breadcrumb from '../molecules/Breadcrumb.astro';
 import ProjectCard from '../molecules/ProjectCard.astro';
@@ -15,8 +15,6 @@ const list = cat ? all.filter((p) => p.category === cat) : all;
 const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
 const start = (page - 1) * PAGE_SIZE;
 const items = list.slice(start, start + PAGE_SIZE);
-const feat = page === 1 && !cat ? items.slice(0, 2) : [];
-const rest = items.slice(feat.length);
 const base = l(cat ? `/du-an/loai/${cat}` : '/du-an');
 const hrefFor = (n: number) => (n === 1 ? base : cat ? `${base}/${n}` : l(`/du-an/trang/${n}`));
 ---
@@ -26,6 +24,6 @@ const hrefFor = (n: number) => (n === 1 ? base : cat ? `${base}/${n}` : l(`/du-a
     <nav class="tabs" aria-label={t('Lọc theo loại')}><a href={l('/du-an')} aria-current={!cat ? 'page' : undefined}>{t('Tất cả')}</a>{CATEGORIES.map((c) => <a href={l(`/du-an/loai/${c.key}`)} aria-current={cat === c.key ? 'page' : undefined}>{c.label}</a>)}</nav>
     {list.length > 0 && <span>{t('Hiển thị {a} – {b} trong {n} dự án', { a: start + 1, b: start + items.length, n: list.length })}</span>}
   </div>
-  <div class="grid">{feat.map((p) => <ProjectCard project={p} featured />)}{rest.map((p) => <ProjectCard project={p} />)}{list.length === 0 && <EmptyState><Button href={l('/du-an')}>{t('Xem tất cả dự án')}</Button></EmptyState>}</div>
+  <div class="grid">{items.map((p) => <ProjectCard project={p} />)}{list.length === 0 && <EmptyState><Button href={l('/du-an')}>{t('Xem tất cả dự án')}</Button></EmptyState>}</div>
   <Pagination page={page} pages={pages} hrefFor={hrefFor} />
 </div></section>

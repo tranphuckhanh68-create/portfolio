@@ -2,34 +2,36 @@
 // Figma: Resume (Content = VN | ENG). Nội dung cuộn được, nút tải đúng file theo ngôn ngữ đang chọn.
 import Icon from '../atoms/Icon.astro';
 import LanguageSwitch from '../atoms/LanguageSwitch.astro';
-import { resume } from '../../data/cv';
+import ResumeSeal from '../atoms/ResumeSeal.astro';
+import { CERTS, CV_LINKS, resume } from '../../data/cv';
 import { CV, LINKS } from '../../data/site';
 import { useI18n } from '../../i18n';
 const { t, lang } = useI18n(Astro.url);
 const current = lang === 'en' ? 'en' : 'vn';
 const langs = ['vn', 'en'] as const;
 ---
-<dialog class="pop cv" id="pop-cv" aria-label={t('Sơ yếu lý lịch')}>
+<dialog class="pop cv" id="pop-cv" tabindex="-1" aria-label={t('Sơ yếu lý lịch')}>
+  <div class="cv-bar"><LanguageSwitch cv /><button class="x" type="button" data-close aria-label={t('Đóng')}><Icon name="close" size={20} /></button></div>
   <div class="sheet">
     <div class="paper"></div>
     <div class="letter">
       <div class="scroll" tabindex="0">
         {langs.map((l) => { const r = resume[l]; return (
           <article data-cv={l} lang={l === 'vn' ? 'vi' : 'en'} hidden={l !== current}>
+            <ResumeSeal id={`seal-${l}`} />
             <div class="cv-top"><img src="/img/portrait.webp" alt={r.name} width="124" height="152" loading="lazy" /><div><h2>{r.name}</h2><b class="role">{r.title}</b><dl>{r.contact.map(([k, v, h]) => <div><dt>{k}</dt><dd><a href={h}>{v}</a></dd></div>)}</dl></div></div>
             <div class="cv-row intro"><b>{r.aboutLabel}</b><p>{r.about}</p></div>
             <h3>{r.expLabel}</h3>
-            {r.jobs.map((j) => <div class="cv-row"><div><b class="per">{j.period}</b><span>{j.mode}</span></div><div><h4>{j.company}</h4><b>{j.role}</b><p>{j.intro}</p><ul>{j.points.map((p) => <li>{p}</li>)}</ul><b>{j.products}</b></div></div>)}
+            {r.jobs.map((j) => <div class="cv-row job"><div><b class="per">{j.period}</b><span>{j.mode}</span></div><div><h4>{j.company}</h4><b>{j.role}</b><p>{j.intro}</p><ul>{j.points.map((p) => <li>{p}</li>)}</ul><b class="prod">{j.products.split(', ').map((n, i) => <Fragment>{i > 0 && ', '}{CV_LINKS[n] ? <a href={CV_LINKS[n]} target="_blank" rel="noopener">{n}</a> : n}</Fragment>)}</b></div></div>)}
             <hr />
             {r.lists.map((s) => <div class="cv-row"><b>{s.label}</b><div class="tags">{s.items.map((i) => <span>{i}</span>)}</div></div>)}
-            <div class="cv-row"><b>{r.eduLabel}</b><div><b class="edu">{r.edu[0]}</b>{r.edu.slice(1).map((e) => <p>{e}</p>)}</div></div>
+            <div class="cv-row"><b>{r.eduLabel}</b><div><b class="edu">{r.edu[0]}</b><p>{r.edu[1]}</p><b class="prod"><a href={CERTS} target="_blank" rel="noopener">{r.edu[2]}</a></b></div></div>
             <div class="cv-row"><b>{r.linksLabel}</b><div class="lk"><a href={LINKS.behance} target="_blank" rel="noopener">Behance</a><a href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn</a><a href={LINKS.upwork} target="_blank" rel="noopener">Upwork</a><a href={LINKS.facebook} target="_blank" rel="noopener">Facebook</a></div></div>
           </article>); })}
       </div>
       <img class="pin" src="/img/pin.webp" alt="" width="30" height="48" />
-      <span class="seal" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="seal" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#c97536" /><stop offset="1" stop-color="#eebd98" /></linearGradient></defs><path fill="url(#seal)" d="M50 4c9 0 10 9 18 11s17-2 22 6-1 15 1 23 9 12 6 21-12 8-17 14-5 16-14 18-11-6-19-6-13 7-21 4-7-13-13-18S0 69 0 60s9-11 11-19-3-16 3-22 15-1 22-4 6-11 14-11Z" /></svg><em>Resume</em></span>
-      <button class="x" type="button" data-close aria-label={t('Đóng')}><Icon name="close" size={20} /></button>
+      <ResumeSeal id="seal" />
     </div>
   </div>
-  <div class="cv-act"><LanguageSwitch cv /><a class="btn black" data-cv-link href={CV[current]} data-vn={CV.vn} data-en={CV.en} download><span>{t('Tải CV (PDF)')}</span></a></div>
+  <a class="btn black" data-cv-link href={CV[current]} data-vn={CV.vn} data-en={CV.en} download><span>{t('Tải CV (PDF)')}</span></a>
 </dialog>

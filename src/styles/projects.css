@@ -60,15 +60,6 @@
   object-fit: cover;
 }
 
-.card .go {
-  color: var(--ink);
-  font-size: 16px;
-}
-
-.chip.brand {
-  background: var(--brand);
-}
-
 .pager {
   display: flex;
   justify-content: center;
@@ -115,42 +106,16 @@ a.pg:hover {
     margin-right: calc(var(--pad)*-1);
     max-width: 100vw;
     padding-right: 20px;
+    gap: 0;
+  }
+
+  .toolbar .tabs a {
+    padding: 6px 14px;
+    font-size: 18px;
   }
 
   .toolbar > span {
     font-size: 14px;
-  }
-
-  .card.featured {
-    grid-column: 1/-1;
-  }
-
-  .card.featured .pic {
-    aspect-ratio: 350/220;
-    border-radius: 20px;
-  }
-
-  .card.featured .chips .chip:nth-child(n+2),
-  .card.featured .chip.brand {
-    display: inline-flex;
-  }
-
-  .card.featured .go {
-    display: inline-flex;
-  }
-
-  .card.featured .go~svg {
-    display: none;
-  }
-
-  .card.featured p {
-    font-size: 16px;
-    -webkit-line-clamp: 3;
-  }
-
-  .card.featured h3 {
-    font-size: 24px;
-    white-space: normal;
   }
 }
 

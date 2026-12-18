@@ -49,7 +49,7 @@ export const en: Record<string, string> = {
   'Tất cả dự án': 'All projects', 'Toàn bộ sản phẩm mình đã thiết kế, sắp xếp từ mới nhất.': 'Every product I have designed, newest first.',
   'Lọc theo loại': 'Filter by type', 'Tất cả': 'All', 'Hiển thị {a} – {b} trong {n} dự án': 'Showing {a} – {b} of {n} projects',
   'Dự án {name}': '{name} projects', 'Tất cả dự án · Trang {n}': 'All projects · Page {n}', 'Phân trang': 'Pagination', 'Trước': 'Previous', 'Sau': 'Next',
-  'Nổi bật': 'Featured', 'Xem chi tiết': 'View details', 'Chưa có dự án ở mục này': 'No projects here yet',
+  'Chưa có dự án ở mục này': 'No projects here yet',
   'Mình đang cập nhật thêm. Trong lúc chờ, bạn xem các dự án ở mục khác nhé.': 'More are on the way. Meanwhile, have a look at the other categories.',
   'File Figma': 'Figma file', 'Repo GitHub': 'GitHub repo', 'Xem bản chạy thử': 'View live demo',
   'Vai trò': 'Role', 'Thời gian': 'Timeline', 'Nền tảng': 'Platform', 'Nhóm': 'Team', 'Công cụ': 'Tools',
@@ -101,7 +101,7 @@ export const en: Record<string, string> = {
   'ban@email.com': 'you@email.com',
   'Ví dụ: Minh Anh': 'e.g. Alex Nguyen', 'Ví dụ: Thiết kế app đặt lịch': 'e.g. Booking app design', 'Bạn đang cần thiết kế gì, khi nào cần xong?': 'What do you need designed, and by when?',
   'Chưa gửi được. Nội dung vẫn còn nguyên, bạn kiểm tra mạng rồi thử lại nhé.': 'Could not send. Your message is still here. Check your connection and try again.',
-  'Hoặc gửi bằng ứng dụng email': 'Or send it from your email app', 'Gửi email': 'Send email', 'Mình sẽ trả lời sớm thôi': "I'll get back to you soon",
+  'Hoặc gửi bằng ứng dụng email': 'Or send it from your email app', 'Gửi email': 'Send email', 'Tiếp tục soạn nội dung': 'Continue to message', 'Quay lại': 'Back', 'Mình sẽ trả lời sớm thôi': "I'll get back to you soon",
 
   // Dữ liệu dự án mẫu (src/data/sample.ts)
   'Bộ component của dự án, kèm Storybook và bài kiểm tra tương phản.': 'The project component library, with Storybook and contrast tests.',

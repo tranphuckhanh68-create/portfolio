@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Button from '../../components/atoms/Button.astro';
 import Decor from '../../components/atoms/Decor.astro';
+import EmailButton from '../../components/atoms/EmailButton.astro';
 import CvButton from '../../components/atoms/CvButton.astro';
 import Socials from '../../components/atoms/Socials.astro';
 import Chip from '../../components/atoms/Chip.astro';
@@ -40,7 +41,7 @@ const exp = t([
       ['Từ nét phác *đầu tiên*', 'thành sản phẩm thật.'],
     ])} />
     <p class="sub">{t('Cùng mình khám phá những quyết định thiết kế đằng sau mỗi dự án.')}</p>
-    <div class="row cta"><CvButton type="brand" /><Button href={l('/du-an')}>{t('Xem dự án')}</Button></div>
+    <div class="row cta"><CvButton type="brand" /><Button href={l('/du-an')}>{t('Xem dự án')}</Button><EmailButton /></div>
     <HeroVideo />
   </div>
   <div class="logos" aria-label={t('Những nơi mình đã làm việc')}><div class="track">{[0, 1, 2, 3].flatMap((k) => logos.map((l) => <img src={`/img/${l}.svg`} alt={k ? '' : l} aria-hidden={k ? 'true' : undefined} />))}</div></div>
