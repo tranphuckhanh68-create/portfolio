@@ -55,7 +55,7 @@ export const en: Record<string, string> = {
   'Vai trò': 'Role', 'Thời gian': 'Timeline', 'Nền tảng': 'Platform', 'Nhóm': 'Team', 'Công cụ': 'Tools',
   'Mục lục': 'Table of contents', 'Trong bài này': 'On this page', 'Sao chép liên kết': 'Copy link', 'Chia sẻ dự án': 'Share this project', 'Dự án tiếp theo': 'Next projects',
   'Tổng quan': 'Overview', 'File thiết kế': 'Design file', 'Mã nguồn': 'Source code', 'Kết quả': 'Results',
-  'Mở trong Figma': 'Open in Figma', '[ CHƯA CÓ LINK FIGMA ]': '[ NO FIGMA LINK YET ]', 'Xem trên GitHub': 'View on GitHub', '[ ẢNH ]': '[ IMAGE ]',
+  'Mở trong Figma': 'Open in Figma', '[ CHƯA CÓ LINK FIGMA ]': '[ NO FIGMA LINK YET ]', 'Xem trên GitHub': 'View on GitHub', 'Mã nguồn của dự án được để công khai trên GitHub.': 'The source code for this project is public on GitHub.', 'Giấy phép {ten}': '{ten} license', '{so} sao': '{so} stars', '{so} fork': '{so} forks', 'Cập nhật {ngay}': 'Updated {ngay}', '[ ẢNH ]': '[ IMAGE ]',
 
   // Blogs
   'Ghi chép về design system, nghiên cứu người dùng và cách làm việc.': 'Notes on design systems, user research and ways of working.',

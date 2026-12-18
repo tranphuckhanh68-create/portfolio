@@ -3,12 +3,23 @@
 import Icon from '../atoms/Icon.astro';
 import Button from '../atoms/Button.astro';
 import { useI18n } from '../../i18n';
+import { getRepoInfo } from '../../lib/github';
 interface Props { repo: string; description?: string; language?: string }
-const { t } = useI18n(Astro.url);
+const { t, lang } = useI18n(Astro.url);
 const { repo, description, language } = Astro.props;
+const info = await getRepoInfo(repo);
+const [owner, name] = repo.split('/');
+const note = info ? [info.visibility === 'public' ? 'Public' : 'Private', info.license && t('Giấy phép {ten}', { ten: info.license })].filter(Boolean).join(' · ') : 'GitHub';
+// Ghi ngày cụ thể vì trang dựng sẵn, "3 ngày trước" sẽ sai dần
+const updated = info && new Date(info.pushedAt).toLocaleDateString(lang === 'en' ? 'en-GB' : 'vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
 ---
 <div class="repo">
-  <div class="top"><div class="name"><span><Icon name="github" size={24} /></span><div><code>{repo}</code><small>GitHub</small></div></div><Button href={`https://github.com/${repo}`}>{t('Xem trên GitHub')}</Button></div>
+  <div class="top"><div class="name"><span><Icon name="github" size={24} /></span><div><code>{owner} / <wbr />{name}</code><small>{note}</small></div></div><Button href={`https://github.com/${repo}`}>{t('Xem trên GitHub')}</Button></div>
   {description && <p>{description}</p>}
-  {language && <ul><li>{language}</li></ul>}
+  {(language || info) && <ul>
+    {language && <li class="repo-lang">{language}</li>}
+    {info && info.stars > 0 && <li>★ {t('{so} sao', { so: info.stars })}</li>}
+    {info && info.forks > 0 && <li>⑂ {t('{so} fork', { so: info.forks })}</li>}
+    {updated && <li>{t('Cập nhật {ngay}', { ngay: updated })}</li>}
+  </ul>}
 </div>

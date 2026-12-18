@@ -483,7 +483,7 @@ figcaption {
 
 .repo code {
   font: 18px "JetBrains Mono", monospace;
-  word-break: break-all;
+  overflow-wrap: anywhere;
 }
 
 .repo small {
@@ -503,7 +503,11 @@ figcaption {
   font-weight: 500;
 }
 
-.repo li::before {
+.block .repo > p {
+  font-size: 16px;
+}
+
+.repo .repo-lang::before {
   content: "";
   display: inline-block;
   width: 10px;
