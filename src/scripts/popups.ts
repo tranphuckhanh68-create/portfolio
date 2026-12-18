@@ -31,19 +31,47 @@ function setLang(lang: string) {
 $$<HTMLButtonElement>('.lang button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang!)));
 
 // Đang gõ trên điện thoại: popup email phủ cả màn hình, các ô nằm phía trên nên bàn phím không che.
-// Không đo chiều cao bàn phím vì iPhone báo số không ổn định.
 const mail = document.getElementById('pop-email');
 if (mail) {
+  const root = document.documentElement;
   const phone = matchMedia('(max-width: 600px) and (pointer: coarse)');
-  let timer = 0;
-  const setTyping = (on: boolean) => document.documentElement.classList.toggle('typing', on);
+  const vv = window.visualViewport;
+  const field = 'input, textarea';
+  let timer = 0, startX = 0, startY = 0;
+
+  // iPhone tự đẩy màn hình lên khi bàn phím mở và không luôn báo lại, nên đọc vị trí ở từng khung hình
+  const follow = () => {
+    if (!root.classList.contains('typing')) { mail.style.translate = ''; return; }
+    const y = vv && vv.scale < 1.01 ? Math.max(0, Math.round(vv.offsetTop)) : 0;
+    mail.style.translate = y ? `0 ${y}px` : '';
+    requestAnimationFrame(follow);
+  };
+  const setTyping = (on: boolean) => {
+    if (root.classList.contains('typing') === on) return;
+    root.classList.toggle('typing', on);
+    if (on) { mail.scrollTop = 0; follow(); }
+  };
   const sync = () => {
     clearTimeout(timer);
-    const inField = () => phone.matches && mail.contains(document.activeElement) && !!document.activeElement?.matches('input, textarea');
+    const inField = () => phone.matches && mail.contains(document.activeElement) && !!document.activeElement?.matches(field);
     if (inField()) setTyping(true);
     else timer = window.setTimeout(() => setTyping(inField()), 250); // đợi cú chạm vào nút xong rồi mới đổi bố cục
   };
   mail.addEventListener('focusin', sync);
   mail.addEventListener('focusout', sync);
   mail.addEventListener('close', () => { clearTimeout(timer); setTyping(false); });
+
+  // Đổi bố cục trước rồi mới mở bàn phím, để iPhone thấy ô nhập đã nằm phía trên và không đẩy màn hình
+  mail.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; startY = e.touches[0].clientY; }, { passive: true });
+  mail.addEventListener('touchend', (e) => {
+    if (!phone.matches || root.classList.contains('typing')) return;
+    const t = e.changedTouches[0];
+    if (Math.hypot(t.clientX - startX, t.clientY - startY) > 10) return; // đang vuốt
+    const el = e.target as HTMLElement;
+    const input = (el.closest('label')?.control ?? el.closest(field)) as HTMLElement | null;
+    if (!input?.matches(field)) return;
+    e.preventDefault();
+    setTyping(true);
+    input.focus({ preventScroll: true });
+  });
 }

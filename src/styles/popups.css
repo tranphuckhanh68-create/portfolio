@@ -609,7 +609,7 @@ dialog.pop[open] {
     max-height: none;
     padding-top: 16px;
     border-radius: 0;
-    box-shadow: 0 300px 0 #fff;
+    box-shadow: 0 300px 0 #fff, 0 -300px 0 #fff;
   }
 
   .typing .pop.email .x {
