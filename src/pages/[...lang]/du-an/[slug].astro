@@ -36,7 +36,7 @@ if (p.results?.length) parts.push({ title: t('Kết quả'), kind: 'results', bl
     <a class="back" href={l('/du-an')}><Icon name="back" />{t('Tất cả dự án')}</a>
     <div class="d-title">
       <div><div class="row" style="justify-content:flex-start;gap:8px"><Chip>{catLabel(p.category)}</Chip>{(p.tags ?? []).map((t) => <Chip>{t}</Chip>)}</div><h1>{p.title}</h1><p class="lead">{p.summary}</p></div>
-      <div class="d-actions">{p.figmaUrl && <LinkButton href={p.figmaUrl} icon="figma">{t('File Figma')}</LinkButton>}{p.githubRepo && <LinkButton href={`https://github.com/${p.githubRepo}`} icon="github">{t('Repo GitHub')}</LinkButton>}{p.demoUrl && <Button href={p.demoUrl}>{t('Xem bản chạy thử')}</Button>}</div>
+      <div class="d-actions">{p.figmaUrl && <LinkButton href={p.figmaUrl} icon="figma">{t('File Figma')}</LinkButton>}{p.appStoreUrl && <LinkButton href={p.appStoreUrl} icon="apple">App Store</LinkButton>}{p.chPlayUrl && <LinkButton href={p.chPlayUrl} icon="ch-play">CH Play</LinkButton>}{p.demoUrl && <Button href={p.demoUrl}>{t('Xem bản chạy thử')}</Button>}</div>
     </div>
   </div>
   <div class="cover pcover">{hasCover ? <Cover pc={[p.cover, p.coverMobile, p.cardCover, p.cardCoverMobile]} mobile={[p.coverMobile, p.cover, p.cardCoverMobile, p.cardCover]} w={2560} wMobile={1440} /> : <span class="ph">[ COVER ]</span>}</div>

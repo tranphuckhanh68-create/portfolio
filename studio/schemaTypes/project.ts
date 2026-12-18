@@ -18,7 +18,7 @@ const coverField = (name: string, title: string, w: number, h: number, where: st
 
 export const project = defineType({
   name: 'project', title: 'Dự án', type: 'document',
-  groups: [{ name: 'main', title: 'Thông tin chính', default: true }, { name: 'meta', title: 'Thông tin phụ' }, { name: 'links', title: 'Figma & GitHub' }, { name: 'body', title: 'Nội dung bài' }],
+  groups: [{ name: 'main', title: 'Thông tin chính', default: true }, { name: 'meta', title: 'Thông tin phụ' }, { name: 'links', title: 'Link' }, { name: 'body', title: 'Nội dung bài' }],
   fieldsets: [{ name: 'covers', title: 'Ảnh bìa (4 ảnh)', description: 'Mỗi vị trí một ảnh riêng để không bị cắt.', options: { columns: 2 } }],
   fields: [
     defineField({ name: 'title', title: 'Tên dự án', type: 'string', group: 'main', validation: (r) => r.required() }),
@@ -40,6 +40,8 @@ export const project = defineType({
     defineField({ name: 'team', title: 'Nhóm', type: 'string', group: 'meta' }),
     defineField({ name: 'tools', title: 'Công cụ', type: 'string', group: 'meta' }),
     defineField({ name: 'demoUrl', title: 'Link bản chạy thử', type: 'url', group: 'links' }),
+    defineField({ name: 'appStoreUrl', title: 'Link App Store', type: 'url', group: 'links', description: 'Có link thì trang dự án hiện nút App Store' }),
+    defineField({ name: 'chPlayUrl', title: 'Link CH Play', type: 'url', group: 'links', description: 'Có link thì trang dự án hiện nút CH Play' }),
     defineField({ name: 'figmaUrl', title: 'Link file Figma', type: 'url', group: 'links', description: 'File cần bật chia sẻ "Anyone with the link can view" thì mới nhúng được' }),
     defineField({ name: 'figmaTitle', title: 'Tên file Figma', type: 'string', group: 'links' }),
     defineField({ name: 'githubRepo', title: 'Repo GitHub', type: 'string', group: 'links', description: 'Dạng ten-tai-khoan/ten-repo', validation: (r) => r.regex(/^[\w.-]+\/[\w.-]+$/, { name: 'owner/repo' }) }),

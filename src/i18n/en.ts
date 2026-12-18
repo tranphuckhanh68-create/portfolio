@@ -51,7 +51,7 @@ export const en: Record<string, string> = {
   'Dự án {name}': '{name} projects', 'Tất cả dự án · Trang {n}': 'All projects · Page {n}', 'Phân trang': 'Pagination', 'Trước': 'Previous', 'Sau': 'Next',
   'Chưa có dự án ở mục này': 'No projects here yet',
   'Mình đang cập nhật thêm. Trong lúc chờ, bạn xem các dự án ở mục khác nhé.': 'More are on the way. Meanwhile, have a look at the other categories.',
-  'File Figma': 'Figma file', 'Repo GitHub': 'GitHub repo', 'Xem bản chạy thử': 'View live demo',
+  'File Figma': 'Figma file', 'Xem bản chạy thử': 'View live demo',
   'Vai trò': 'Role', 'Thời gian': 'Timeline', 'Nền tảng': 'Platform', 'Nhóm': 'Team', 'Công cụ': 'Tools',
   'Mục lục': 'Table of contents', 'Trong bài này': 'On this page', 'Sao chép liên kết': 'Copy link', 'Chia sẻ dự án': 'Share this project', 'Dự án tiếp theo': 'Next projects',
   'Tổng quan': 'Overview', 'File thiết kế': 'Design file', 'Mã nguồn': 'Source code', 'Kết quả': 'Results',

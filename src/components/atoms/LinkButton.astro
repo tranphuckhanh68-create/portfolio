@@ -1,7 +1,7 @@
 ---
-// Figma: Link button (Icon = Figma | GitHub)
+// Figma: Link button (Icon = Figma | App Store | CH Play)
 import Icon from './Icon.astro';
-interface Props { href: string; icon: 'figma' | 'github' }
+interface Props { href: string; icon: 'figma' | 'apple' | 'ch-play' }
 const { href, icon } = Astro.props;
 ---
 <a class="linkbtn" href={href} target="_blank" rel="noopener"><Icon name={icon} size={22} /><slot /></a>
