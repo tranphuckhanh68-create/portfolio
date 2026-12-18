@@ -23,3 +23,26 @@ function setLang(lang: string) {
   const sc = document.querySelector('.cv .scroll'); if (sc) sc.scrollTop = 0;
 }
 $$<HTMLButtonElement>('.lang button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang!)));
+
+// Bàn phím điện thoại: ép popup email nằm gọn trong phần màn hình còn thấy được
+const vv = window.visualViewport;
+const mail = document.getElementById('pop-email') as HTMLDialogElement | null;
+if (vv && mail) {
+  let full = vv.height, width = vv.width, shift = 0;
+  const fit = (e?: Event) => {
+    if (vv.scale > 1.01) return; // đang phóng to bằng hai ngón
+    if (Math.abs(vv.width - width) > 50) { width = vv.width; full = 0; } // xoay máy
+    full = Math.max(full, vv.height);
+    const typing = mail.open && full - vv.height > 150 && matchMedia('(max-width: 600px)').matches;
+    document.documentElement.classList.toggle('typing', typing);
+    if (typing) {
+      mail.style.maxHeight = `${vv.height - 12}px`;
+      shift += vv.offsetTop + vv.height - mail.getBoundingClientRect().bottom;
+      mail.style.translate = `0 ${shift}px`;
+      if (e?.type === 'resize') mail.querySelector(':focus')?.scrollIntoView({ block: 'nearest' });
+    } else { shift = 0; mail.style.maxHeight = mail.style.translate = ''; }
+  };
+  vv.addEventListener('resize', fit);
+  vv.addEventListener('scroll', fit);
+  mail.addEventListener('close', () => fit());
+}

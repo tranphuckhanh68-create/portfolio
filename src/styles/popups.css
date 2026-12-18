@@ -596,3 +596,32 @@ dialog.pop[open] {
     gap: 6px;
   }
 }
+
+/* Bàn phím điện thoại đang mở: thu gọn popup email, phần dưới popup luôn trắng để không lộ trang phía sau */
+@media (max-width: 600px) {
+  .pop.email {
+    box-shadow: 0 300px 0 #fff;
+  }
+
+  .typing :is(header.top, main, footer) {
+    visibility: hidden;
+  }
+
+  .typing .pop.email {
+    padding-top: 24px;
+  }
+
+  .typing .pop.email :is(.plane, .sub, .note) {
+    display: none;
+  }
+
+  .typing .pop.email h2 {
+    margin-bottom: 16px;
+    font-size: 22px;
+    line-height: 40px;
+  }
+
+  .typing .pop.email .field textarea {
+    height: 96px;
+  }
+}
