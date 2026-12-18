@@ -15,6 +15,7 @@
   --brand8: #b65712;
   --tint: #fef6f1;
   --nav: 100px;
+  --cursor: url("/img/cursor.svg") 3 3, auto; /* con trỏ chuột màu cam */
 
   /* Font nhúng sẵn trong web (@fontsource-variable/alexandria), máy nào xem cũng giống nhau */
   --font: "Alexandria Variable", system-ui, sans-serif;
@@ -37,6 +38,7 @@
 
 html {
   scroll-behavior: smooth;
+  cursor: var(--cursor);
 }
 
 body {
@@ -62,6 +64,7 @@ img {
 a {
   color: inherit;
   text-decoration: none;
+  cursor: inherit;
 }
 
 button {
@@ -69,7 +72,7 @@ button {
   color: inherit;
   border: 0;
   background: none;
-  cursor: pointer;
+  cursor: inherit;
 }
 
 :focus-visible {
