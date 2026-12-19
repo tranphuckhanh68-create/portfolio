@@ -15,5 +15,7 @@ const { t } = useI18n(Astro.url);
 const all = t(await getProjects());
 const cat = Astro.params.cat as Category;
 const page = Number(Astro.params.page ?? 1);
+const name = catLabel(cat);
+const description = page > 1 ? t('Các dự án {name} do Trần Phúc Khánh thiết kế, trang {n}.', { name, n: page }) : t('Các dự án {name} do Trần Phúc Khánh thiết kế, từ nghiên cứu đến giao diện hoàn chỉnh.', { name });
 ---
-<Base title={t('Dự án {name}', { name: catLabel(cat) })} active="projects"><ProjectsList all={all} page={page} cat={cat} /></Base>
+<Base title={t('Dự án {name}', { name })} description={description} active="projects"><ProjectsList all={all} page={page} cat={cat} /></Base>

@@ -8,17 +8,48 @@ import NavBar from '../components/organisms/NavBar.astro';
 import Footer from '../components/organisms/Footer.astro';
 import EmailPopup from '../components/organisms/EmailPopup.astro';
 import CvPopup from '../components/organisms/CvPopup.astro';
-import { useI18n } from '../i18n';
+import { pathIn, useI18n } from '../i18n';
+import { NAME, OG_SIZE, absolute, ldJson, shareImage } from '../lib/seo';
 import type { NavKey } from '../data/site';
-interface Props { title: string; description?: string; active?: NavKey }
+/** image: ảnh bìa để chia sẻ; jsonLd: các mục schema.org; notFound: trang 404, không cho lập chỉ mục */
+interface Props { title: string; description?: string; active?: NavKey; type?: 'website' | 'article'; image?: string; jsonLd?: Record<string, unknown>[]; notFound?: boolean }
 const { lang, t } = useI18n(Astro.url);
-const { title, description = t('Portfolio của Trần Phúc Khánh, Product Designer: dự án, bài viết và kinh nghiệm làm việc.'), active } = Astro.props;
+const { title, description = t('Portfolio của Trần Phúc Khánh, Product Designer: dự án, bài viết và kinh nghiệm làm việc.'), active, type = 'website', image, jsonLd, notFound = false } = Astro.props;
+const site = Astro.site!;
+const path = Astro.url.pathname;
+const canonical = absolute(path, site);
+const viUrl = absolute(pathIn(path, 'vi'), site);
+const enUrl = absolute(pathIn(path, 'en'), site);
+const ogPath = shareImage(image);
+const ogImage = new URL(ogPath, site).href;
+const locales = lang === 'en' ? ['en_US', 'vi_VN'] : ['vi_VN', 'en_US'];
 ---
 <!doctype html>
 <html lang={lang}>
 <head>
 <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{title}</title><meta name="description" content={description} />
+{notFound ? <meta name="robots" content="noindex" /> : <>
+<link rel="canonical" href={canonical} />
+<link rel="alternate" hreflang="vi" href={viUrl} />
+<link rel="alternate" hreflang="en" href={enUrl} />
+<link rel="alternate" hreflang="x-default" href={viUrl} />
+<meta property="og:url" content={canonical} />
+</>}
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={NAME} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content={String(OG_SIZE.width)} />
+<meta property="og:image:height" content={String(OG_SIZE.height)} />
+<meta property="og:locale" content={locales[0]} />
+<meta property="og:locale:alternate" content={locales[1]} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+{jsonLd && <script is:inline type="application/ld+json" set:html={ldJson(jsonLd)} />}
 {[fontLatin, fontViet].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
 <link rel="preload" href="/img/ring.svg" as="image" />
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap" rel="stylesheet" />

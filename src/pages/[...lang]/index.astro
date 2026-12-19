@@ -15,9 +15,12 @@ import ExperienceItem from '../../components/molecules/ExperienceItem.astro';
 import ProcessCard from '../../components/organisms/ProcessCard.astro';
 import { getProjects } from '../../lib/sanity';
 import { CATEGORIES } from '../../lib/types';
+import { absolute, homeLd } from '../../lib/seo';
 import { inBothLangs, useI18n } from '../../i18n';
 export const getStaticPaths = () => inBothLangs();
-const { t, l } = useI18n(Astro.url);
+const { t, l, lang } = useI18n(Astro.url);
+const description = t('Portfolio của Trần Phúc Khánh, Product Designer: dự án, bài viết và kinh nghiệm làm việc.');
+const jsonLd = homeLd(Astro.site!, absolute(Astro.url.pathname, Astro.site!), lang, description);
 const all = t(await getProjects());
 const home = CATEGORIES.flatMap((c) => all.filter((p) => p.category === c.key).slice(0, 6));
 const logos = ['lutech', 'plana', 'dynu', 'moebit'];
@@ -30,7 +33,7 @@ const exp = t([
   { period: '2020 — 2022', role: 'Web Designer', company: 'Dynu In Media', description: 'Thiết kế website công ty từ nghiên cứu đến UI, đề xuất key visual và ấn phẩm cho mạng xã hội.' },
 ]);
 ---
-<Base title={t('Trần Phúc Khánh · Product Designer')} active="home">
+<Base title={t('Trần Phúc Khánh · Product Designer')} description={description} active="home" jsonLd={jsonLd}>
 <section class="hero under-nav">
   <Decor n="01 / 05" tag="HERO" first />
   <div class="wrap inner">

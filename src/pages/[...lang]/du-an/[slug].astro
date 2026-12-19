@@ -16,15 +16,22 @@ import ProjectBar from '../../../components/molecules/ProjectBar.astro';
 import ProjectCard from '../../../components/molecules/ProjectCard.astro';
 import { getProjects } from '../../../lib/sanity';
 import { groupParts, num, type Part } from '../../../lib/parts';
+import { absolute, projectDescription, projectLd, shareImage } from '../../../lib/seo';
 import { catLabel } from '../../../lib/types';
 import { inBothLangs, useI18n } from '../../../i18n';
 export async function getStaticPaths() {
   return inBothLangs((await getProjects()).map((p) => ({ params: { slug: p.slug } })));
 }
-const { t, l } = useI18n(Astro.url);
-const all = t(await getProjects());
+const { t, l, lang } = useI18n(Astro.url);
+const raw = await getProjects();
+const all = t(raw);
 const p = all.find((x) => x.slug === Astro.params.slug)!;
 const hasCover = p.cover || p.coverMobile || p.cardCover || p.cardCoverMobile;
+// Thẻ head: mô tả, ảnh chia sẻ, JSON-LD
+const site = Astro.site!;
+const description = projectDescription(p, raw.find((x) => x.slug === p.slug)!, lang);
+const image = p.cover || p.cardCover || p.coverMobile || p.cardCoverMobile;
+const jsonLd = projectLd(p, site, absolute(Astro.url.pathname, site), lang, description, new URL(shareImage(image), site).href, t, l);
 const next = all.filter((x) => x.slug !== p.slug).slice(0, 4);
 const parts: (Part & { kind?: 'figma' | 'github' | 'results' })[] = groupParts(p.body, t('Tổng quan'));
 // Mã nguồn đứng đầu bài, trước Bối cảnh
@@ -32,7 +39,7 @@ if (p.githubRepo) parts.unshift({ title: t('Mã nguồn'), kind: 'github', text:
 if (p.figmaUrl || p.figmaTitle) parts.push({ title: t('File thiết kế'), kind: 'figma', blocks: [] });
 if (p.results?.length) parts.push({ title: t('Kết quả'), kind: 'results', blocks: [] });
 ---
-<Base title={`${p.title} · ${t('Dự án')}`} description={p.summary} active="projects">
+<Base title={`${p.title} · ${t('Dự án')}`} description={description} active="projects" type="article" image={image} jsonLd={jsonLd}>
 <section class="under-nav has-bar"><Decor n="01 / 05" tag="HERO" first /><div class="wrap">
   <div class="d-head">
     <a class="back" href={l('/du-an')}><Icon name="back" />{t('Tất cả dự án')}</a>

@@ -29,7 +29,7 @@ export type PostBlock = Block
   | { type: 'list'; items: string[] }
   | { type: 'table'; rows: Row[] }
   | { type: 'formula'; rows: Row[] };
-export type Post = { title: string; slug: string; summary: string; category: PostCategory; tags?: string[]; minutes: number; cover?: string; body?: PostBlock[] };
+export type Post = { title: string; slug: string; summary: string; category: PostCategory; tags?: string[]; minutes: number; cover?: string; publishedAt?: string; body?: PostBlock[] };
 export const POST_CATEGORIES: { key: PostCategory; label: string }[] = [
   { key: 'design-system', label: 'Design system' }, { key: 'ux-research', label: 'UX research' }, { key: 'mobile', label: 'Mobile app' }, { key: 'process', label: 'Quy trình' },
 ];

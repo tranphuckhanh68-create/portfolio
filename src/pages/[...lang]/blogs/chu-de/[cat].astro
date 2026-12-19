@@ -11,4 +11,4 @@ const { t, lang } = useI18n(Astro.url);
 const cat = Astro.params.cat as PostCategory;
 const all = await getPosts(lang);
 ---
-<Base title={`${t(postCatLabel(cat))} · Blogs`} active="blogs"><BlogsList all={all} cat={cat} /></Base>
+<Base title={`${t(postCatLabel(cat))} · Blogs`} description={t('Bài viết về {name} của Trần Phúc Khánh, Product Designer.', { name: t(postCatLabel(cat)) })} active="blogs"><BlogsList all={all} cat={cat} /></Base>

@@ -13,6 +13,13 @@ export const en: Record<string, string> = {
   'Trang này đi lạc mất rồi': 'This page got lost', 'Không tìm thấy trang': 'Page not found', 'Về trang chủ': 'Back to home', 'Xem dự án': 'View projects',
   'Đường dẫn có thể đã đổi hoặc không còn tồn tại. Bạn quay về trang chủ để xem tiếp nhé.': 'The link may have changed or no longer exists. Head back home to keep exploring.',
 
+  // Mô tả trang cho công cụ tìm kiếm
+  'Tất cả dự án thiết kế sản phẩm của Trần Phúc Khánh: ứng dụng di động, web app và bộ icon.': 'All product design projects by Tran Phuc Khanh: mobile apps, web apps and icon systems.',
+  'Các dự án thiết kế sản phẩm của Trần Phúc Khánh, trang {n}.': 'Product design projects by Tran Phuc Khanh, page {n}.',
+  'Các dự án {name} do Trần Phúc Khánh thiết kế, từ nghiên cứu đến giao diện hoàn chỉnh.': '{name} projects designed by Tran Phuc Khanh, from research to finished interface.',
+  'Các dự án {name} do Trần Phúc Khánh thiết kế, trang {n}.': '{name} projects designed by Tran Phuc Khanh, page {n}.',
+  'Bài viết về {name} của Trần Phúc Khánh, Product Designer.': 'Articles on {name} by Tran Phuc Khanh, Product Designer.',
+
   // Trang chủ
   'Bạn muốn xem một *ý tưởng*': 'Want to see how an *idea*', 'thành hình ra sao?': 'takes shape?',
   'Mình biến điều *phức tạp*': 'I turn *complex* problems', 'thành giao diện dễ dùng.': 'into simple interfaces.',

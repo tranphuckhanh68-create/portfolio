@@ -9,6 +9,7 @@ import Toc from '../../../components/molecules/Toc.astro';
 import BlogCard from '../../../components/molecules/BlogCard.astro';
 import { getPosts, sized } from '../../../lib/sanity';
 import { groupParts, num } from '../../../lib/parts';
+import { absolute, postLd, shareImage } from '../../../lib/seo';
 import { isPublished, postCatLabel } from '../../../lib/types';
 import { inBothLangs, useI18n } from '../../../i18n';
 export async function getStaticPaths() {
@@ -17,10 +18,13 @@ export async function getStaticPaths() {
 const { t, l, lang } = useI18n(Astro.url);
 const all = await getPosts(lang);
 const p = all.find((x) => x.slug === Astro.params.slug)!;
+const site = Astro.site!;
+const description = p.summary || p.title;
+const jsonLd = postLd(p, site, absolute(Astro.url.pathname, site), lang, description, new URL(shareImage(p.cover), site).href);
 const next = all.filter((x) => x.slug !== p.slug).sort((a, b) => Number(isPublished(b)) - Number(isPublished(a))).slice(0, 3);
 const parts = groupParts(p.body, t('Mở đầu'));
 ---
-<Base title={`${p.title} · Blogs`} description={p.summary} active="blogs">
+<Base title={`${p.title} · Blogs`} description={description} active="blogs" type="article" image={p.cover} jsonLd={jsonLd}>
 <section class="under-nav"><Decor n="01 / 05" tag="HERO" first /><div class="wrap">
   <div class="d-head post">
     <a class="back" href={l('/blogs')}><Icon name="back" />{t('Tất cả bài viết')}</a>

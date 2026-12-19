@@ -13,4 +13,4 @@ const { t } = useI18n(Astro.url);
 const all = t(await getProjects());
 const page = Number(Astro.params.page);
 ---
-<Base title={t('Tất cả dự án · Trang {n}', { n: page })} active="projects"><ProjectsList all={all} page={page} /></Base>
+<Base title={t('Tất cả dự án · Trang {n}', { n: page })} description={t('Các dự án thiết kế sản phẩm của Trần Phúc Khánh, trang {n}.', { n: page })} active="projects"><ProjectsList all={all} page={page} /></Base>

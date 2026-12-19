@@ -24,7 +24,7 @@ const query = `*[_type == "project" && defined(slug.current)] | order(coalesce(o
 }`;
 
 const postQuery = `*[_type == "post" && defined(slug.current)] | order(coalesce(publishedAt, _createdAt) desc) {
-  title, "slug": slug.current, summary, category, tags, "minutes": coalesce(minutes, 5), ${img('cover')},
+  title, "slug": slug.current, summary, category, tags, "minutes": coalesce(minutes, 5), publishedAt, ${img('cover')},
   body[]{
     "type": select(_type == "sectionBlock" => "section", _type == "imageBlock" => "image", _type == "pairBlock" => "pair", _type == "galleryBlock" => "gallery", _type == "quoteBlock" => "quote", _type == "textBlock" => "text", _type == "listBlock" => "list", _type == "tableBlock" => "table", _type == "formulaBlock" => "formula"),
     title, text, by, caption, alt, "src": image.asset->url, rows[]{ name, code, text },
