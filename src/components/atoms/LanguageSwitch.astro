@@ -8,10 +8,10 @@ const path = Astro.url.pathname;
 ---
 <div class="lang" role="group" aria-label={cv ? t('Ngôn ngữ CV') : t('Ngôn ngữ')}>
   {cv ? <>
-    <button type="button" data-lang="vn" aria-pressed={lang === 'vi' ? 'true' : 'false'}>VN</button>
-    <button type="button" data-lang="en" aria-pressed={lang === 'en' ? 'true' : 'false'}>ENG</button>
+    <button type="button" data-lang="vn" data-cursor-label={t('Xem CV tiếng Việt')} aria-pressed={lang === 'vi' ? 'true' : 'false'}>VN</button>
+    <button type="button" data-lang="en" data-cursor-label={t('Xem CV tiếng Anh')} aria-pressed={lang === 'en' ? 'true' : 'false'}>ENG</button>
   </> : <>
-    <a href={pathIn(path, 'vi')} hreflang="vi" aria-current={lang === 'vi' ? 'true' : undefined}>VN</a>
-    <a href={pathIn(path, 'en')} hreflang="en" aria-current={lang === 'en' ? 'true' : undefined}>ENG</a>
+    <a href={pathIn(path, 'vi')} hreflang="vi" data-cursor-label={lang === 'vi' ? 'Đang xem tiếng Việt' : 'Switch to Tiếng Việt'} aria-current={lang === 'vi' ? 'true' : undefined}>VN</a>
+    <a href={pathIn(path, 'en')} hreflang="en" data-cursor-label={lang === 'en' ? 'Viewing in English' : 'Chuyển sang English'} aria-current={lang === 'en' ? 'true' : undefined}>ENG</a>
   </>}
 </div>

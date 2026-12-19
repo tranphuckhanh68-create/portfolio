@@ -2,6 +2,7 @@
 // Mục lục và nút sao chép liên kết, dùng cho trang chi tiết dự án và bài viết
 import Icon from '../atoms/Icon.astro';
 import { num } from '../../lib/parts';
+import { fitLabel } from '../../lib/cursor';
 import { useI18n } from '../../i18n';
 interface Props { titles: string[]; share: string }
 const { t } = useI18n(Astro.url);
@@ -9,7 +10,7 @@ const { titles, share } = Astro.props;
 ---
 <nav class="toc" aria-label={t('Mục lục')}>
   <small>{t('Trong bài này')}</small>
-  {titles.map((title, i) => <a href={`#phan-${i + 1}`} class:list={{ on: i === 0 }}><i>{num(i)}</i>{title}</a>)}
+  {titles.map((title, i) => <a href={`#phan-${i + 1}`} class:list={{ on: i === 0 }} data-cursor-label={fitLabel((name) => t('Đến phần {name}', { name }), title)}><i>{num(i)}</i>{title}</a>)}
   <small class="share">{share}</small>
   <button class="copy" type="button" data-copy><Icon name="link" /><span data-copy-label>{t('Sao chép liên kết')}</span></button>
 </nav>

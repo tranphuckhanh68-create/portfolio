@@ -44,7 +44,7 @@ const exp = t([
       ['Từ nét phác *đầu tiên*', 'thành sản phẩm thật.'],
     ])} />
     <p class="sub">{t('Cùng mình khám phá những quyết định thiết kế đằng sau mỗi dự án.')}</p>
-    <div class="row cta"><CvButton type="brand" /><Button href={l('/du-an')}>{t('Xem dự án')}</Button><EmailButton /></div>
+    <div class="row cta"><CvButton type="brand" /><Button href={l('/du-an')} label={t('Xem tất cả dự án')}>{t('Xem dự án')}</Button><EmailButton /></div>
     <HeroVideo />
   </div>
   <div class="logos" aria-label={t('Những nơi mình đã làm việc')}><div class="track">{[0, 1, 2, 3].flatMap((k) => logos.map((l) => <img src={`/img/${l}.svg`} alt={k ? '' : l} aria-hidden={k ? 'true' : undefined} />))}</div></div>
@@ -54,7 +54,7 @@ const exp = t([
   <Decor n="02 / 05" tag="PROJECTS" />
   <div class="wrap">
     <SectionHeader title={t('Những dự án mình tự hào nhất')} sub={t('Mỗi dự án là một bài toán riêng: bối cảnh, quyết định thiết kế và kết quả đo được.')}>
-      <div class="tabs" role="tablist">{CATEGORIES.map((c, i) => <button role="tab" aria-selected={i === 0} data-tab={c.key}>{c.label}</button>)}</div>
+      <div class="tabs" role="tablist">{CATEGORIES.map((c, i) => <button role="tab" aria-selected={i === 0} data-tab={c.key} data-cursor-label={t('Lọc dự án {name}', { name: c.label })}>{c.label}</button>)}</div>
     </SectionHeader>
     <div class="grid" id="home-grid">{home.map((p) => <ProjectCard project={p} />)}<div id="home-empty" hidden><EmptyState /></div></div>
     <div class="more"><Button href={l('/du-an')}>{t('Xem tất cả dự án')}</Button></div>

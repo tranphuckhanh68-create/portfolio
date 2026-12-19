@@ -20,6 +20,13 @@ export const en: Record<string, string> = {
   'Các dự án {name} do Trần Phúc Khánh thiết kế, trang {n}.': '{name} projects designed by Tran Phuc Khanh, page {n}.',
   'Bài viết về {name} của Trần Phúc Khánh, Product Designer.': 'Articles on {name} by Tran Phuc Khanh, Product Designer.',
 
+  // Nhãn cạnh con chuột (data-cursor-label), tối đa 28 ký tự
+  'Mở CV': 'Open resume', 'Gửi email cho mình': 'Send me an email', 'Xem CV tiếng Việt': 'View resume in Vietnamese', 'Xem CV tiếng Anh': 'View resume in English',
+  'Đến trang {n}': 'Go to {n}', 'Bạn đang ở mục này': 'You are here', 'Xem dự án {name}': 'View {name}', 'Lọc dự án {name}': 'Show {name} projects', 'Lọc bài {name}': 'Show {name} articles',
+  'Đến phần {name}': 'Jump to {name}', 'Xem chi tiết': 'Show details', 'Thu gọn': 'Collapse', 'Xem bước {n}': 'Go to step {n}', 'Đến trang số {n}': 'Go to page {n}', 'Đang ở trang {n}': 'You are on page {n}',
+  'Về trang trước': 'Previous page', 'Sang trang sau': 'Next page', 'Về trang tất cả dự án': 'Back to all projects', 'Về trang tất cả bài viết': 'Back to all articles',
+  'Mở bản chạy thử': 'Open live demo', 'Sao chép tên Discord': 'Copy Discord username',
+
   // Trang chủ
   'Bạn muốn xem một *ý tưởng*': 'Want to see how an *idea*', 'thành hình ra sao?': 'takes shape?',
   'Mình biến điều *phức tạp*': 'I turn *complex* problems', 'thành giao diện dễ dùng.': 'into simple interfaces.',

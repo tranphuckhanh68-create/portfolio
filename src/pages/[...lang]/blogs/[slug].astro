@@ -27,7 +27,7 @@ const parts = groupParts(p.body, t('Mở đầu'));
 <Base title={`${p.title} · Blogs`} description={description} active="blogs" type="article" image={p.cover} jsonLd={jsonLd}>
 <section class="under-nav"><Decor n="01 / 05" tag="HERO" first /><div class="wrap">
   <div class="d-head post">
-    <a class="back" href={l('/blogs')}><Icon name="back" />{t('Tất cả bài viết')}</a>
+    <a class="back" href={l('/blogs')} data-cursor-label={t('Về trang tất cả bài viết')}><Icon name="back" />{t('Tất cả bài viết')}</a>
     <div class="chips"><Chip>{t(postCatLabel(p.category))}</Chip>{(p.tags ?? []).map((t) => <Chip>{t}</Chip>)}</div>
     <h1>{p.title}</h1><p class="lead">{p.summary}</p>
     <div class="author"><img src="/img/portrait.webp" alt="" width="48" height="48" /><div><b>{t('Trần Phúc Khánh')}</b><span>{t('Product Designer, {n} phút đọc', { n: p.minutes })}</span></div></div>

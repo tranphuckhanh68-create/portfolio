@@ -1,0 +1,117 @@
+/* Con chuột và nhãn đi theo. Chỉ dành cho máy có chuột; xử lý ở src/scripts/cursor.ts */
+.cur {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* Trước khi script chạy (hoặc khi tắt JavaScript), chỗ bấm được vẫn có bàn tay */
+  :is(a[href], button:not(:disabled), label) {
+    cursor: url("/img/cursor-hand.svg") 10 4, pointer;
+  }
+
+  .cur-on,
+  .cur-on * {
+    cursor: none !important;
+  }
+
+  .cur:popover-open {
+    display: block;
+    position: fixed;
+    inset: 0 auto auto 0;
+    width: 0;
+    height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .cur-at,
+  .cur-tip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    will-change: transform;
+  }
+
+  /* Gốc toạ độ của .cur-at là đúng điểm bấm, nên mọi hình co giãn quanh đầu mũi tên hoặc đầu ngón tay */
+  .cur-press {
+    transform-origin: 0 0;
+    transition: scale .3s cubic-bezier(.34, 1.8, .64, 1), filter .2s ease-out;
+  }
+
+  .cur.down .cur-press {
+    scale: .85;
+    filter: brightness(.82);
+    transition: scale .08s ease-out, filter .08s ease-out;
+  }
+
+  .cur-press i {
+    position: absolute;
+    left: calc(var(--x) * -1);
+    top: calc(var(--y) * -1);
+    width: 32px;
+    height: 32px;
+    transform-origin: var(--x) var(--y);
+    opacity: 0;
+    scale: .4;
+    transition: opacity .12s ease-out, scale .18s ease-out, rotate .18s ease-out;
+  }
+
+  .cur-arrow {
+    --x: 3px;
+    --y: 3px;
+    background: url(/img/cursor.svg);
+    rotate: 24deg;
+  }
+
+  .cur-hand {
+    --x: 10px;
+    --y: 4px;
+    background: url(/img/cursor-hand.svg);
+    rotate: -24deg;
+  }
+
+  .cur-text {
+    --x: 16px;
+    --y: 16px;
+    background: url(/img/cursor-text.svg);
+  }
+
+  .cur:not([data-state=hand], [data-state=text]) .cur-arrow,
+  .cur[data-state=hand] .cur-hand,
+  .cur[data-state=text] .cur-text {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+
+  .cur-tip span {
+    display: block;
+    width: max-content;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--ink);
+    box-shadow: 0 0 0 1.5px #fff, 0 4px 14px rgba(20, 20, 20, .2);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    white-space: nowrap;
+    opacity: 0;
+    translate: 0 -6px;
+    transition: opacity .1s ease-out, translate .1s ease-out;
+  }
+
+  .cur-tip.flip span {
+    translate: 0 6px;
+  }
+
+  .cur.tip .cur-tip span {
+    opacity: 1;
+    translate: 0 0;
+    transition-duration: .15s;
+  }
+}

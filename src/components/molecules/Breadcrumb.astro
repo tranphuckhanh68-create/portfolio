@@ -2,7 +2,7 @@
 // Figma: Breadcrumb
 import { useI18n } from '../../i18n';
 interface Props { items: { label: string; href?: string }[] }
-const { t } = useI18n(Astro.url);
+const { t, l } = useI18n(Astro.url);
 const { items } = Astro.props;
 ---
-<nav class="crumb" aria-label={t('Đường dẫn')}>{items.map((it, i) => <>{i > 0 && <i>/</i>}{it.href ? <a href={it.href}>{it.label}</a> : <b>{it.label}</b>}</>)}</nav>
+<nav class="crumb" aria-label={t('Đường dẫn')}>{items.map((it, i) => <>{i > 0 && <i>/</i>}{it.href ? <a href={it.href} data-cursor-label={it.href === l('/') ? t('Về trang chủ') : undefined}>{it.label}</a> : <b>{it.label}</b>}</>)}</nav>

@@ -10,7 +10,7 @@ const { post: p } = Astro.props;
 const on = isPublished(p);
 const Tag = on ? 'a' : 'div';
 ---
-<Tag class:list={['bcard', { soon: !on }]} href={on ? l(`/blogs/${p.slug}`) : undefined}>
+<Tag class:list={['bcard', { soon: !on }]} href={on ? l(`/blogs/${p.slug}`) : undefined} data-cursor-label={on ? t('Đọc bài viết') : undefined}>
   <div class:list={['bpic', { art: p.cover?.startsWith('/img/') }]}>{p.cover && <img src={sized(p.cover, 900)} alt="" loading="lazy" />}</div>
   <div class="bmeta"><Chip>{t(postCatLabel(p.category))}</Chip><span>{on ? t('{n} phút đọc', { n: p.minutes }) : t('Sắp đăng')}</span></div>
   <h3>{p.title}</h3>

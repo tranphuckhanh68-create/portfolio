@@ -20,7 +20,7 @@ const slides = [...steps, steps[0]];
       </article>
     ))}
   </div>
-  <div class="steps">{steps.map(([title], i) => <button type="button" aria-label={t('Bước {n}: {title}', { n: i + 1, title })} aria-current={i === 0 ? 'step' : undefined}>{i + 1}</button>)}</div>
+  <div class="steps">{steps.map(([title], i) => <button type="button" aria-label={t('Bước {n}: {title}', { n: i + 1, title })} aria-current={i === 0 ? 'step' : undefined} data-cursor-label={t('Xem bước {n}', { n: i + 1 })}>{i + 1}</button>)}</div>
 </div>
 <script>
   const DELAY = 4500;

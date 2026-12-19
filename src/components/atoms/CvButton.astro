@@ -6,4 +6,4 @@ import { useI18n } from '../../i18n';
 interface Props { type?: 'black' | 'brand' }
 const { t, lang } = useI18n(Astro.url);
 ---
-<Button type={Astro.props.type} href={lang === 'en' ? CV.en : CV.vn} open="cv">{t('Sơ yếu lý lịch')}</Button>
+<Button type={Astro.props.type} href={lang === 'en' ? CV.en : CV.vn} open="cv" label={t('Mở CV')}>{t('Sơ yếu lý lịch')}</Button>

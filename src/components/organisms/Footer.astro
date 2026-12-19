@@ -15,9 +15,9 @@ const { t, l, lang } = useI18n(Astro.url);
     <div class="ftop">
       <div class="fbrand"><Logo /><p>{t('Product Designer. Thiết kế sản phẩm số để được dùng mỗi ngày.')}</p></div>
       <div class="fcols">
-        <div><h4>{t('Điều hướng')}</h4>{NAV.filter((n) => n.key !== 'contact').map((n) => <a href={l(n.href)}>{t(n.label)}</a>)}</div>
-        <div><h4>{t('Dự án')}</h4>{CATEGORIES.map((c) => <a href={l(`/du-an/loai/${c.key}`)}>{c.label}</a>)}</div>
-        <div><h4>{t('Liên hệ')}</h4><a href={l('/lien-he')} data-open="email">{t('Gửi một email')}</a><a href={lang === 'en' ? CV.en : CV.vn} data-open="cv">{t('Sơ yếu lý lịch')}</a></div>
+        <div><h4>{t('Điều hướng')}</h4>{NAV.filter((n) => n.key !== 'contact').map((n) => <a href={l(n.href)} data-cursor-label={n.key === 'home' ? t('Về trang chủ') : t('Đến trang {n}', { n: t(n.label) })}>{t(n.label)}</a>)}</div>
+        <div><h4>{t('Dự án')}</h4>{CATEGORIES.map((c) => <a href={l(`/du-an/loai/${c.key}`)} data-cursor-label={t('Lọc dự án {name}', { name: c.label })}>{c.label}</a>)}</div>
+        <div><h4>{t('Liên hệ')}</h4><a href={l('/lien-he')} data-open="email" data-cursor-label={t('Gửi email cho mình')}>{t('Gửi một email')}</a><a href={lang === 'en' ? CV.en : CV.vn} data-open="cv" data-cursor-label={t('Mở CV')}>{t('Sơ yếu lý lịch')}</a></div>
         <div><h4>{t('Mạng xã hội')}</h4><Socials /></div>
       </div>
     </div>

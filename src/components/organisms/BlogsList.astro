@@ -18,13 +18,13 @@ const rest = list.filter((p) => p !== feat);
 <section class="pad under-nav"><Decor n="01 / 05" tag="HERO" first /><div class="wrap">
   <div class="page-head"><Breadcrumb items={[{ label: t('Trang chủ'), href: l('/') }, { label: 'Blogs' }]} /><h1>Blogs</h1><p class="sub">{t('Ghi chép về design system, nghiên cứu người dùng và cách làm việc.')}</p></div>
   <div class="toolbar">
-    <nav class="tabs" aria-label={t('Lọc theo chủ đề')}><a href={l('/blogs')} aria-current={!cat ? 'page' : undefined}>{t('Tất cả')}</a>{POST_CATEGORIES.map((c) => <a href={l(`/blogs/chu-de/${c.key}`)} aria-current={cat === c.key ? 'page' : undefined}>{t(c.label)}</a>)}</nav>
+    <nav class="tabs" aria-label={t('Lọc theo chủ đề')}><a href={l('/blogs')} aria-current={!cat ? 'page' : undefined} data-cursor-label={t('Xem tất cả bài viết')}>{t('Tất cả')}</a>{POST_CATEGORIES.map((c) => <a href={l(`/blogs/chu-de/${c.key}`)} aria-current={cat === c.key ? 'page' : undefined} data-cursor-label={t('Lọc bài {name}', { name: t(c.label) })}>{t(c.label)}</a>)}</nav>
     <span>{t('{n} bài viết', { n: list.length })}</span>
   </div>
   {feat && (
     <article class="bfeat">
-      <a class:list={['bpic', { art: feat.cover?.startsWith('/img/') }]} href={l(`/blogs/${feat.slug}`)} tabindex="-1" aria-hidden="true">{feat.cover && <img src={sized(feat.cover, 1400)} alt="" />}</a>
-      <div><div class="bmeta"><Chip dark>{t(postCatLabel(feat.category))}</Chip><span>{t('{n} phút đọc', { n: feat.minutes })}</span></div><h2><a href={l(`/blogs/${feat.slug}`)}>{feat.title}</a></h2><p class="sub">{feat.summary}</p><Button href={l(`/blogs/${feat.slug}`)}>{t('Đọc bài viết')}</Button></div>
+      <a class:list={['bpic', { art: feat.cover?.startsWith('/img/') }]} href={l(`/blogs/${feat.slug}`)} tabindex="-1" aria-hidden="true" data-cursor-label={t('Đọc bài viết')}>{feat.cover && <img src={sized(feat.cover, 1400)} alt="" />}</a>
+      <div><div class="bmeta"><Chip dark>{t(postCatLabel(feat.category))}</Chip><span>{t('{n} phút đọc', { n: feat.minutes })}</span></div><h2><a href={l(`/blogs/${feat.slug}`)} data-cursor-label={t('Đọc bài viết')}>{feat.title}</a></h2><p class="sub">{feat.summary}</p><Button href={l(`/blogs/${feat.slug}`)}>{t('Đọc bài viết')}</Button></div>
     </article>
   )}
   <div class="bgrid">{rest.map((p) => <BlogCard post={p} />)}</div>

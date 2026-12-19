@@ -6,4 +6,4 @@ interface Props { href?: string }
 const { href } = Astro.props;
 const Tag = href ? 'a' : 'span';
 ---
-<Tag class="logo" href={href} aria-label={href ? t('Trang chủ') : undefined}><img src="/img/logo.svg" alt="" width="44" height="38" /></Tag>
+<Tag class="logo" href={href} data-cursor-label={href ? t('Về trang chủ') : undefined} aria-label={href ? t('Trang chủ') : undefined}><img src="/img/logo.svg" alt="" width="44" height="38" /></Tag>

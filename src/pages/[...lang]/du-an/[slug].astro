@@ -42,13 +42,13 @@ if (p.results?.length) parts.push({ title: t('Kết quả'), kind: 'results', bl
 <Base title={`${p.title} · ${t('Dự án')}`} description={description} active="projects" type="article" image={image} jsonLd={jsonLd}>
 <section class="under-nav has-bar"><Decor n="01 / 05" tag="HERO" first /><div class="wrap">
   <div class="d-head">
-    <a class="back" href={l('/du-an')}><Icon name="back" />{t('Tất cả dự án')}</a>
+    <a class="back" href={l('/du-an')} data-cursor-label={t('Về trang tất cả dự án')}><Icon name="back" />{t('Tất cả dự án')}</a>
     <div class="d-title">
       <div><div class="row" style="justify-content:flex-start;gap:8px"><Chip>{catLabel(p.category)}</Chip>{(p.tags ?? []).map((t) => <Chip>{t}</Chip>)}</div><h1>{p.title}</h1><p class="lead">{p.summary}</p></div>
-      <div class="d-actions">{p.figmaUrl && <LinkButton href={p.figmaUrl} icon="figma">{t('File Figma')}</LinkButton>}{p.stores?.includes('apple') && p.appStoreUrl && <LinkButton href={p.appStoreUrl} icon="apple">App Store</LinkButton>}{p.stores?.includes('ch-play') && p.chPlayUrl && <LinkButton href={p.chPlayUrl} icon="ch-play">CH Play</LinkButton>}{p.demoUrl && <Button href={p.demoUrl}>{t('Xem bản chạy thử')}</Button>}</div>
+      <div class="d-actions">{p.figmaUrl && <LinkButton href={p.figmaUrl} icon="figma">{t('File Figma')}</LinkButton>}{p.stores?.includes('apple') && p.appStoreUrl && <LinkButton href={p.appStoreUrl} icon="apple">App Store</LinkButton>}{p.stores?.includes('ch-play') && p.chPlayUrl && <LinkButton href={p.chPlayUrl} icon="ch-play">CH Play</LinkButton>}{p.demoUrl && <Button href={p.demoUrl} label={`${t('Mở bản chạy thử')} ↗`}>{t('Xem bản chạy thử')}</Button>}</div>
     </div>
   </div>
-  <ProjectBar title={p.title} summary={p.summary}>{p.figmaUrl && <LinkButton href={p.figmaUrl} icon="figma">{t('File Figma')}</LinkButton>}{p.stores?.includes('apple') && p.appStoreUrl && <LinkButton href={p.appStoreUrl} icon="apple">App Store</LinkButton>}{p.stores?.includes('ch-play') && p.chPlayUrl && <LinkButton href={p.chPlayUrl} icon="ch-play">CH Play</LinkButton>}{p.demoUrl && <Button href={p.demoUrl}>{t('Xem bản chạy thử')}</Button>}</ProjectBar>
+  <ProjectBar title={p.title} summary={p.summary}>{p.figmaUrl && <LinkButton href={p.figmaUrl} icon="figma">{t('File Figma')}</LinkButton>}{p.stores?.includes('apple') && p.appStoreUrl && <LinkButton href={p.appStoreUrl} icon="apple">App Store</LinkButton>}{p.stores?.includes('ch-play') && p.chPlayUrl && <LinkButton href={p.chPlayUrl} icon="ch-play">CH Play</LinkButton>}{p.demoUrl && <Button href={p.demoUrl} label={`${t('Mở bản chạy thử')} ↗`}>{t('Xem bản chạy thử')}</Button>}</ProjectBar>
   <div class="cover pcover">{hasCover ? <Cover pc={[p.cover, p.coverMobile, p.cardCover, p.cardCoverMobile]} mobile={[p.coverMobile, p.cover, p.cardCoverMobile, p.cardCover]} w={2560} wMobile={1440} /> : <span class="ph">[ COVER ]</span>}</div>
   <div class="meta"><MetaItem label={t('Vai trò')} value={p.role} /><MetaItem label={t('Thời gian')} value={p.period} /><MetaItem label={t('Nền tảng')} value={p.platform} /><MetaItem label={t('Nhóm')} value={p.team} /><MetaItem label={t('Công cụ')} value={p.tools} /></div>
   <div class="article">
