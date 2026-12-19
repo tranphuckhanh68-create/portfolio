@@ -22,6 +22,14 @@ const { title, description = t('Portfolio của Trần Phúc Khánh, Product Des
 {[fontLatin, fontViet].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
 <link rel="preload" href="/img/ring.svg" as="image" />
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap" rel="stylesheet" />
+<!-- Google Analytics 4 -->
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-PDDGVQ1BVX"></script>
+<script is:inline>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-PDDGVQ1BVX');
+</script>
 </head>
 <body>
 <Loader />
