@@ -1,10 +1,18 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
 
+// Ô tiếng Anh chỉ hiện ở dự án (bài viết dùng chung các khối này nhưng chưa có bản tiếng Anh). Bỏ trống thì trang /en dùng bản tiếng Việt.
+const en = (name: string, title: string, rows?: number) => defineField({
+  name: `${name}En`, title: `${title} (tiếng Anh)`, type: rows ? 'text' : 'string', ...(rows && { rows }),
+  hidden: ({ document }) => document?._type !== 'project',
+});
+
 // Một ảnh kèm mô tả và chú thích, dùng lại trong các khối bên dưới
 const shotFields = [
   defineField({ name: 'image', title: 'Ảnh', type: 'image', options: { hotspot: true }, validation: (r) => r.required() }),
   defineField({ name: 'alt', title: 'Mô tả ảnh (cho người dùng trình đọc màn hình)', type: 'string' }),
+  en('alt', 'Mô tả ảnh'),
   defineField({ name: 'caption', title: 'Chú thích dưới ảnh', type: 'string' }),
+  en('caption', 'Chú thích dưới ảnh'),
 ];
 const shot = defineArrayMember({ type: 'object', name: 'shot', title: 'Ảnh', fields: shotFields, preview: { select: { title: 'caption', media: 'image' } } });
 
@@ -12,7 +20,9 @@ export const sectionBlock = defineType({
   name: 'sectionBlock', title: 'Phần mới (tiêu đề + đoạn văn)', type: 'object',
   fields: [
     defineField({ name: 'title', title: 'Tiêu đề phần', type: 'string', description: 'Hiện trong mục lục, ví dụ: Bối cảnh, Vấn đề, Giải pháp', validation: (r) => r.required() }),
+    en('title', 'Tiêu đề phần'),
     defineField({ name: 'text', title: 'Nội dung', type: 'text', rows: 6, description: 'Xuống dòng hai lần để tách đoạn' }),
+    en('text', 'Nội dung', 6),
   ],
   preview: { select: { title: 'title', subtitle: 'text' } },
 });
@@ -29,7 +39,7 @@ export const galleryBlock = defineType({
 });
 export const quoteBlock = defineType({
   name: 'quoteBlock', title: 'Trích dẫn', type: 'object',
-  fields: [defineField({ name: 'text', title: 'Câu trích', type: 'text', rows: 3, validation: (r) => r.required() }), defineField({ name: 'by', title: 'Của ai', type: 'string' })],
+  fields: [defineField({ name: 'text', title: 'Câu trích', type: 'text', rows: 3, validation: (r) => r.required() }), en('text', 'Câu trích', 3), defineField({ name: 'by', title: 'Của ai', type: 'string' }), en('by', 'Của ai')],
   preview: { select: { title: 'text', subtitle: 'by' } },
 });
 

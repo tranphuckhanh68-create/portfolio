@@ -9,8 +9,8 @@ export async function getStaticPaths() {
   const pages = Math.ceil(all.length / PAGE_SIZE);
   return inBothLangs(Array.from({ length: Math.max(0, pages - 1) }, (_, i) => ({ params: { page: String(i + 2) } })));
 }
-const { t } = useI18n(Astro.url);
-const all = t(await getProjects());
+const { t, lang } = useI18n(Astro.url);
+const all = t(await getProjects(lang));
 const page = Number(Astro.params.page);
 ---
 <Base title={t('Tất cả dự án · Trang {n}', { n: page })} description={t('Các dự án thiết kế sản phẩm của Trần Phúc Khánh, trang {n}.', { n: page })} active="projects"><ProjectsList all={all} page={page} /></Base>

@@ -11,8 +11,8 @@ export async function getStaticPaths() {
     return Array.from({ length: pages }, (_, i) => ({ params: { cat: c.key, page: i === 0 ? undefined : String(i + 1) } }));
   }));
 }
-const { t } = useI18n(Astro.url);
-const all = t(await getProjects());
+const { t, lang } = useI18n(Astro.url);
+const all = t(await getProjects(lang));
 const cat = Astro.params.cat as Category;
 const page = Number(Astro.params.page ?? 1);
 const name = catLabel(cat);

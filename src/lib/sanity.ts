@@ -11,15 +11,17 @@ const dataset = import.meta.env.SANITY_DATASET || 'production';
 const usingSanity = Boolean(projectId);
 
 const img = (field: string) => `"${field}": ${field}.asset->url`;
-const shot = `{ "src": image.asset->url, "alt": alt, caption }`;
+// Chữ của dự án: trang tiếng Anh lấy ô ...En, ô đó trống thì dùng ô tiếng Việt
+const tr = (...fields: string[]) => fields.map((f) => `"${f}": select($en && length(${f}En) > 0 => ${f}En, ${f})`).join(', ');
+const shot = `{ "src": image.asset->url, ${tr('alt', 'caption')} }`;
 const query = `*[_type == "project" && defined(slug.current)] | order(coalesce(order, 999) asc, year desc, _createdAt desc) {
-  title, "slug": slug.current, summary, category, tags, year, featured, status,
+  title, "slug": slug.current, category, tags, year, featured, ${tr('summary', 'status', 'role', 'team', 'githubDescription')},
   ${img('cardCover')}, ${img('cardCoverMobile')}, ${img('cover')}, ${img('coverMobile')},
-  role, period, platform, team, tools, demoUrl, stores, appStoreUrl, chPlayUrl, figmaUrl, figmaTitle, githubRepo, githubDescription, githubLanguage,
-  results[]{ value, label },
+  period, platform, tools, demoUrl, stores, appStoreUrl, chPlayUrl, figmaUrl, figmaTitle, githubRepo, githubLanguage,
+  results[]{ ${tr('value', 'label')} },
   body[]{
     "type": select(_type == "sectionBlock" => "section", _type == "imageBlock" => "image", _type == "pairBlock" => "pair", _type == "galleryBlock" => "gallery", _type == "quoteBlock" => "quote"),
-    title, text, by, caption, alt, "src": image.asset->url, items[]${shot}
+    ${tr('title', 'text', 'by', 'caption', 'alt')}, "src": image.asset->url, items[]${shot}
   }
 }`;
 
@@ -33,20 +35,20 @@ const postQuery = `*[_type == "post" && defined(slug.current)] | order(coalesce(
 }`;
 
 const client = () => createClient({ projectId, dataset, apiVersion: '2024-10-01', useCdn: false });
-let cache: Promise<Project[]> | undefined;
+const cache: Partial<Record<Lang, Promise<Project[]>>> = {};
 let postCache: Promise<Post[]> | undefined;
-export function getProjects(): Promise<Project[]> {
+/** Dự án theo ngôn ngữ của trang. Câu chưa có ô tiếng Anh thì t() vẫn dịch tiếp bằng src/i18n/en.ts. */
+export function getProjects(lang: Lang = 'vi'): Promise<Project[]> {
   if (!usingSanity) return Promise.resolve(sampleProjects);
-  if (import.meta.env.DEV) cache = undefined; // khi chạy dev, luôn lấy dữ liệu mới nhất
-  cache ??= client().fetch<Project[]>(query);
-  return cache;
+  if (import.meta.env.DEV) delete cache[lang]; // khi chạy dev, luôn lấy dữ liệu mới nhất
+  return (cache[lang] ??= client().fetch<Project[]>(query, { en: lang === 'en' }));
 }
 /** Bài viết từ Sanity; khi Sanity chưa có bài nào thì dùng src/data/posts.ts */
 export async function getPosts(lang: Lang = 'vi'): Promise<Post[]> {
   const local = lang === 'en' ? localPostsEn : localPosts;
   if (!usingSanity) return local;
   if (import.meta.env.DEV) postCache = undefined;
-  postCache ??= client().fetch<Post[]>(postQuery);
+  postCache ??= client().fetch<Post[]>(postQuery, { en: false });
   const posts = await postCache;
   return posts.length ? posts : local;
 }

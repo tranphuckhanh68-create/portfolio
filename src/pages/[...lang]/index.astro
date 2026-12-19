@@ -21,7 +21,7 @@ export const getStaticPaths = () => inBothLangs();
 const { t, l, lang } = useI18n(Astro.url);
 const description = t('Portfolio của Trần Phúc Khánh, Product Designer: dự án, bài viết và kinh nghiệm làm việc.');
 const jsonLd = homeLd(Astro.site!, absolute(Astro.url.pathname, Astro.site!), lang, description);
-const all = t(await getProjects());
+const all = t(await getProjects(lang));
 const home = CATEGORIES.flatMap((c) => all.filter((p) => p.category === c.key).slice(0, 6));
 const logos = ['lutech', 'plana', 'dynu', 'moebit'];
 const skills = ['UX Research', 'UI Design', 'Design System', 'Prototyping', 'Branding', 'Figma', 'Auto-layout', 'HTML/CSS', 'Webflow'];

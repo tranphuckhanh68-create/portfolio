@@ -24,7 +24,7 @@ export async function getStaticPaths() {
 }
 const { t, l, lang } = useI18n(Astro.url);
 const raw = await getProjects();
-const all = t(raw);
+const all = t(await getProjects(lang));
 const p = all.find((x) => x.slug === Astro.params.slug)!;
 const hasCover = p.cover || p.coverMobile || p.cardCover || p.cardCoverMobile;
 // Thẻ head: mô tả, ảnh chia sẻ, JSON-LD

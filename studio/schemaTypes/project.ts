@@ -25,6 +25,9 @@ const storeLink = (name: string, title: string, store: string, host: string) => 
 // Ô GitHub chỉ còn hiện ở dự án đã có repo
 const noRepo: ConditionalPropertyCallback = ({ document }) => !document?.githubRepo;
 
+/** Ô tiếng Anh đi kèm một ô tiếng Việt; bỏ trống thì trang /en hiện ô tiếng Việt */
+const EN_HINT = 'Hiện ở trang /en. Bỏ trống thì trang /en dùng bản tiếng Việt.';
+
 export const project = defineType({
   name: 'project', title: 'Dự án', type: 'document',
   groups: [{ name: 'main', title: 'Thông tin chính', default: true }, { name: 'meta', title: 'Thông tin phụ' }, { name: 'links', title: 'Figma & Cửa hàng app' }, { name: 'body', title: 'Nội dung bài' }],
@@ -33,6 +36,7 @@ export const project = defineType({
     defineField({ name: 'title', title: 'Tên dự án', type: 'string', group: 'main', validation: (r) => r.required() }),
     defineField({ name: 'slug', title: 'Đường dẫn', type: 'slug', group: 'main', options: { source: 'title', maxLength: 80 }, description: 'Bấm Generate để tạo từ tên dự án', validation: (r) => r.required() }),
     defineField({ name: 'summary', title: 'Tóm tắt một câu', type: 'text', rows: 2, group: 'main', validation: (r) => r.required().max(180) }),
+    defineField({ name: 'summaryEn', title: 'Tóm tắt một câu (tiếng Anh)', type: 'text', rows: 2, group: 'main', description: EN_HINT, validation: (r) => r.max(180) }),
     defineField({ name: 'category', title: 'Loại', type: 'string', group: 'main', options: { list: [{ title: 'Mobile app', value: 'mobile' }, { title: 'Web app', value: 'web' }, { title: 'Icon system', value: 'icon' }], layout: 'radio' }, validation: (r) => r.required() }),
     coverField('cardCover', 'Trang chủ · PC', 1308, 1520, 'Thẻ dự án trên máy tính.'),
     coverField('cardCoverMobile', 'Trang chủ · Mobile', 668, 760, 'Thẻ dự án trên điện thoại.'),
@@ -43,10 +47,13 @@ export const project = defineType({
     defineField({ name: 'order', title: 'Thứ tự hiển thị', type: 'number', group: 'main', description: 'Số nhỏ hiện trước. Bỏ trống thì xếp theo năm.' }),
     defineField({ name: 'year', title: 'Năm', type: 'string', group: 'meta' }),
     defineField({ name: 'status', title: 'Trạng thái', type: 'string', group: 'meta', description: 'Ví dụ: Đã có trên App store' }),
+    defineField({ name: 'statusEn', title: 'Trạng thái (tiếng Anh)', type: 'string', group: 'meta', description: EN_HINT }),
     defineField({ name: 'role', title: 'Vai trò', type: 'string', group: 'meta' }),
+    defineField({ name: 'roleEn', title: 'Vai trò (tiếng Anh)', type: 'string', group: 'meta', description: EN_HINT }),
     defineField({ name: 'period', title: 'Thời gian', type: 'string', group: 'meta' }),
     defineField({ name: 'platform', title: 'Nền tảng', type: 'string', group: 'meta' }),
     defineField({ name: 'team', title: 'Nhóm', type: 'string', group: 'meta' }),
+    defineField({ name: 'teamEn', title: 'Nhóm (tiếng Anh)', type: 'string', group: 'meta', description: EN_HINT }),
     defineField({ name: 'tools', title: 'Công cụ', type: 'string', group: 'meta' }),
     defineField({ name: 'demoUrl', title: 'Link bản chạy thử', type: 'url', group: 'links' }),
     defineField({ name: 'stores', title: 'Nút cửa hàng', type: 'array', group: 'links', description: 'Tick cửa hàng nào thì đầu trang dự án hiện nút đó', of: [defineArrayMember({ type: 'string' })], options: { list: [{ title: 'App Store', value: 'apple' }, { title: 'CH Play', value: 'ch-play' }], layout: 'grid' } }),
@@ -56,11 +63,12 @@ export const project = defineType({
     defineField({ name: 'figmaTitle', title: 'Tên file Figma', type: 'string', group: 'links' }),
     defineField({ name: 'githubRepo', title: 'Repo GitHub', type: 'string', group: 'links', hidden: noRepo, description: 'Dạng ten-tai-khoan/ten-repo', validation: (r) => r.regex(/^[\w.-]+\/[\w.-]+$/, { name: 'owner/repo' }) }),
     defineField({ name: 'githubDescription', title: 'Mô tả repo', type: 'text', rows: 2, group: 'links', hidden: noRepo }),
+    defineField({ name: 'githubDescriptionEn', title: 'Mô tả repo (tiếng Anh)', type: 'text', rows: 2, group: 'links', hidden: noRepo, description: EN_HINT }),
     defineField({ name: 'githubLanguage', title: 'Ngôn ngữ chính', type: 'string', group: 'links', hidden: noRepo }),
     defineField({ name: 'body', title: 'Nội dung bài', type: 'array', group: 'body', description: 'Bắt đầu bằng một "Phần mới", rồi thêm ảnh hoặc trích dẫn bên dưới nó',
       of: [defineArrayMember({ type: 'sectionBlock' }), defineArrayMember({ type: 'imageBlock' }), defineArrayMember({ type: 'pairBlock' }), defineArrayMember({ type: 'galleryBlock' }), defineArrayMember({ type: 'quoteBlock' })] }),
     defineField({ name: 'results', title: 'Kết quả (tối đa 3 ô)', type: 'array', group: 'body', validation: (r) => r.max(3),
-      of: [defineArrayMember({ type: 'object', name: 'result', fields: [defineField({ name: 'value', title: 'Con số', type: 'string', validation: (r) => r.required() }), defineField({ name: 'label', title: 'Diễn giải', type: 'string', validation: (r) => r.required() })], preview: { select: { title: 'value', subtitle: 'label' } } })] }),
+      of: [defineArrayMember({ type: 'object', name: 'result', fields: [defineField({ name: 'value', title: 'Con số', type: 'string', validation: (r) => r.required() }), defineField({ name: 'label', title: 'Diễn giải', type: 'string', validation: (r) => r.required() }), defineField({ name: 'valueEn', title: 'Con số (tiếng Anh)', type: 'string' }), defineField({ name: 'labelEn', title: 'Diễn giải (tiếng Anh)', type: 'string' })], preview: { select: { title: 'value', subtitle: 'label' } } })] }),
   ],
   preview: {
     select: { title: 'title', subtitle: 'category', card: 'cardCover', cover: 'cover' },

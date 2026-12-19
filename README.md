@@ -74,6 +74,8 @@ Trong Studio có thêm loại **Bài viết**. Khi Sanity chưa có bài nào, t
 
 Tiếng Việt ở `/`, tiếng Anh ở `/en/`, dùng chung một tệp trang trong `src/pages/[...lang]/`. Thêm câu mới thì viết `t('câu tiếng Việt')` trong trang rồi thêm bản dịch vào `src/i18n/en.ts`.
 
+Nội dung dự án: trong Studio, mỗi ô chữ có thêm ô **(tiếng Anh)** ngay bên dưới. Trang /en dùng ô đó, ô nào trống thì hiện bản tiếng Việt. Sửa câu tiếng Việt thì nhớ sửa luôn ô tiếng Anh.
+
 ## Form gửi email
 
 Form dùng Netlify Forms, tên form là `lien-he`. Trong Netlify, vào **Forms** để bật nhận form, rồi thêm thông báo về email của bạn. Chạy trên máy thì form luôn báo "Chưa gửi được", vì không có Netlify nhận thư.
@@ -91,5 +93,5 @@ Sửa `src/data/cv.ts` cho phần hiện trên web, và thay hai file trong `pub
 ## Việc còn để ngỏ
 
 - Nội dung trang home (số liệu, kỹ năng, kinh nghiệm) còn viết trong `src/pages/[...lang]/index.astro`, chưa đưa vào Sanity.
-- Dự án và bài viết đăng trong Sanity mới có một ngôn ngữ. Trang /en/ hiện nguyên văn nội dung đó cho tới khi Studio có thêm ô tiếng Anh.
+- Bài viết đăng trong Sanity mới có một ngôn ngữ. Trang /en/ hiện nguyên văn bài đó cho tới khi bài viết cũng có ô tiếng Anh.
 - Font: web nhúng Alexandria (giấy phép mở OFL, đủ dấu tiếng Việt). Không dùng Clash Grotesk VN vì giấy phép của Clash Grotesk cấm sửa font và cấm phát hành bản đã sửa. Đổi font ở biến `--font` trong `src/styles/base.css`.
