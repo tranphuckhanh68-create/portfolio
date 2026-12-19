@@ -8,11 +8,14 @@ import { useI18n } from '../../i18n';
 interface Props { project: Project }
 const { l } = useI18n(Astro.url);
 const { project: p } = Astro.props;
+// Icon cửa hàng: theo ô đã tick trong Studio, chưa tick thì suy từ nền tảng
+const platform = p.platform ?? '';
+const stores = p.stores?.length ? p.stores : [...(/ios|iphone|ipad/i.test(platform) ? ['apple' as const] : []), ...(/android/i.test(platform) ? ['ch-play' as const] : [])];
 ---
 <a class="card" href={l(`/du-an/${p.slug}`)} data-cat={p.category}>
   <div class="pic"><Cover pc={[p.cardCover, p.cardCoverMobile, p.cover, p.coverMobile]} mobile={[p.cardCoverMobile, p.cardCover, p.coverMobile, p.cover]} w={1000} wMobile={900} lazy /></div>
   <div class="chips"><Chip>{catLabel(p.category)}</Chip>{(p.tags ?? []).slice(0, 2).map((t) => <Chip>{t}</Chip>)}</div>
   <h3>{p.title}</h3>
   <p>{p.summary}</p>
-  <div class="store"><span>{p.status}</span>{p.category === 'mobile' && <Icon name="apple" />}</div>
+  <div class="store"><span>{p.status}</span>{stores.length > 0 && <div class="store-icons">{stores.map((s) => <Icon name={s} />)}</div>}</div>
 </a>
