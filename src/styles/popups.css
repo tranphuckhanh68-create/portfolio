@@ -754,6 +754,10 @@ dialog.pop[open] {
   margin-top: 24px;
 }
 
+.doc.pic .m-only {
+  display: none;
+}
+
 /* Coursera: Licenses & Certifications */
 .cv:has(.certs:not([hidden])) .scroll {
   padding: 24px 17px 64px;
@@ -768,7 +772,7 @@ dialog.pop[open] {
   line-height: 28px;
   font-weight: 700;
   color: var(--ink);
-  margin-bottom: 16px;
+  margin-bottom: 24px;
 }
 
 .certs .flip {
@@ -780,12 +784,12 @@ dialog.pop[open] {
   padding: 0;
   text-align: left;
   display: grid;
-  gap: 10px;
+  gap: 24px;
 }
 
 .certs li {
   display: grid;
-  gap: 6px;
+  gap: 8px;
   justify-items: start;
   font-size: 14px;
   line-height: 20px;
@@ -891,6 +895,7 @@ dialog.pop[open] {
     grid-row: 2;
     justify-self: center;
     margin-top: 28px;
+    height: min(800px, calc(100dvh - 200px));
   }
 
   .cv-cta {
@@ -929,6 +934,15 @@ dialog.pop[open] {
 
   [data-pane=diploma] img {
     margin-top: 0;
+    width: 100%;
+  }
+
+  .doc.pic .d-only {
+    display: none;
+  }
+
+  .doc.pic .m-only {
+    display: block;
   }
 
   [data-pane=cert] img {
@@ -944,7 +958,7 @@ dialog.pop[open] {
   }
 
   .certs ul {
-    gap: 16px;
+    gap: 24px;
   }
 
   .certs .ch {
@@ -955,5 +969,30 @@ dialog.pop[open] {
 
   .certs .ch time {
     grid-column: 2;
+  }
+}
+
+/* Màn lớn: phóng cả popup lên để không bị nhỏ (vw, dvh trong popup cũng nhân theo zoom nên chia lại) */
+@media (min-width: 1800px) and (min-height: 1180px) {
+  .pop.cv {
+    zoom: 1.2;
+    width: calc(100vw / 1.2);
+    height: calc(100dvh / 1.2);
+  }
+
+  .pop.cv .sheet {
+    height: min(800px, calc(100dvh / 1.2 - 200px));
+  }
+}
+
+@media (min-width: 2400px) and (min-height: 1500px) {
+  .pop.cv {
+    zoom: 1.45;
+    width: calc(100vw / 1.45);
+    height: calc(100dvh / 1.45);
+  }
+
+  .pop.cv .sheet {
+    height: min(800px, calc(100dvh / 1.45 - 200px));
   }
 }
