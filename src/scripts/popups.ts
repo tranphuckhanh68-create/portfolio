@@ -7,10 +7,11 @@ $$<HTMLElement>('[data-open]').forEach((el) => el.addEventListener('click', (e) 
   const m = e as MouseEvent;
   if (!d || m.ctrlKey || m.metaKey || m.shiftKey) return; // giữ thao tác mở tab mới
   e.preventDefault();
-  if (d.id === 'pop-cv' && !d.open) showDoc('resume');
+  if (d.id === 'pop-cv') showDoc(el.dataset.doc ?? 'resume'); // huy hiệu chứng chỉ mở thẳng tài liệu của nó
   if (!d.open) d.showModal();
   d.focus(); // iPhone tự chọn phần tử đầu tiên và hiện viền cam, nên chọn cả popup
   lock();
+  if (el.dataset.part) showPart(Number(el.dataset.part));
 }));
 $$<HTMLDialogElement>('dialog.pop').forEach((d) => {
   d.addEventListener('close', lock);
@@ -46,6 +47,13 @@ function showDoc(key: string) {
   const i = order.indexOf(key);
   $$<HTMLButtonElement>('[data-step]', cv).forEach((b) => (b.disabled = i + Number(b.dataset.step) < 0 || i + Number(b.dataset.step) >= order.length));
   const sc = cv.querySelector('.scroll'); if (sc) sc.scrollTop = 0;
+}
+// Trang có nhiều ảnh (Certificate): cuộn tới ảnh thứ n, bỏ qua ảnh chỉ dành cho màn khác
+function showPart(n: number) {
+  const pane = cv?.querySelector<HTMLElement>('[data-pane]:not([hidden])');
+  const img = pane && $$<HTMLImageElement>('img', pane).filter((i) => i.offsetParent)[n - 1];
+  const sc = cv?.querySelector<HTMLElement>('.scroll');
+  if (img && sc) sc.scrollTop = img.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - 16;
 }
 if (cv) {
   cv.addEventListener('click', (e) => {

@@ -1,0 +1,16 @@
+---
+// Figma: "Giấy phép & Chứng chỉ" (trang chủ phần About, trang Tiểu sử phần Story).
+// Mỗi huy hiệu mở popup CV ở đúng tài liệu. Khi chưa có JavaScript, link dẫn thẳng tới ảnh tài liệu.
+import Tile from '../atoms/Tile.astro';
+import { BADGES, CERTS, DOCS } from '../../data/cv';
+import { useI18n } from '../../i18n';
+const { t, lang } = useI18n(Astro.url);
+const l = lang === 'en' ? 'en' : 'vn';
+const file = (key: string) => DOCS.find((d) => d.key === key)?.file ?? CERTS;
+---
+<div class="lic">
+  <Tile>{t('Giấy phép & Chứng chỉ')}</Tile>
+  <ul>{BADGES.map((b) => (
+    <li><a href={file(b.doc)} data-open="cv" data-doc={b.doc} data-part={b.part} data-cursor-label={b.hint[l]} aria-label={b.name[l]}><img src={`/img/badges/${b.img}.svg`} alt="" width="96" height="93" loading="lazy" /></a></li>
+  ))}</ul>
+</div>

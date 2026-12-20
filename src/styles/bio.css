@@ -196,6 +196,10 @@
   margin-top: 20px;
 }
 
+.story .lic {
+  margin-top: 32px;
+}
+
 .story .big {
   font-size: 20px;
   line-height: 1.4;
@@ -360,6 +364,10 @@
 
   .story .big {
     font-size: 16px;
+  }
+
+  .story .lic {
+    margin-top: 16px;
   }
 
   .hi {

@@ -764,19 +764,7 @@ dialog.pop[open] {
 }
 
 .certs .tile {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  font-size: 18px;
-  line-height: 28px;
-  font-weight: 700;
-  color: var(--ink);
   margin-bottom: 24px;
-}
-
-.certs .flip {
-  transform: scaleX(-1);
 }
 
 .certs ul {
@@ -814,6 +802,7 @@ dialog.pop[open] {
 
 .certs .cl.google {
   background: var(--n300);
+  color: #4285f4;
 }
 
 .certs .cl img {

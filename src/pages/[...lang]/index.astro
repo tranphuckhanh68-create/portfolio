@@ -6,6 +6,7 @@ import EmailButton from '../../components/atoms/EmailButton.astro';
 import CvButton from '../../components/atoms/CvButton.astro';
 import Socials from '../../components/atoms/Socials.astro';
 import Chip from '../../components/atoms/Chip.astro';
+import Licenses from '../../components/molecules/Licenses.astro';
 import SectionHeader from '../../components/molecules/SectionHeader.astro';
 import TypeTitle from '../../components/molecules/TypeTitle.astro';
 import HeroVideo from '../../components/molecules/HeroVideo.astro';
@@ -68,7 +69,7 @@ const exp = t([
       <SectionHeader title={t('Đôi nét <span class="hl">về mình</span>')} sub={t('Người thiết kế đứng sau những dự án bạn vừa xem.')} />
       <div class="stats"><div><b><span data-count>6</span><i>+</i></b><span>{t('Năm kinh nghiệm')}</span></div><div><b><span data-count>40</span><i>+</i></b><span>{t('Dự án đã hoàn thành')}</span></div><div><b><span data-count>12</span></b><span>{t('Sản phẩm đã ra mắt')}</span></div></div>
       <div class="skills">{skills.map((s) => <Chip>{s}</Chip>)}</div>
-      <div class="ach"><span>{t('Thành tựu nổi bật:')}</span><div class="row"><img src="/img/badge1.svg" width="95" height="92" loading="lazy" alt={t('Huy hiệu GPA 4.0')} />{[1, 2, 3].map(() => <img src="/img/badge2.svg" width="95" height="92" loading="lazy" alt={t('Huy hiệu GPA 4.0')} />)}</div></div>
+      <Licenses />
     </div>
     <div class="ill" data-svg="/img/about.svg" role="img" aria-label={t('Hình minh hoạ: nhà thiết kế đang vẽ trên máy tính bảng')}></div>
   </div>

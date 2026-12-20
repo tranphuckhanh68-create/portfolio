@@ -1,7 +1,7 @@
 // Con chuột của trang: mũi tên, bàn tay khi rê vào chỗ bấm được, thanh chữ khi ở ô nhập, và nhún xuống khi nhấn.
 // Nhãn bên dưới cho biết bấm vào sẽ dẫn đến đâu: lấy từ data-cursor-label, không có thì tự suy ra.
 // Chỉ chạy khi máy có chuột; điện thoại và máy tính bảng giữ nguyên. Hình và chuyển động ở src/styles/cursor.css
-import { CURSOR_MAX, fitLabel } from '../lib/cursor';
+import { fitLabel } from '../lib/cursor';
 
 const text = document.documentElement.lang === 'en' ? {
   open: (n: string) => `Open ${n} ↗`, mail: 'Open your email app', call: 'Call me', jump: 'Jump to this section', type: 'Click to type',

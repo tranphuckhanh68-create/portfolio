@@ -48,7 +48,7 @@ export const en: Record<string, string> = {
   'Đôi nét <span class="hl">về mình</span>': 'A little <span class="hl">about me</span>',
   'Người thiết kế đứng sau những dự án bạn vừa xem.': 'The designer behind the projects you just saw.',
   'Năm kinh nghiệm': 'Years of experience', 'Dự án đã hoàn thành': 'Projects completed', 'Sản phẩm đã ra mắt': 'Products launched',
-  'Thành tựu nổi bật:': 'Highlights:', 'Huy hiệu GPA 4.0': 'GPA 4.0 badge',
+  'Giấy phép & Chứng chỉ': 'Licenses & Certifications',
   'Hình minh hoạ: nhà thiết kế đang vẽ trên máy tính bảng': 'Illustration: a designer drawing on a tablet',
   'Kinh nghiệm làm việc': 'Work experience', 'Những nơi mình đã làm việc và vai trò ở từng chặng.': 'Where I have worked and my role at each stage.',
   'Muốn xem đầy đủ hơn?': 'Want the full picture?', 'Hiện tại': 'Current', 'Mô tả công việc sẽ được cập nhật.': 'Job description coming soon.',

@@ -1,0 +1,6 @@
+---
+// Figma: Tile. Tiêu đề kẹp giữa hai nhành lá (popup Coursera, hàng huy hiệu chứng chỉ). Kiểu chữ ở cards.css (.tile).
+interface Props { tag?: 'h2' | 'h3' }
+const { tag: Tag = 'h3' } = Astro.props;
+---
+<Tag class="tile"><img src="/img/docs/laurel.svg" alt="" width="10" height="24" /><slot /><img class="flip" src="/img/docs/laurel.svg" alt="" width="10" height="24" /></Tag>

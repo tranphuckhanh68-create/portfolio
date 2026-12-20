@@ -68,6 +68,16 @@ export const DOCS: { key: DocKey; name: string; thumb: string; file?: string; bt
   { key: 'coursera', name: 'Coursera', thumb: '/img/docs/thumb-coursera.webp' },
 ];
 
+// Huy hiệu "Giấy phép & Chứng chỉ" ở trang chủ và Tiểu sử (Figma: Badge / *). Bấm mở popup CV ở tài liệu doc;
+// part: ảnh thứ mấy trong tài liệu đó (trang Certificate có 2 chứng chỉ). hint: chữ cạnh con chuột, tối đa 28 ký tự.
+export const BADGES: { img: string; doc: DocKey; part?: number; name: Record<'vn' | 'en', string>; hint: Record<'vn' | 'en', string> }[] = [
+  { img: 'gpa', doc: 'transcript', name: { vn: 'Bảng điểm, GPA 8.4', en: 'Academic transcript, GPA 8.4' }, hint: { vn: 'Xem bảng điểm', en: 'View transcript' } },
+  { img: 'diploma', doc: 'diploma', name: { vn: 'Bằng Advanced Diploma', en: 'Advanced Diploma' }, hint: { vn: 'Xem bằng', en: 'View diploma' } },
+  { img: 'office', doc: 'cert', part: 1, name: { vn: 'Chứng chỉ Tin học văn phòng (MS Office)', en: 'MS Office certificate' }, hint: { vn: 'Xem chứng chỉ MS Office', en: 'View MS Office cert' } },
+  { img: 'ape', doc: 'cert', part: 2, name: { vn: 'Chứng chỉ Academic Preparatory English Level 3', en: 'Academic Preparatory English Level 3 certificate' }, hint: { vn: 'Xem chứng chỉ APE', en: 'View APE cert' } },
+  { img: 'coursera', doc: 'coursera', name: { vn: 'Chứng chỉ Google trên Coursera', en: 'Google certificates on Coursera' }, hint: { vn: 'Xem chứng chỉ Coursera', en: 'View Coursera certs' } },
+];
+
 // Giấy phép và chứng nhận, chép từ LinkedIn. link: trang "Hiển thị thông tin xác thực" của từng chứng chỉ.
 export const CERT_LIST: { title: string; org: 'Google' | 'Coursera'; date: string; id: string; link: string }[] = [
   { title: 'Google UX Design', org: 'Google', date: 'Oct 2022', id: 'C5TFJL5NNYZ9', link: 'https://www.coursera.org/account/accomplishments/professional-cert/certificate/C5TFJL5NNYZ9' },
