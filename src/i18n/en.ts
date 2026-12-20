@@ -4,7 +4,7 @@ export const en: Record<string, string> = {
   'Trang chủ': 'Home', 'Đang tải': 'Loading', 'Dự án': 'Projects', 'Tiểu sử': 'About', 'Liên hệ': 'Contact',
   'Điều hướng': 'Navigation', 'Điều hướng chính': 'Main navigation', 'Mạng xã hội': 'Social', 'Đường dẫn': 'Breadcrumb',
   'Mở menu': 'Open menu', 'Đóng menu': 'Close menu', 'Đóng': 'Close', 'Ngôn ngữ': 'Language', 'Ngôn ngữ CV': 'CV language',
-  'Sơ yếu lý lịch': 'Resume', 'Gửi một email': 'Email me', 'Tải CV (PDF)': 'Download CV (PDF)',
+  'Sơ yếu lý lịch': 'Resume', 'Gửi một email': 'Email me', 'Tải CV (PDF)': 'Download CV (PDF)', 'Tài liệu': 'Documents', 'Tài liệu trước': 'Previous document', 'Tài liệu tiếp theo': 'Next document', 'Hiển thị thông tin xác thực': 'Show credential',
   'Product Designer. Thiết kế sản phẩm số để được dùng mỗi ngày.': 'Product Designer. I design digital products made to be used every day.',
   '© {year} Trần Phúc Khánh. Thiết kế và xây dựng bởi mình.': '© {year} Tran Phuc Khanh. Designed and built by me.',
   'Trần Phúc Khánh': 'Tran Phuc Khanh',

@@ -7,6 +7,7 @@ $$<HTMLElement>('[data-open]').forEach((el) => el.addEventListener('click', (e) 
   const m = e as MouseEvent;
   if (!d || m.ctrlKey || m.metaKey || m.shiftKey) return; // giữ thao tác mở tab mới
   e.preventDefault();
+  if (d.id === 'pop-cv' && !d.open) showDoc('resume');
   if (!d.open) d.showModal();
   d.focus(); // iPhone tự chọn phần tử đầu tiên và hiện viền cam, nên chọn cả popup
   lock();
@@ -25,10 +26,36 @@ $$<HTMLDialogElement>('dialog.pop').forEach((d) => {
 function setLang(lang: string) {
   $$<HTMLButtonElement>('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   $$('[data-cv]').forEach((a) => (a.hidden = a.dataset.cv !== lang));
-  $$<HTMLAnchorElement>('[data-cv-link]').forEach((a) => { a.href = a.dataset[lang]!; a.firstElementChild!.textContent = lang === 'en' ? 'Download CV (PDF)' : 'Tải CV (PDF)'; });
+  $$<HTMLAnchorElement>('[data-cv-link]').forEach((a) => (a.href = a.dataset[lang]!));
+  // Nhãn nút tải và dòng "ID thông tin xác thực" đổi theo ngôn ngữ CV đang chọn
+  $$('.cv [data-label-vn]').forEach((b) => (b.firstElementChild!.textContent = b.dataset[lang === 'en' ? 'labelEn' : 'labelVn']!));
+  $$('.cv .cred [data-vn]').forEach((s) => (s.textContent = s.dataset[lang]!));
   const sc = document.querySelector('.cv .scroll'); if (sc) sc.scrollTop = 0;
 }
 $$<HTMLButtonElement>('.lang button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang!)));
+
+// Chọn tài liệu trong popup CV: thanh bên trên máy tính, mũi tên trước/sau trên mobile
+const cv = document.getElementById('pop-cv');
+const order = $$<HTMLButtonElement>('.docs [data-go]').map((b) => b.dataset.go!);
+function showDoc(key: string) {
+  if (!cv || !order.includes(key)) return;
+  cv.dataset.doc = key;
+  $$<HTMLButtonElement>('.docs [data-go]', cv).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.go === key)));
+  $$('[data-pane]', cv).forEach((p) => (p.hidden = p.dataset.pane !== key));
+  $$('[data-btn]', cv).forEach((b) => (b.hidden = b.dataset.btn !== key));
+  const i = order.indexOf(key);
+  $$<HTMLButtonElement>('[data-step]', cv).forEach((b) => (b.disabled = i + Number(b.dataset.step) < 0 || i + Number(b.dataset.step) >= order.length));
+  const sc = cv.querySelector('.scroll'); if (sc) sc.scrollTop = 0;
+}
+if (cv) {
+  cv.addEventListener('click', (e) => {
+    const m = e as MouseEvent;
+    const go = (e.target as HTMLElement).closest<HTMLElement>('[data-go]');
+    if (go && !(go.tagName === 'A' && (m.ctrlKey || m.metaKey || m.shiftKey))) { e.preventDefault(); showDoc(go.dataset.go!); return; }
+    const step = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-step]');
+    if (step) showDoc(order[order.indexOf(cv.dataset.doc!) + Number(step.dataset.step)]);
+  });
+}
 
 // Đang gõ trên điện thoại: popup email phủ cả màn hình, các ô nằm phía trên nên bàn phím không che.
 const mail = document.getElementById('pop-email');

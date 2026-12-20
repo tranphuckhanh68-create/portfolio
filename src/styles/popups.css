@@ -117,14 +117,6 @@ dialog.pop[open] {
   position: static;
 }
 
-.pop.cv > .btn {
-  position: relative;
-  z-index: 1;
-  flex: none;
-  margin-top: 30px;
-  font-size: 18px;
-}
-
 .sheet {
   position: relative;
   width: min(630px, calc(100vw - 32px));
@@ -405,10 +397,6 @@ dialog.pop[open] {
     height: 44px;
   }
 
-  .pop.cv > .btn {
-    margin-top: 16px;
-  }
-
   .sheet {
     width: calc(100vw - 40px);
     height: calc(100dvh - 176px);
@@ -628,5 +616,344 @@ dialog.pop[open] {
 
   .typing .pop.email .field textarea {
     height: 96px;
+  }
+}
+
+/* Popup CV: thanh bên chọn tài liệu (Figma: Sidebar / Document Navigation) */
+.docs {
+  display: none;
+}
+
+.docs button {
+  width: 75px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--n600);
+  text-align: center;
+  transition: color .15s;
+}
+
+.docs .th {
+  width: 75px;
+  height: 100px;
+  padding: 4px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid transparent;
+  opacity: .72;
+  transition: opacity .15s, border-color .15s;
+}
+
+.docs .th img {
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.docs button:hover {
+  color: var(--n800);
+}
+
+.docs button:hover .th {
+  opacity: 1;
+}
+
+.docs [aria-pressed=true] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.docs [aria-pressed=true] .th {
+  opacity: 1;
+  border-color: #f7a264;
+}
+
+/* Hàng nút dưới tờ giấy: nút tải theo tài liệu đang xem, mũi tên chỉ hiện trên mobile */
+.cv-cta {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  margin-top: 30px;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cv-cta .btn {
+  font-size: 18px;
+}
+
+.cv-cta .btn[hidden],
+.cv-cta .step,
+.cv-cta .back-cv {
+  display: none;
+}
+
+.step {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--n300);
+  display: grid;
+  place-items: center;
+  transition: background .15s, opacity .15s;
+}
+
+.step:hover:not(:disabled) {
+  background: var(--n400);
+}
+
+.step:disabled {
+  opacity: .4;
+}
+
+/* Chỉ hiện tài liệu đang chọn */
+.doc[hidden] {
+  display: none !important;
+}
+
+/* Con dấu "Resume" chỉ dành cho trang CV */
+.cv:not([data-doc=resume]) .letter > .seal {
+  display: none;
+}
+
+/* Ảnh bảng điểm, bằng, chứng nhận */
+.cv:has(.pic:not([hidden])) .scroll {
+  padding: 24px 24px 64px;
+}
+
+.doc.pic {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.doc.pic img {
+  height: auto;
+}
+
+[data-pane=transcript] img {
+  width: min(533px, 100%);
+}
+
+[data-pane=diploma] img {
+  width: min(569px, 100%);
+  margin-top: 120px;
+}
+
+[data-pane=cert] img {
+  width: min(464px, 100%);
+  margin-top: 24px;
+}
+
+/* Coursera: Licenses & Certifications */
+.cv:has(.certs:not([hidden])) .scroll {
+  padding: 24px 17px 64px;
+}
+
+.certs .tile {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+
+.certs .flip {
+  transform: scaleX(-1);
+}
+
+.certs ul {
+  list-style: none;
+  padding: 0;
+  text-align: left;
+  display: grid;
+  gap: 10px;
+}
+
+.certs li {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.certs .ch {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.certs .cl {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.certs .cl.google {
+  background: var(--n300);
+}
+
+.certs .cl img {
+  width: 40px;
+  height: 40px;
+}
+
+.certs .ct {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.certs .ct b {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.certs .ct span {
+  font-weight: 500;
+  color: var(--n800);
+}
+
+.certs time {
+  font-weight: 500;
+  color: var(--n600);
+  white-space: nowrap;
+}
+
+.certs .cred {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 8px;
+  background: var(--n300);
+  color: #1890ff;
+  font-weight: 500;
+  transition: background .15s;
+}
+
+.certs .cred svg {
+  color: var(--ink);
+  flex: none;
+}
+
+.certs .cred:hover {
+  background: var(--n400);
+}
+
+/* Máy tính: thanh bên 122 + khoảng 51 + tờ giấy 689, tổng 952 như Figma */
+@media (min-width: 901px) {
+  .pop.cv[open] {
+    display: grid;
+    grid-template-columns: 122px 51px 689px 90px;
+    grid-template-rows: auto auto auto;
+    align-content: center;
+    justify-content: center;
+  }
+
+  .pop.cv .cv-bar {
+    grid-column: 1 / -1;
+    width: auto;
+  }
+
+  .docs {
+    grid-column: 1;
+    grid-row: 2 / 4;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 28px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .pop.cv .sheet {
+    grid-column: 3;
+    grid-row: 2;
+    justify-self: center;
+    margin-top: 28px;
+  }
+
+  .cv-cta {
+    grid-column: 3;
+    grid-row: 3;
+  }
+}
+
+/* Màn máy tính hẹp: giữ đủ chỗ cho thanh bên */
+@media (min-width: 901px) and (max-width: 1000px) {
+  .pop.cv[open] {
+    grid-template-columns: 100px 24px minmax(0, 689px) 0;
+  }
+}
+
+/* Mobile: không có thanh bên, hai mũi tên ở hai đầu nút tải (Figma: CTA) */
+@media (max-width: 900px) {
+  .cv-cta {
+    width: calc(100vw - 40px);
+    margin-top: 16px;
+    justify-content: space-between;
+  }
+
+  .cv-cta .step,
+  .cv-cta .back-cv:not([hidden]) {
+    display: grid;
+  }
+
+  .cv-cta .back-cv:not([hidden]) {
+    display: inline-flex;
+  }
+
+  .cv:has(.pic:not([hidden])) .scroll {
+    padding: 16px 8px 40px;
+  }
+
+  [data-pane=diploma] img {
+    margin-top: 0;
+  }
+
+  [data-pane=cert] img {
+    margin-top: 0;
+  }
+
+  .doc.pic {
+    gap: 12px;
+  }
+
+  .cv:has(.certs:not([hidden])) .scroll {
+    padding: 20px 16px 40px;
+  }
+
+  .certs ul {
+    gap: 16px;
+  }
+
+  .certs .ch {
+    grid-template-columns: 40px 1fr;
+    align-items: start;
+    row-gap: 0;
+  }
+
+  .certs .ch time {
+    grid-column: 2;
   }
 }

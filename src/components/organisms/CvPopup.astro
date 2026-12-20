@@ -1,37 +1,77 @@
 ---
-// Figma: Resume (Content = VN | ENG). Nội dung cuộn được, nút tải đúng file theo ngôn ngữ đang chọn.
+// Figma: Resume (Content = VN | ENG). Thanh bên chọn tài liệu: Resume, bảng điểm, bằng, chứng nhận, Coursera.
+// Trên mobile không có thanh bên: hai nút mũi tên ở dưới chuyển qua lại giữa các tài liệu.
 import Icon from '../atoms/Icon.astro';
 import LanguageSwitch from '../atoms/LanguageSwitch.astro';
 import ResumeSeal from '../atoms/ResumeSeal.astro';
-import { CERTS, CV_LINKS, resume } from '../../data/cv';
+import { CERTS, CERT_LIST, CV_LINKS, DOCS, resume } from '../../data/cv';
 import { CV, LINKS } from '../../data/site';
 import { useI18n } from '../../i18n';
 const { t, lang } = useI18n(Astro.url);
 const current = lang === 'en' ? 'en' : 'vn';
 const langs = ['vn', 'en'] as const;
+const resumeBtn = { vn: 'Tải CV (PDF)', en: 'Download CV (PDF)' };
+const docImg: Record<string, { src: string; w: number; h: number }[]> = {
+  transcript: [{ src: '/img/docs/academic-transcript.webp', w: 1066, h: 1554 }],
+  diploma: [{ src: '/img/docs/advanced-diploma.webp', w: 1138, h: 828 }],
+  cert: [{ src: '/img/docs/certificate-1.webp', w: 929, h: 701 }, { src: '/img/docs/certificate-2.webp', w: 929, h: 701 }],
+};
+const googleG = 'M21.81 10.14h-9.6v3.85h5.52a4.9 4.9 0 01-.58 1.57 5.3 5.3 0 01-1.17 1.31c-1.27.97-2.75 1.17-3.77 1.17a5.86 5.86 0 01-5.67-3.95 6 6 0 01-.37-2.08c0-.66.11-1.3.32-1.9a5.95 5.95 0 015.73-4.14c.53 0 1.05.07 1.54.2a5.2 5.2 0 012.39 1.3l2.92-2.85A9.9 9.9 0 0012.2 2a10.2 10.2 0 00-9.12 5.52A10 10 0 002 12c0 1.62.38 3.14 1.08 4.48a10.3 10.3 0 009.12 5.52c1.62 0 3.05-.29 4.31-.84a9.3 9.3 0 004.69-4.76c.52-1.24.8-2.65.8-4.17 0-.71-.07-1.43-.19-2.09Z';
 ---
-<dialog class="pop cv" id="pop-cv" tabindex="-1" aria-label={t('Sơ yếu lý lịch')}>
+<dialog class="pop cv" id="pop-cv" tabindex="-1" aria-label={t('Sơ yếu lý lịch')} data-doc="resume">
   <div class="cv-bar"><LanguageSwitch cv /><button class="x" type="button" data-close aria-label={t('Đóng')}><Icon name="close" size={20} /></button></div>
+  <nav class="docs" aria-label={t('Tài liệu')}>
+    {DOCS.map((d, i) => <button type="button" data-go={d.key} aria-pressed={i === 0 ? 'true' : 'false'}><span class="th"><img src={d.thumb} alt="" width="67" height="92" loading="lazy" /></span><b>{d.name}</b></button>)}
+  </nav>
   <div class="sheet">
     <div class="paper"></div>
     <div class="letter">
       <div class="scroll" tabindex="0">
-        {langs.map((l) => { const r = resume[l]; return (
-          <article data-cv={l} lang={l === 'vn' ? 'vi' : 'en'} hidden={l !== current}>
-            <ResumeSeal id={`seal-${l}`} />
-            <div class="cv-top"><img src="/img/portrait.webp" alt={r.name} width="124" height="152" loading="lazy" /><div><h2>{r.name}</h2><b class="role">{r.title}</b><dl>{r.contact.map(([k, v, h]) => <div><dt>{k}</dt><dd><a href={h}>{v}</a></dd></div>)}</dl></div></div>
-            <div class="cv-row intro"><b>{r.aboutLabel}</b><p>{r.about}</p></div>
-            <h3>{r.expLabel}</h3>
-            {r.jobs.map((j) => <div class="cv-row job"><div><b class="per">{j.period}</b><span>{j.mode}</span></div><div><h4>{j.company}</h4><b>{j.role}</b><p>{j.intro}</p><ul>{j.points.map((p) => <li>{p}</li>)}</ul><b class="prod">{j.products.split(', ').map((n, i) => <Fragment>{i > 0 && ', '}{CV_LINKS[n] ? <a href={CV_LINKS[n]} target="_blank" rel="noopener">{n}</a> : n}</Fragment>)}</b></div></div>)}
-            <hr />
-            {r.lists.map((s) => <div class="cv-row"><b>{s.label}</b><div class="tags">{s.items.map((i) => <span>{i}</span>)}</div></div>)}
-            <div class="cv-row"><b>{r.eduLabel}</b><div><b class="edu">{r.edu[0]}</b><p>{r.edu[1]}</p><b class="prod"><a href={CERTS} target="_blank" rel="noopener">{r.edu[2]}</a></b></div></div>
-            <div class="cv-row"><b>{r.linksLabel}</b><div class="lk"><a href={LINKS.behance} target="_blank" rel="noopener">Behance</a><a href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn</a><a href={LINKS.upwork} target="_blank" rel="noopener">Upwork</a><a href={LINKS.facebook} target="_blank" rel="noopener">Facebook</a></div></div>
-          </article>); })}
+        <div class="doc" data-pane="resume">
+          {langs.map((l) => { const r = resume[l]; return (
+            <article data-cv={l} lang={l === 'vn' ? 'vi' : 'en'} hidden={l !== current}>
+              <ResumeSeal id={`seal-${l}`} />
+              <div class="cv-top"><img src="/img/portrait.webp" alt={r.name} width="124" height="152" loading="lazy" /><div><h2>{r.name}</h2><b class="role">{r.title}</b><dl>{r.contact.map(([k, v, h]) => <div><dt>{k}</dt><dd><a href={h}>{v}</a></dd></div>)}</dl></div></div>
+              <div class="cv-row intro"><b>{r.aboutLabel}</b><p>{r.about}</p></div>
+              <h3>{r.expLabel}</h3>
+              {r.jobs.map((j) => <div class="cv-row job"><div><b class="per">{j.period}</b><span>{j.mode}</span></div><div><h4>{j.company}</h4><b>{j.role}</b><p>{j.intro}</p><ul>{j.points.map((p) => <li>{p}</li>)}</ul><b class="prod">{j.products.split(', ').map((n, i) => <Fragment>{i > 0 && ', '}{CV_LINKS[n] ? <a href={CV_LINKS[n]} target="_blank" rel="noopener">{n}</a> : n}</Fragment>)}</b></div></div>)}
+              <hr />
+              {r.lists.map((s) => <div class="cv-row"><b>{s.label}</b><div class="tags">{s.items.map((i) => <span>{i}</span>)}</div></div>)}
+              <div class="cv-row"><b>{r.eduLabel}</b><div><b class="edu">{r.edu[0]}</b><p>{r.edu[1]}</p><b class="prod"><a href={CERTS} target="_blank" rel="noopener" data-go="coursera">{r.edu[2]}</a></b></div></div>
+              <div class="cv-row"><b>{r.linksLabel}</b><div class="lk"><a href={LINKS.behance} target="_blank" rel="noopener">Behance</a><a href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn</a><a href={LINKS.upwork} target="_blank" rel="noopener">Upwork</a><a href={LINKS.facebook} target="_blank" rel="noopener">Facebook</a></div></div>
+            </article>); })}
+        </div>
+        {DOCS.filter((d) => docImg[d.key]).map((d) => (
+          <div class="doc pic" data-pane={d.key} hidden>
+            {docImg[d.key].map((im, i) => <img src={im.src} alt={`${d.name}${docImg[d.key].length > 1 ? ` ${i + 1}` : ''}`} width={im.w} height={im.h} loading="lazy" />)}
+          </div>
+        ))}
+        <div class="doc certs" data-pane="coursera" hidden>
+          <h2 class="tile"><img src="/img/docs/laurel.svg" alt="" width="10" height="24" />Licenses & Certifications<img class="flip" src="/img/docs/laurel.svg" alt="" width="10" height="24" /></h2>
+          <ul>
+            {CERT_LIST.map((c) => (
+              <li>
+                <div class="ch">
+                  <span class={`cl ${c.org.toLowerCase()}`}>{c.org === 'Google' ? <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#4285f4" d={googleG} /></svg> : <img src="/img/docs/coursera.webp" alt="" width="40" height="40" loading="lazy" />}</span>
+                  <div class="ct"><b>{c.title}</b><span>{c.org}</span></div>
+                  <time>{c.date}</time>
+                </div>
+                <a class="cred" href={c.link} target="_blank" rel="noopener" data-cursor-label={t('Hiển thị thông tin xác thực')}><span data-vn={`ID thông tin xác thực ${c.id}`} data-en={`Credential ID ${c.id}`}>{current === 'en' ? `Credential ID ${c.id}` : `ID thông tin xác thực ${c.id}`}</span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M11.24 2.01c.09 0 .19-.02.26.02.06.2.01 1.53.03 1.83-1.41.03-2.94 0-4.36 0H4.8c-.24.01-.53 0-.71.18-.17.16-.23.41-.23.63v14.68c.03.21.01.38.17.54.22.23.46.23.77.23h13.01c.55 0 1.13.02 1.69 0 .76-.04.64-.98.64-1.5v-6.14c.62-.01 1.23-.01 1.85 0-.03.51 0 1.24 0 1.77v3.34c0 .75.05 1.73-.08 2.44a2.4 2.4 0 01-2 1.91c-.61.09-1.4.05-2.02.05H4.61a2.5 2.5 0 01-2.56-2.1c-.07-.45-.04-1.49-.04-1.99V4.55a2.6 2.6 0 012.03-2.49c.38-.07.88-.05 1.27-.05h5.93ZM14.3 2.01c1.99-.03 3.99.01 5.98 0 .47 0 .96-.01 1.43 0 .09 0 .19-.02.26.02.04.08.02 1.38.02 1.57v6.09c-.4.01-1.04.02-1.44 0h-.42c.03-.38.01-1.09.01-1.5V5.18c-.56.51-1.17 1.15-1.71 1.69l-5.69 5.69c-.46.46-1.04 1.01-1.47 1.49l-1.31-1.31c.24-.28.73-.75 1.01-1.03l7.86-7.85c-1.11.04-2.28-.01-3.39.01-.37.01-.77-.02-1.14 0 .04-.49.01-1.34 0-1.86Z" /></svg></a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
       <img class="pin" src="/img/pin.webp" alt="" width="30" height="48" />
       <ResumeSeal id="seal" />
     </div>
   </div>
-  <a class="btn black" data-cv-link href={CV[current]} data-vn={CV.vn} data-en={CV.en} download><span>{t('Tải CV (PDF)')}</span></a>
+  <div class="cv-cta">
+    <button class="step" type="button" data-step="-1" aria-label={t('Tài liệu trước')} disabled><Icon name="prev" size={16} /></button>
+    {DOCS.map((d, i) => d.key === 'resume'
+      ? <a class="btn black" data-btn="resume" data-cv-link href={CV[current]} data-vn={CV.vn} data-en={CV.en} data-label-vn={resumeBtn.vn} data-label-en={resumeBtn.en} download><span>{resumeBtn[current]}</span></a>
+      : d.file ? <a class="btn black" data-btn={d.key} href={d.file} data-label-vn={d.btn!.vn} data-label-en={d.btn!.en} download hidden><span>{d.btn![current]}</span></a>
+      : <button class="btn brand back-cv" type="button" data-btn={d.key} data-go="resume" data-label-vn="Quay lại CV" data-label-en="Back to CV" hidden><span>{current === 'en' ? 'Back to CV' : 'Quay lại CV'}</span></button>)}
+    <button class="step" type="button" data-step="1" aria-label={t('Tài liệu tiếp theo')}><Icon name="next" size={16} /></button>
+  </div>
 </dialog>

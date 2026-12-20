@@ -57,3 +57,26 @@ export const resume: Record<'vn' | 'en', Resume> = {
     eduLabel: 'Education', edu: ['FPT University Da Nang', 'Digital Marketing, GPA: Excellent', 'Google certificates on Coursera'], linksLabel: 'Links',
   },
 };
+
+// Các tài liệu ở thanh bên của popup CV (Figma: Document Navigation). file: ảnh tải về, rỗng thì dùng PDF của CV.
+export type DocKey = 'resume' | 'transcript' | 'diploma' | 'cert' | 'coursera';
+export const DOCS: { key: DocKey; name: string; thumb: string; file?: string; btn?: Record<'vn' | 'en', string> }[] = [
+  { key: 'resume', name: 'Resume', thumb: '/img/docs/thumb-resume.webp' },
+  { key: 'transcript', name: 'Academic Transcript', thumb: '/img/docs/thumb-transcript.webp', file: '/docs/academic-transcript.jpg', btn: { vn: 'Tải bảng điểm (JPG)', en: 'Download AT (JPG)' } },
+  { key: 'diploma', name: 'Advanced Diploma', thumb: '/img/docs/thumb-diploma.webp', file: '/docs/advanced-diploma.jpg', btn: { vn: 'Tải bằng (JPG)', en: 'Download AD (JPG)' } },
+  { key: 'cert', name: 'Certificate', thumb: '/img/docs/thumb-certificate.webp', file: '/docs/certificate.jpg', btn: { vn: 'Tải chứng nhận (JPG)', en: 'Download Cert (JPG)' } },
+  { key: 'coursera', name: 'Coursera', thumb: '/img/docs/thumb-coursera.webp' },
+];
+
+// Giấy phép và chứng nhận, chép từ LinkedIn. link: trang "Hiển thị thông tin xác thực" của từng chứng chỉ.
+export const CERT_LIST: { title: string; org: 'Google' | 'Coursera'; date: string; id: string; link: string }[] = [
+  { title: 'Google UX Design', org: 'Google', date: 'Oct 2022', id: 'C5TFJL5NNYZ9', link: 'https://www.coursera.org/account/accomplishments/professional-cert/certificate/C5TFJL5NNYZ9' },
+  { title: 'Create High-Fidelity Designs and Prototypes in Figma', org: 'Coursera', date: 'Oct 2022', id: 'Y633HUU5VC3G', link: 'https://www.coursera.org/account/accomplishments/certificate/Y633HUU5VC3G' },
+  { title: 'Foundations of User Experience (UX) Design', org: 'Coursera', date: 'Oct 2022', id: 'SW83XDTX58DV', link: 'https://www.coursera.org/account/accomplishments/certificate/SW83XDTX58DV' },
+  { title: 'Conduct UX Research and Test Early Concepts', org: 'Coursera', date: 'Oct 2022', id: 'CDLTAURUF9TJ', link: 'https://www.coursera.org/account/accomplishments/certificate/CDLTAURUF9TJ' },
+  { title: 'Build Wireframes and Low-Fidelity Prototypes', org: 'Coursera', date: 'Oct 2022', id: '4CNT79QPSMYK', link: 'https://www.coursera.org/account/accomplishments/certificate/4CNT79QPSMYK' },
+  { title: 'Design a User Experience for Social Good & Prepare for Jobs', org: 'Coursera', date: 'Oct 2022', id: 'LJZE9LQ5GG7C', link: 'https://www.coursera.org/account/accomplishments/certificate/LJZE9LQ5GG7C' },
+  { title: 'Start the UX Design Process: Empathize, Define, and Ideate', org: 'Coursera', date: 'Oct 2022', id: 'CAWZJUWPDXHL', link: 'https://www.coursera.org/account/accomplishments/certificate/CAWZJUWPDXHL' },
+  { title: 'Responsive Web Design in Adobe XD', org: 'Coursera', date: 'Oct 2022', id: 'CBMEF4JFYULU', link: 'https://www.coursera.org/account/accomplishments/certificate/CBMEF4JFYULU' },
+  { title: 'Google UX Design Specialization', org: 'Coursera', date: 'Oct 2022', id: 'C5TFJL5NNYZ9', link: 'https://www.coursera.org/account/accomplishments/specialization/certificate/C5TFJL5NNYZ9' },
+];
