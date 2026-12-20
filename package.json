@@ -11,6 +11,7 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/alexandria": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
     "@sanity/client": "^8.18.0",
     "astro": "^7.5.1"
   }

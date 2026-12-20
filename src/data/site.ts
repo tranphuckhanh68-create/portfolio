@@ -22,3 +22,5 @@ export const CHANNELS = [
   { icon: 'send', label: 'Telegram', value: '@axestudio2698', href: LINKS.telegram },
   { icon: 'discord', label: 'Discord', value: 'kaitran68' }, // Discord không có link theo tên, bấm để sao chép
 ] as const;
+/** Dự án hiện ở trang chủ, đúng theo thứ tự này (slug trong Sanity). Trang /du-an vẫn hiện đủ. */
+export const HOME_PROJECTS = ['alarm-clock-wake-up-remind', 'ai-hair-ai-hairstyle-try-on', 'ai-chat-chat-with-character', 'prime-fit'];

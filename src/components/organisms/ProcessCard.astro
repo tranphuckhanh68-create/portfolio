@@ -16,7 +16,7 @@ const slides = [...steps, steps[0]];
     {slides.map(([title, text], i) => (
       <article class="step-slide" aria-hidden={i === steps.length ? 'true' : undefined}>
         <div class="txt"><h3>{title}</h3><p>{text}</p></div>
-        <img src={`/img/art-${(i % steps.length) + 1}.webp`} alt="" width="656" height="546" />
+        <img src={`/img/art-${(i % steps.length) + 1}.webp`} alt="" width="656" height="546" fetchpriority="low" decoding="async" />
       </article>
     ))}
   </div>

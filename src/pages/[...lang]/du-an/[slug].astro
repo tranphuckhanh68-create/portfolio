@@ -49,7 +49,7 @@ if (p.results?.length) parts.push({ title: t('Kết quả'), kind: 'results', bl
     </div>
   </div>
   <ProjectBar title={p.title} summary={p.summary}>{p.figmaUrl && <LinkButton href={p.figmaUrl} icon="figma">{t('File Figma')}</LinkButton>}{p.stores?.includes('apple') && p.appStoreUrl && <LinkButton href={p.appStoreUrl} icon="apple">App Store</LinkButton>}{p.stores?.includes('ch-play') && p.chPlayUrl && <LinkButton href={p.chPlayUrl} icon="ch-play">CH Play</LinkButton>}{p.demoUrl && <Button href={p.demoUrl} label={`${t('Mở bản chạy thử')} ↗`}>{t('Xem bản chạy thử')}</Button>}</ProjectBar>
-  <div class="cover pcover">{hasCover ? <Cover pc={[p.cover, p.coverMobile, p.cardCover, p.cardCoverMobile]} mobile={[p.coverMobile, p.cover, p.cardCoverMobile, p.cardCover]} w={2560} wMobile={1440} /> : <span class="ph">[ COVER ]</span>}</div>
+  <div class="cover pcover">{hasCover ? <Cover pc={[p.cover, p.coverMobile, p.cardCover, p.cardCoverMobile]} mobile={[p.coverMobile, p.cover, p.cardCoverMobile, p.cardCover]} widths={[1000, 1440, 1920, 2560]} widthsMobile={[480, 750, 1080, 1440]} sizes="min(1440px, 100vw)" sizesMobile="calc(100vw - 40px)" priority /> : <span class="ph">[ COVER ]</span>}</div>
   <div class="meta"><MetaItem label={t('Vai trò')} value={p.role} /><MetaItem label={t('Thời gian')} value={p.period} /><MetaItem label={t('Nền tảng')} value={p.platform} /><MetaItem label={t('Nhóm')} value={p.team} /><MetaItem label={t('Công cụ')} value={p.tools} /></div>
   <div class="article">
     <Toc titles={parts.map((s) => s.title)} share={t('Chia sẻ dự án')} />

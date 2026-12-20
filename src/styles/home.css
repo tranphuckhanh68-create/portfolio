@@ -110,18 +110,6 @@
   }
 }
 
-#home-grid .card {
-  display: none;
-}
-
-#home-grid .card.show {
-  display: flex;
-}
-
-#home-empty {
-  grid-column: 1/-1;
-}
-
 /* process */
 .proc {
   padding: 64px 0;
@@ -337,6 +325,13 @@
   overflow: visible;
 }
 
+/* Giữ sẵn chỗ khi hình chưa tải, để phần dưới không bị đẩy xuống */
+.about .ill:empty::before {
+  content: "";
+  display: block;
+  aspect-ratio: 460 / 521;
+}
+
 @media (max-width: 900px) {
   .about-sec {
     padding: 48px 0;
@@ -364,6 +359,13 @@
     border-radius: 24px;
     padding: 24px 16px 0;
     overflow: hidden;
+  }
+
+  /* Máy tính bảng: hình không phóng to hết bề ngang */
+  .about .ill:empty::before,
+  .about .ill svg {
+    max-width: 440px;
+    margin: 0 auto;
   }
 
   .stats div > span {

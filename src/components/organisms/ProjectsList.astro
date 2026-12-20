@@ -24,6 +24,6 @@ const hrefFor = (n: number) => (n === 1 ? base : cat ? `${base}/${n}` : l(`/du-a
     <nav class="tabs" aria-label={t('Lọc theo loại')}><a href={l('/du-an')} aria-current={!cat ? 'page' : undefined} data-cursor-label={t('Xem tất cả dự án')}>{t('Tất cả')}</a>{CATEGORIES.map((c) => <a href={l(`/du-an/loai/${c.key}`)} aria-current={cat === c.key ? 'page' : undefined} data-cursor-label={t('Lọc dự án {name}', { name: c.label })}>{c.label}</a>)}</nav>
     {list.length > 0 && <span>{t('Hiển thị {a} – {b} trong {n} dự án', { a: start + 1, b: start + items.length, n: list.length })}</span>}
   </div>
-  <div class="grid">{items.map((p) => <ProjectCard project={p} />)}{list.length === 0 && <EmptyState><Button href={l('/du-an')}>{t('Xem tất cả dự án')}</Button></EmptyState>}</div>
+  <div class="grid">{items.map((p, i) => <ProjectCard project={p} eager={i < 4} />)}{list.length === 0 && <EmptyState><Button href={l('/du-an')}>{t('Xem tất cả dự án')}</Button></EmptyState>}</div>
   <Pagination page={page} pages={pages} hrefFor={hrefFor} />
 </div></section>

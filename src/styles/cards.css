@@ -26,11 +26,6 @@
   scrollbar-width: none;
 }
 
-.head .tabs {
-  margin-top: 10px;
-}
-
-.tabs button,
 .tabs a {
   padding: 6px 14px;
   color: var(--n800);
@@ -39,21 +34,11 @@
   white-space: nowrap;
 }
 
-.tabs button {
-  font-weight: 500;
-}
-
-.tabs button:hover {
-  color: var(--ink);
-}
-
-.tabs button[aria-selected=true],
 .tabs a[aria-current=page] {
   color: var(--ink);
   font-weight: 700;
 }
 
-.tabs button[aria-selected=true]::after,
 .tabs a[aria-current=page]::after {
   content: "";
   position: absolute;
@@ -117,7 +102,8 @@
   align-items: center;
   color: var(--n700);
   font-size: 14px;
-  margin-top: 4px;
+  margin-top: auto; /* các thẻ cùng hàng thẳng đáy với nhau */
+  padding-top: 4px;
 }
 
 .card .store-icons {
@@ -184,9 +170,7 @@
 
   .card h3 {
     font-size: 18px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    margin-bottom: -4px;
   }
 
   .card p {
@@ -211,7 +195,6 @@
     gap: 4px;
   }
 
-  .tabs button,
   .tabs a {
     padding: 6px 10px;
     font-size: 16px;

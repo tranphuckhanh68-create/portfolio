@@ -1,5 +1,6 @@
 ---
 import '@fontsource-variable/alexandria/wght.css';
+import '@fontsource/jetbrains-mono/400.css';
 import fontLatin from '@fontsource-variable/alexandria/files/alexandria-latin-wght-normal.woff2?url';
 import fontViet from '@fontsource-variable/alexandria/files/alexandria-vietnamese-wght-normal.woff2?url';
 import '../styles/index.css';
@@ -54,8 +55,7 @@ const locales = lang === 'en' ? ['en_US', 'vi_VN'] : ['vi_VN', 'en_US'];
 <link rel="icon" href="/favicon.ico" sizes="32x32" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="preload" href="/img/ring.svg" as="image" />
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap" rel="stylesheet" />
+<link rel="preload" href="/img/ring.svg" as="image" media="(min-width: 901px)" />
 <!-- Google Analytics 4 -->
 <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-PDDGVQ1BVX"></script>
 <script is:inline>
@@ -80,14 +80,21 @@ const $ = (s: string, r: ParentNode = document) => r.querySelector(s) as HTMLEle
 const $$ = (s: string, r: ParentNode = document) => [...r.querySelectorAll(s)] as HTMLElement[];
 // SVG cần viewBox ôm sát hình (minh hoạ about)
 const cache: Record<string, Promise<string>> = {};
-$$('[data-svg]').forEach(async (el) => {
+const draw = async (el: HTMLElement) => {
   try {
     const u = el.dataset.svg!; cache[u] ??= fetch(u).then((r) => r.text());
     el.innerHTML = await cache[u];
     const svg = el.querySelector('svg')!; svg.removeAttribute('width'); svg.removeAttribute('height');
     const b = svg.getBBox(); if (b.width) svg.setAttribute('viewBox', [b.x, b.y, b.width, b.height].join(' '));
   } catch {}
-});
+};
+// Chỉ tải khi sắp cuộn tới
+const svgIo = new IntersectionObserver((entries) => entries.forEach((e) => {
+  if (!e.isIntersecting) return;
+  svgIo.unobserve(e.target);
+  draw(e.target as HTMLElement);
+}), { rootMargin: '800px' });
+$$('[data-svg]').forEach((el) => svgIo.observe(el));
 // menu mobile
 const burger = $('.burger')!, menu = $('#menu')!;
 const openLabel = burger.getAttribute('aria-label')!;

@@ -6,15 +6,16 @@ import Icon from '../atoms/Icon.astro';
 import { catLabel, type Project } from '../../lib/types';
 import { useI18n } from '../../i18n';
 import { fitLabel } from '../../lib/cursor';
-interface Props { project: Project }
+/** eager: thẻ nằm ngay màn hình đầu, tải ảnh luôn thay vì chờ cuộn tới */
+interface Props { project: Project; eager?: boolean }
 const { t, l } = useI18n(Astro.url);
-const { project: p } = Astro.props;
+const { project: p, eager = false } = Astro.props;
 // Icon cửa hàng: theo ô đã tick trong Studio, chưa tick thì suy từ nền tảng
 const platform = p.platform ?? '';
 const stores = p.stores?.length ? p.stores : [...(/ios|iphone|ipad/i.test(platform) ? ['apple' as const] : []), ...(/android/i.test(platform) ? ['ch-play' as const] : [])];
 ---
 <a class="card" href={l(`/du-an/${p.slug}`)} data-cat={p.category} data-cursor-label={fitLabel((name) => t('Xem dự án {name}', { name }), p.title)}>
-  <div class="pic"><Cover pc={[p.cardCover, p.cardCoverMobile, p.cover, p.coverMobile]} mobile={[p.cardCoverMobile, p.cardCover, p.coverMobile, p.cover]} w={1000} wMobile={900} lazy /></div>
+  <div class="pic"><Cover pc={[p.cardCover, p.cardCoverMobile, p.cover, p.coverMobile]} mobile={[p.cardCoverMobile, p.cardCover, p.coverMobile, p.cover]} widths={[360, 540, 720, 1000]} widthsMobile={[200, 360, 540, 668]} sizes="(max-width: 1100px) 46vw, 330px" sizesMobile="calc(50vw - 28px)" lazy={!eager} /></div>
   <div class="chips"><Chip>{catLabel(p.category)}</Chip>{(p.tags ?? []).slice(0, 2).map((t) => <Chip>{t}</Chip>)}</div>
   <h3>{p.title}</h3>
   <p>{p.summary}</p>

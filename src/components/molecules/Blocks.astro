@@ -14,7 +14,7 @@ const { blocks } = Astro.props;
     case 'table': return <dl class="tbl">{b.rows.map((r) => <div><dt>{r.name}</dt><dd><code>{r.code}</code></dd><dd>{r.text}</dd></div>)}</dl>;
     case 'formula': return <div class="formula">{b.rows.map((r) => <div><code>{r.code}</code><b>{r.name}</b><span>{r.text}</span></div>)}</div>;
     case 'image': return <Shot src={b.src} alt={b.alt} caption={b.caption} width={1600} />;
-    case 'pair': return <div class="pair">{b.items.map((x) => <Shot {...x} width={900} />)}</div>;
-    case 'gallery': return <div class="gallery">{b.items.map((x) => <Shot {...x} width={700} />)}</div>;
+    case 'pair': return <div class="pair">{b.items.map((x) => <Shot {...x} width={1080} sizes="(max-width: 900px) calc(100vw - 40px), 510px" />)}</div>;
+    case 'gallery': return <div class="gallery">{b.items.map((x) => <Shot {...x} width={700} sizes="(max-width: 900px) 200px, 340px" />)}</div>;
   }
 })}

@@ -53,3 +53,10 @@ export async function getPosts(lang: Lang = 'vi'): Promise<Post[]> {
   return posts.length ? posts : local;
 }
 export const sized = (url: string | undefined, w: number) => (url && url.includes('cdn.sanity.io') ? `${url}?w=${w}&auto=format&fit=max` : url);
+/** Nhiều cỡ ảnh để trình duyệt tự chọn cỡ vừa màn hình; chỉ ảnh trên Sanity mới đổi cỡ được */
+export const srcset = (url: string | undefined, widths: number[]) => (url?.includes('cdn.sanity.io') ? widths.map((w) => `${sized(url, w)} ${w}w`).join(', ') : undefined);
+/** Kích thước gốc, Sanity ghi sẵn trong tên tệp: ...-1308x1520.webp */
+export function dims(url: string | undefined) {
+  const m = url?.match(/-(\d+)x(\d+)\.\w+$/);
+  return m ? { width: Number(m[1]), height: Number(m[2]) } : {};
+}

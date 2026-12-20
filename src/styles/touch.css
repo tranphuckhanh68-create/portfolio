@@ -1,0 +1,63 @@
+/* Vùng chạm trên điện thoại và máy tính bảng: cao khoảng 44px, hình thức giữ nguyên */
+@media (max-width: 900px) {
+  .logo,
+  .lang a,
+  .lang button,
+  .crumb a,
+  .back,
+  .go,
+  .also a {
+    position: relative;
+  }
+
+  .logo::after,
+  .lang a::after,
+  .lang button::after,
+  .crumb a::after,
+  .back::after,
+  .go::after,
+  .also a::after {
+    content: "";
+    position: absolute;
+    inset: -6px 0;
+  }
+
+  .crumb a::after,
+  .back::after,
+  .go::after,
+  .also a::after {
+    inset: -10px -4px;
+  }
+
+  .also div {
+    row-gap: 20px;
+  }
+
+  .fcols > div:not(:last-child) {
+    gap: 0;
+  }
+
+  .fcols > div:not(:last-child) > a {
+    padding: 10px 0;
+  }
+
+  .fcols h4 {
+    margin-bottom: 6px;
+  }
+
+  .fcols > div:last-child h4 {
+    margin-bottom: 0;
+  }
+
+  .toc {
+    gap: 0;
+  }
+
+  .toc > small {
+    margin-bottom: 6px;
+  }
+
+  .toc a {
+    padding: 10px 0;
+  }
+}

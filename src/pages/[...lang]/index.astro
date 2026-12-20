@@ -10,11 +10,10 @@ import SectionHeader from '../../components/molecules/SectionHeader.astro';
 import TypeTitle from '../../components/molecules/TypeTitle.astro';
 import HeroVideo from '../../components/molecules/HeroVideo.astro';
 import ProjectCard from '../../components/molecules/ProjectCard.astro';
-import EmptyState from '../../components/molecules/EmptyState.astro';
 import ExperienceItem from '../../components/molecules/ExperienceItem.astro';
 import ProcessCard from '../../components/organisms/ProcessCard.astro';
 import { getProjects } from '../../lib/sanity';
-import { CATEGORIES } from '../../lib/types';
+import { HOME_PROJECTS } from '../../data/site';
 import { absolute, homeLd } from '../../lib/seo';
 import { inBothLangs, useI18n } from '../../i18n';
 export const getStaticPaths = () => inBothLangs();
@@ -22,8 +21,9 @@ const { t, l, lang } = useI18n(Astro.url);
 const description = t('Portfolio của Trần Phúc Khánh, Product Designer: dự án, bài viết và kinh nghiệm làm việc.');
 const jsonLd = homeLd(Astro.site!, absolute(Astro.url.pathname, Astro.site!), lang, description);
 const all = t(await getProjects(lang));
-const home = CATEGORIES.flatMap((c) => all.filter((p) => p.category === c.key).slice(0, 6));
-const logos = ['lutech', 'plana', 'dynu', 'moebit'];
+const picked = HOME_PROJECTS.flatMap((slug) => all.find((p) => p.slug === slug) ?? []);
+const home = picked.length ? picked : all.slice(0, 4); // dữ liệu mẫu không có các slug này
+const logos = [['lutech', 267, 108], ['plana', 157, 102], ['dynu', 272, 108], ['moebit', 155, 109]] as const;
 const skills = ['UX Research', 'UI Design', 'Design System', 'Prototyping', 'Branding', 'Figma', 'Auto-layout', 'HTML/CSS', 'Webflow'];
 const exp = t([
   { period: 'Cuối 2026 — Nay', role: 'Product Designer', company: 'Moebit, từ xa', description: 'Thiết kế trải nghiệm đổi điểm tại sân bay và các cổng quản trị cho ACV, quản lý design system.', current: true },
@@ -47,16 +47,14 @@ const exp = t([
     <div class="row cta"><CvButton type="brand" /><Button href={l('/du-an')} label={t('Xem tất cả dự án')}>{t('Xem dự án')}</Button><EmailButton /></div>
     <HeroVideo />
   </div>
-  <div class="logos" aria-label={t('Những nơi mình đã làm việc')}><div class="track">{[0, 1, 2, 3].flatMap((k) => logos.map((l) => <img src={`/img/${l}.svg`} alt={k ? '' : l} aria-hidden={k ? 'true' : undefined} />))}</div></div>
+  <div class="logos" aria-label={t('Những nơi mình đã làm việc')}><div class="track">{[0, 1, 2, 3].flatMap((k) => logos.map(([name, w, h]) => <img src={`/img/${name}.svg`} width={w} height={h} alt={k ? '' : name} aria-hidden={k ? 'true' : undefined} />))}</div></div>
 </section>
 
 <section class="pad" id="du-an">
   <Decor n="02 / 05" tag="PROJECTS" />
   <div class="wrap">
-    <SectionHeader title={t('Những dự án mình tự hào nhất')} sub={t('Mỗi dự án là một bài toán riêng: bối cảnh, quyết định thiết kế và kết quả đo được.')}>
-      <div class="tabs" role="tablist">{CATEGORIES.map((c, i) => <button role="tab" aria-selected={i === 0} data-tab={c.key} data-cursor-label={t('Lọc dự án {name}', { name: c.label })}>{c.label}</button>)}</div>
-    </SectionHeader>
-    <div class="grid" id="home-grid">{home.map((p) => <ProjectCard project={p} />)}<div id="home-empty" hidden><EmptyState /></div></div>
+    <SectionHeader title={t('Những dự án mình tự hào nhất')} sub={t('Mỗi dự án là một bài toán riêng: bối cảnh, quyết định thiết kế và kết quả đo được.')} />
+    <div class="grid">{home.map((p) => <ProjectCard project={p} />)}</div>
     <div class="more"><Button href={l('/du-an')}>{t('Xem tất cả dự án')}</Button></div>
   </div>
 </section>
@@ -70,7 +68,7 @@ const exp = t([
       <SectionHeader title={t('Đôi nét <span class="hl">về mình</span>')} sub={t('Người thiết kế đứng sau những dự án bạn vừa xem.')} />
       <div class="stats"><div><b><span data-count>6</span><i>+</i></b><span>{t('Năm kinh nghiệm')}</span></div><div><b><span data-count>40</span><i>+</i></b><span>{t('Dự án đã hoàn thành')}</span></div><div><b><span data-count>12</span></b><span>{t('Sản phẩm đã ra mắt')}</span></div></div>
       <div class="skills">{skills.map((s) => <Chip>{s}</Chip>)}</div>
-      <div class="ach"><span>{t('Thành tựu nổi bật:')}</span><div class="row"><img src="/img/badge1.svg" alt={t('Huy hiệu GPA 4.0')} />{[1, 2, 3].map(() => <img src="/img/badge2.svg" alt={t('Huy hiệu GPA 4.0')} />)}</div></div>
+      <div class="ach"><span>{t('Thành tựu nổi bật:')}</span><div class="row"><img src="/img/badge1.svg" width="95" height="92" loading="lazy" alt={t('Huy hiệu GPA 4.0')} />{[1, 2, 3].map(() => <img src="/img/badge2.svg" width="95" height="92" loading="lazy" alt={t('Huy hiệu GPA 4.0')} />)}</div></div>
     </div>
     <div class="ill" data-svg="/img/about.svg" role="img" aria-label={t('Hình minh hoạ: nhà thiết kế đang vẽ trên máy tính bảng')}></div>
   </div>
@@ -86,18 +84,6 @@ const exp = t([
 </section>
 </Base>
 <script>
-  // Tab lọc dự án
-  const cards = [...document.querySelectorAll<HTMLElement>('#home-grid .card')];
-  const tabs = [...document.querySelectorAll<HTMLElement>('#du-an .tabs button')];
-  const empty = document.getElementById('home-empty')!;
-  function show(tab?: string) {
-    tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
-    cards.forEach((c) => c.classList.toggle('show', c.dataset.cat === tab));
-    empty.hidden = cards.some((c) => c.dataset.cat === tab);
-  }
-  tabs.forEach((b) => b.addEventListener('click', () => show(b.dataset.tab)));
-  show(tabs[0]?.dataset.tab);
-
   // Số liệu chạy từ 0 lên khi cuộn tới, mỗi lần tải trang chạy một lần
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const run = (el: HTMLElement, max: number) => {

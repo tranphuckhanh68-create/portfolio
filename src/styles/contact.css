@@ -235,6 +235,11 @@
   .c-body {
     gap: 40px;
   }
+
+  /* Đủ chỗ cho địa chỉ email trên một dòng */
+  .channels b {
+    font-size: 20px;
+  }
 }
 
 @media (max-width: 900px) {

@@ -1,9 +1,9 @@
 ---
 // Ảnh bìa dự án: PC và mobile dùng ảnh riêng. `pc`, `mobile` xếp theo thứ tự ưu tiên, thiếu ảnh đầu thì lấy ảnh sau.
-import { sized } from '../../lib/sanity';
-interface Props { pc: (string | undefined)[]; mobile: (string | undefined)[]; w: number; wMobile: number; lazy?: boolean }
-const { pc, mobile, w, wMobile, lazy } = Astro.props;
+import { dims, sized, srcset } from '../../lib/sanity';
+interface Props { pc: (string | undefined)[]; mobile: (string | undefined)[]; widths: number[]; widthsMobile: number[]; sizes: string; sizesMobile: string; lazy?: boolean; priority?: boolean }
+const { pc, mobile, widths, widthsMobile, sizes, sizesMobile, lazy, priority } = Astro.props;
 const big = pc.find(Boolean);
 const small = mobile.find(Boolean);
 ---
-{big && <picture><source media="(max-width: 900px)" srcset={sized(small, wMobile)} /><img src={sized(big, w)} alt="" loading={lazy ? 'lazy' : undefined} /></picture>}
+{big && <picture><source media="(max-width: 900px)" srcset={srcset(small, widthsMobile) ?? small} sizes={sizesMobile} {...dims(small)} /><img srcset={srcset(big, widths)} sizes={sizes} src={sized(big, widths.at(-1)!)} {...dims(big)} alt="" loading={lazy ? 'lazy' : undefined} fetchpriority={priority ? 'high' : undefined} /></picture>}
