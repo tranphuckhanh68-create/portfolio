@@ -38,7 +38,7 @@ const googleG = 'M21.81 10.14h-9.6v3.85h5.52a4.9 4.9 0 01-.58 1.57 5.3 5.3 0 01-
               <hr />
               {r.lists.map((s) => <div class="cv-row"><b>{s.label}</b><div class="tags">{s.items.map((i) => <span>{i}</span>)}</div></div>)}
               <div class="cv-row"><b>{r.eduLabel}</b><div><b class="edu">{r.edu[0]}</b><p>{r.edu[1]}</p><b class="prod"><a href={CERTS} target="_blank" rel="noopener" data-go="coursera">{r.edu[2]}</a></b></div></div>
-              <div class="cv-row"><b>{r.linksLabel}</b><div class="lk"><a href={LINKS.behance} target="_blank" rel="noopener">Behance</a><a href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn</a><a href={LINKS.upwork} target="_blank" rel="noopener">Upwork</a><a href={LINKS.facebook} target="_blank" rel="noopener">Facebook</a></div></div>
+              <div class="cv-row"><b>{r.linksLabel}</b><div class="lk"><a href={LINKS.behance} target="_blank" rel="noopener">Behance</a><a href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn</a><a href={LINKS.upwork} target="_blank" rel="noopener">Upwork</a><a href={LINKS.facebook} target="_blank" rel="noopener">Facebook</a><a href={LINKS.discord} target="_blank" rel="noopener">Discord</a></div></div>
             </article>); })}
         </div>
         {DOCS.filter((d) => docImg[d.key]).map((d) => (

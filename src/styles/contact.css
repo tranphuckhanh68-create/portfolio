@@ -160,8 +160,7 @@
   border-bottom: 1px solid var(--n400);
 }
 
-.channels a,
-.channels button {
+.channels a {
   display: flex;
   align-items: center;
   gap: 16px;
@@ -193,16 +192,8 @@
   transition: color .15s;
 }
 
-.channels a:hover b,
-.channels button:hover b {
+.channels a:hover b {
   color: var(--brand7);
-}
-
-.channels em {
-  margin-left: auto;
-  font-style: normal;
-  font-size: 14px;
-  color: var(--n700);
 }
 
 .also {
@@ -272,8 +263,7 @@
     font-size: 24px;
   }
 
-  .channels a,
-  .channels button {
+  .channels a {
     padding: 16px 0;
   }
 

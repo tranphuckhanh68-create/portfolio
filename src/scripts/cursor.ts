@@ -10,7 +10,7 @@ const text = document.documentElement.lang === 'en' ? {
 };
 const SITES: Record<string, string> = {
   'figma.com': 'Figma', 'github.com': 'GitHub', 'apps.apple.com': 'App Store', 'play.google.com': 'CH Play', 'linkedin.com': 'LinkedIn',
-  'behance.net': 'Behance', 'facebook.com': 'Facebook', 'upwork.com': 'Upwork', 't.me': 'Telegram', 'drive.google.com': 'Google Drive',
+  'behance.net': 'Behance', 'facebook.com': 'Facebook', 'upwork.com': 'Upwork', 't.me': 'Telegram', 'discord.com': 'Discord', 'drive.google.com': 'Google Drive',
 };
 const FIELD = 'textarea:not(:disabled), input:not(:disabled, [type=submit], [type=button], [type=checkbox], [type=radio], [type=file])';
 const ACTION = 'a[href], button:not(:disabled), [role=button], summary, select, label, input:not(:disabled), [data-cursor-label]';

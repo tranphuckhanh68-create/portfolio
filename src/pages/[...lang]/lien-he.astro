@@ -16,9 +16,7 @@ const more = [['LinkedIn', LINKS.linkedin], ['Behance', LINKS.behance], ['Facebo
   <div class="c-body">
     <div>
       <ul class="channels">{CHANNELS.map((c) => (
-        <li>{'href' in c
-          ? <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener"><i><Icon name={c.icon} size={24} /></i><span><small>{t(c.label)}</small><b>{c.value}</b></span></a>
-          : <button type="button" data-copy={c.value} data-cursor-label={t('Sao chép tên Discord')}><i><Icon name={c.icon} size={24} /></i><span><small>{t(c.label)}</small><b>{c.value}</b></span><em data-copy-label aria-live="polite">{t('Sao chép')}</em></button>}</li>
+        <li><a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener"><i><Icon name={c.icon} size={24} /></i><span><small>{t(c.label)}</small><b>{c.value}</b></span></a></li>
       ))}</ul>
       <div class="also"><small>{t('Xem thêm về mình')}</small><div>{more.map(([l, h]) => <a href={h} target="_blank" rel="noopener">{l}</a>)}</div></div>
     </div>
@@ -26,4 +24,3 @@ const more = [['LinkedIn', LINKS.linkedin], ['Behance', LINKS.behance], ['Facebo
   </div>
 </div></section>
 </Base>
-<script>import '../../scripts/copy';</script>

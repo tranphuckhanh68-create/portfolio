@@ -25,7 +25,7 @@ export const en: Record<string, string> = {
   'Đến trang {n}': 'Go to {n}', 'Bạn đang ở mục này': 'You are here', 'Xem dự án {name}': 'View {name}', 'Lọc dự án {name}': 'Show {name} projects', 'Lọc bài {name}': 'Show {name} articles',
   'Đến phần {name}': 'Jump to {name}', 'Xem chi tiết': 'Show details', 'Thu gọn': 'Collapse', 'Xem bước {n}': 'Go to step {n}', 'Đến trang số {n}': 'Go to page {n}', 'Đang ở trang {n}': 'You are on page {n}',
   'Về trang trước': 'Previous page', 'Sang trang sau': 'Next page', 'Về trang tất cả dự án': 'Back to all projects', 'Về trang tất cả bài viết': 'Back to all articles',
-  'Mở bản chạy thử': 'Open live demo', 'Sao chép tên Discord': 'Copy Discord username',
+  'Mở bản chạy thử': 'Open live demo',
 
   // Trang chủ
   'Bạn muốn xem một *ý tưởng*': 'Want to see how an *idea*', 'thành hình ra sao?': 'takes shape?',
@@ -108,7 +108,7 @@ export const en: Record<string, string> = {
   'Liên hệ · Trần Phúc Khánh': 'Contact · Tran Phuc Khanh',
   'Các kênh liên hệ với Trần Phúc Khánh: email, điện thoại, Telegram, Discord.': 'Ways to reach Tran Phuc Khanh: email, phone, Telegram, Discord.',
   'Bạn có dự án cần thiết kế hoặc muốn trao đổi công việc? Chọn kênh bạn thấy tiện nhất.': 'Have a project to design or work to discuss? Pick whichever channel suits you.',
-  'Điện thoại / Zalo': 'Phone / Zalo', 'Sao chép': 'Copy', 'Xem thêm về mình': 'More about me', 'Gửi mình một email': 'Send me an email',
+  'Điện thoại / Zalo': 'Phone / Zalo', 'Xem thêm về mình': 'More about me', 'Gửi mình một email': 'Send me an email',
   'Gửi mình một': 'Send me an', 'Kể mình nghe về dự án hoặc câu hỏi của bạn.': 'Tell me about your project or question.',
   'Đã gửi, cảm': 'Sent,', 'ơn bạn!': 'thank you!', 'Mình sẽ trả lời bạn qua': "I'll reply to you at",
   'Bỏ trống ô này': 'Leave this field empty', 'Tên của bạn': 'Your name', 'Email của bạn': 'Your email', 'Tiêu đề': 'Subject', 'Nội dung': 'Message',
