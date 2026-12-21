@@ -39,7 +39,7 @@ export const resume: Record<'vn' | 'en', Resume> = {
     name: 'Tran Phuc Khanh', title: 'Product Designer & Design Lead',
     contact: [['Email', 'tranphuckhanh68@gmail.com', 'mailto:tranphuckhanh68@gmail.com'], ['Phone / Zalo', '(+84) 867 689 482', 'tel:+84867689482'], ['Telegram', '@axestudio68', 'https://t.me/axestudio68']],
     aboutLabel: 'Profile',
-    about: 'Product designer with 6+ years of experience across SaaS, mobile apps, P2P trading, web3 and booking platforms. I take products from research and user flows to polished UI, and build the design systems that keep teams fast and consistent.',
+    about: 'Hi 🎉, my name is Tran Phuc Khanh. I’m a Product Designer with 6+ years of experience across SaaS, mobile apps, P2P trading and booking platforms. I take products from research and user flows to polished UI, and build the design systems that keep teams fast and consistent.',
     expLabel: 'Experience',
     jobs: [
       { period: 'Oct 2026 – Present', mode: 'Contract, remote', company: 'Moebit', role: 'Senior Product Designer', intro: 'Digital products for ACV (Airports Corporation of Vietnam).', points: ['Design the points redemption experience passengers use at the airport.', 'Design the admin portals behind these systems, turning complex operations into clear, consistent screens.', 'Manage the design system shared across products.', 'Work fully remotely, with daily progress reports that keep the team aligned.'], products: 'Airport points redemption, admin portals' },
