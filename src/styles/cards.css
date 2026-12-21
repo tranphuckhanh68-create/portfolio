@@ -26,6 +26,11 @@
   scrollbar-width: none;
 }
 
+.head .tabs {
+  margin-top: 10px;
+}
+
+.tabs button,
 .tabs a {
   padding: 6px 14px;
   color: var(--n800);
@@ -34,11 +39,21 @@
   white-space: nowrap;
 }
 
+.tabs button {
+  font-weight: 500;
+}
+
+.tabs button:hover {
+  color: var(--ink);
+}
+
+.tabs button[aria-selected=true],
 .tabs a[aria-current=page] {
   color: var(--ink);
   font-weight: 700;
 }
 
+.tabs button[aria-selected=true]::after,
 .tabs a[aria-current=page]::after {
   content: "";
   position: absolute;
@@ -53,6 +68,10 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(16px, 3vw, 44px);
+}
+
+.grid[hidden] {
+  display: none;
 }
 
 .card {
@@ -195,6 +214,7 @@
     gap: 4px;
   }
 
+  .tabs button,
   .tabs a {
     padding: 6px 10px;
     font-size: 16px;

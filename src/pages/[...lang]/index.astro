@@ -11,9 +11,11 @@ import SectionHeader from '../../components/molecules/SectionHeader.astro';
 import TypeTitle from '../../components/molecules/TypeTitle.astro';
 import HeroVideo from '../../components/molecules/HeroVideo.astro';
 import ProjectCard from '../../components/molecules/ProjectCard.astro';
+import EmptyState from '../../components/molecules/EmptyState.astro';
 import ExperienceItem from '../../components/molecules/ExperienceItem.astro';
 import ProcessCard from '../../components/organisms/ProcessCard.astro';
 import { getProjects } from '../../lib/sanity';
+import { CATEGORIES } from '../../lib/types';
 import { HOME_PROJECTS } from '../../data/site';
 import { absolute, homeLd } from '../../lib/seo';
 import { inBothLangs, useI18n } from '../../i18n';
@@ -23,7 +25,8 @@ const description = t('Portfolio của Trần Phúc Khánh, Product Designer: d�
 const jsonLd = homeLd(Astro.site!, absolute(Astro.url.pathname, Astro.site!), lang, description);
 const all = t(await getProjects(lang));
 const picked = HOME_PROJECTS.flatMap((slug) => all.find((p) => p.slug === slug) ?? []);
-const home = picked.length ? picked : all.slice(0, 4); // dữ liệu mẫu không có các slug này
+// Tab Mobile app: đúng danh sách chọn sẵn (dữ liệu mẫu không có các slug này). Tab khác: tối đa 4 dự án của loại đó
+const tabs = CATEGORIES.map((c) => ({ ...c, items: c.key === 'mobile' && picked.length ? picked : all.filter((p) => p.category === c.key).slice(0, 4) }));
 const logos = [['lutech', 267, 108], ['plana', 157, 102], ['dynu', 272, 108], ['moebit', 155, 109]] as const;
 const skills = ['UX Research', 'UI Design', 'Design System', 'Prototyping', 'Branding', 'Figma', 'Auto-layout', 'HTML/CSS', 'Webflow'];
 const exp = t([
@@ -54,8 +57,10 @@ const exp = t([
 <section class="pad" id="du-an">
   <Decor n="02 / 05" tag="PROJECTS" />
   <div class="wrap">
-    <SectionHeader title={t('Những dự án mình tự hào nhất')} sub={t('Mỗi dự án là một bài toán riêng: bối cảnh, quyết định thiết kế và kết quả đo được.')} />
-    <div class="grid">{home.map((p) => <ProjectCard project={p} />)}</div>
+    <SectionHeader title={t('Những dự án mình tự hào nhất')} sub={t('Mỗi dự án là một bài toán riêng: bối cảnh, quyết định thiết kế và kết quả đo được.')}>
+      <div class="tabs" role="tablist" aria-label={t('Lọc theo loại')}>{tabs.map((c, i) => <button type="button" role="tab" id={`tab-${c.key}`} aria-controls={`panel-${c.key}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-cursor-label={t('Lọc dự án {name}', { name: c.label })}>{c.label}</button>)}</div>
+    </SectionHeader>
+    {tabs.map((c, i) => <div class="grid" role="tabpanel" id={`panel-${c.key}`} aria-labelledby={`tab-${c.key}`} hidden={i > 0}>{c.items.map((p) => <ProjectCard project={p} />)}{c.items.length === 0 && <EmptyState />}</div>)}
     <div class="more"><Button href={l('/du-an')}>{t('Xem tất cả dự án')}</Button></div>
   </div>
 </section>
@@ -85,6 +90,26 @@ const exp = t([
 </section>
 </Base>
 <script>
+  // Tab dự án: bấm hoặc dùng phím mũi tên để đổi loại
+  const tabs = [...document.querySelectorAll<HTMLElement>('#du-an [role=tab]')];
+  const select = (tab: HTMLElement) => tabs.forEach((x) => {
+    const on = x === tab;
+    x.setAttribute('aria-selected', String(on));
+    x.tabIndex = on ? 0 : -1;
+    document.getElementById(x.getAttribute('aria-controls')!)!.hidden = !on;
+  });
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', (e) => {
+      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      const next = tabs[(to + tabs.length) % tabs.length];
+      select(next);
+      next.focus();
+    });
+  });
+
   // Số liệu chạy từ 0 lên khi cuộn tới, mỗi lần tải trang chạy một lần
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const run = (el: HTMLElement, max: number) => {
