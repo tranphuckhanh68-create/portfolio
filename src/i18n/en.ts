@@ -34,7 +34,7 @@ export const en: Record<string, string> = {
   'Những nơi mình đã làm việc': 'Places I have worked',
   'Những dự án mình tự hào nhất': 'The projects I am proudest of',
   'Mỗi dự án là một bài toán riêng: bối cảnh, quyết định thiết kế và kết quả đo được.': 'Each project is its own problem: the context, the design decisions and measurable results.',
-  'Xem tất cả dự án': 'View all projects', 'Quy trình làm việc': 'My process', 'Bước {n}: {title}': 'Step {n}: {title}',
+  'Xem tất cả dự án': 'View all projects', 'Xem Mobile app': 'View Mobile app', 'Quy trình làm việc': 'My process', 'Bước {n}: {title}': 'Step {n}: {title}',
   'Tìm hiểu và nghiên cứu': 'Discover and research',
   'Để phác thảo ra được một giao diện (UI) có đầy đủ cơ sở thông tin, trước tiên mình cần phải hiểu được sản phẩm mình làm phục vụ điều gì.': 'To sketch an interface grounded in real information, I first need to understand what the product is there to do.',
   'Định hình phong cách thiết kế': 'Define the visual direction',

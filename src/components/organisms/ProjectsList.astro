@@ -20,7 +20,7 @@ const list = cat ? all.filter((p) => p.category === cat) : all;
     <nav class="tabs" aria-label={t('Lọc theo loại')}><a href={l('/du-an')} aria-current={!cat ? 'page' : undefined} data-cursor-label={t('Xem tất cả dự án')}>{t('Tất cả')}</a>{CATEGORIES.map((c) => <a href={l(`/du-an/loai/${c.key}`)} aria-current={cat === c.key ? 'page' : undefined} data-cursor-label={t('Lọc dự án {name}', { name: c.label })}>{c.label}</a>)}</nav>
     {list.length > 0 && <span id="range" data-text={t('Hiển thị {a} – {b} trong {n} dự án', { n: list.length })}>{t('Hiển thị {a} – {b} trong {n} dự án', { a: 1, b: list.length, n: list.length })}</span>}
   </div>
-  <div class="grid" id="projects" data-pc={PAGE_SIZE.pc} data-mobile={PAGE_SIZE.mobile}>{list.map((p, i) => <ProjectCard project={p} eager={i < 4} />)}{list.length === 0 && <EmptyState><Button href={l('/du-an')}>{t('Xem tất cả dự án')}</Button></EmptyState>}</div>
+  <div class="grid" id="projects" data-pc={PAGE_SIZE.pc} data-mobile={PAGE_SIZE.mobile}>{list.map((p, i) => <ProjectCard project={p} eager={i < 4} />)}{list.length === 0 && <EmptyState>{cat && cat !== 'mobile' ? <Button href={l('/du-an/loai/mobile')}>{t('Xem Mobile app')}</Button> : <Button href={l('/du-an')}>{t('Xem tất cả dự án')}</Button>}</EmptyState>}</div>
   {list.length > 0 && <Pagination max={Math.ceil(list.length / PAGE_SIZE.mobile)} />}
 </div></section>
 {list.length > 0 && <script is:inline>

@@ -60,7 +60,7 @@ const exp = t([
     <SectionHeader title={t('Những dự án mình tự hào nhất')} sub={t('Mỗi dự án là một bài toán riêng: bối cảnh, quyết định thiết kế và kết quả đo được.')}>
       <div class="tabs" role="tablist" aria-label={t('Lọc theo loại')}>{tabs.map((c, i) => <button type="button" role="tab" id={`tab-${c.key}`} aria-controls={`panel-${c.key}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-cursor-label={t('Lọc dự án {name}', { name: c.label })}>{c.label}</button>)}</div>
     </SectionHeader>
-    {tabs.map((c, i) => <div class="grid" role="tabpanel" id={`panel-${c.key}`} aria-labelledby={`tab-${c.key}`} hidden={i > 0}>{c.items.map((p) => <ProjectCard project={p} />)}{c.items.length === 0 && <EmptyState />}</div>)}
+    {tabs.map((c, i) => <div class="grid" role="tabpanel" id={`panel-${c.key}`} aria-labelledby={`tab-${c.key}`} hidden={i > 0}>{c.items.map((p) => <ProjectCard project={p} />)}{c.items.length === 0 && <EmptyState><Button href={l('/du-an/loai/mobile')}>{t('Xem Mobile app')}</Button></EmptyState>}</div>)}
     <div class="more"><Button href={l('/du-an')}>{t('Xem tất cả dự án')}</Button></div>
   </div>
 </section>
@@ -105,6 +105,8 @@ const exp = t([
   };
   const start = document.getElementById(`tab-${new URLSearchParams(location.search).get('tab')}`);
   if (start) select(start);
+  // Nút trong Empty state: mở tab Mobile app ngay tại chỗ (không có JavaScript thì link dẫn sang trang lọc)
+  document.querySelectorAll('#du-an .empty a').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); pick(tabs[0]); tabs[0].focus(); }));
   tabs.forEach((tab, i) => {
     tab.addEventListener('click', () => pick(tab));
     tab.addEventListener('keydown', (e) => {

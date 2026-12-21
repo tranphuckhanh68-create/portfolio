@@ -1,7 +1,7 @@
 ---
-// Figma: Empty state
-import Icon from '../atoms/Icon.astro';
+// Figma: Empty state (Device = Desktop | Mobile). Nút đi kèm đặt trong slot
+import PaperNote from '../atoms/PaperNote.astro';
 import { useI18n } from '../../i18n';
 const { t } = useI18n(Astro.url);
 ---
-<div class="empty"><div class="ic"><Icon name="folder" size={34} /></div><h3>{t('Chưa có dự án ở mục này')}</h3><p>{t('Mình đang cập nhật thêm. Trong lúc chờ, bạn xem các dự án ở mục khác nhé.')}</p><slot /></div>
+<div class="empty"><PaperNote /><h3>{t('Chưa có dự án ở mục này')}</h3><p>{t('Mình đang cập nhật thêm. Trong lúc chờ, bạn xem các dự án ở mục khác nhé.')}</p><slot /></div>
