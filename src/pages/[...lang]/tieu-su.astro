@@ -12,11 +12,11 @@ import { inBothLangs, useI18n } from '../../i18n';
 export const getStaticPaths = () => inBothLangs();
 const { t, l } = useI18n(Astro.url);
 const miles = t([
-  ['2020', 'Bắt đầu', 'Dynu In Media', 'Thiết kế website từ nghiên cứu đến UI, học visual design và UX cùng mentor.'],
-  ['2022', 'Đi sâu vào UX', 'Plan A Marketing', 'Làm landing page chuẩn SEO và dashboard khách sạn: quản lý phòng, đặt dịch vụ F&B.'],
-  ['2023', 'Làm sản phẩm', 'Nevel', 'Thiết kế SaaS, nền tảng P2P và xây design system cho cả đội.'],
-  ['2025', 'Dẫn dắt đội nhóm', 'Lutech', 'Định hướng visual và quản lý đội thiết kế các ứng dụng iOS, Android.'],
-  ['2026', 'Làm việc từ xa', 'Moebit', 'Thiết kế trải nghiệm đổi điểm tại sân bay và các cổng quản trị cho ACV.'],
+  ['03/2020', 'Bắt đầu', 'Dynu In Media', 'Thiết kế website từ nghiên cứu đến UI, học visual design và UX cùng mentor.'],
+  ['06/2022', 'Đi sâu vào UX', 'Plan A Marketing', 'Làm landing page chuẩn SEO và dashboard khách sạn: quản lý phòng, đặt dịch vụ F&B.'],
+  ['05/2023', 'Làm sản phẩm', 'Nevel', 'Thiết kế SaaS, nền tảng P2P và xây design system cho cả đội.'],
+  ['09/2026', 'Dẫn dắt đội nhóm', 'Lutech', 'Định hướng visual và quản lý đội thiết kế các ứng dụng iOS, Android.'],
+  ['10/2026', 'Làm việc từ xa', 'Moebit', 'Thiết kế trải nghiệm đổi điểm tại sân bay và các cổng quản trị cho ACV.'],
 ]);
 const rules = t([
   ['Hiểu người dùng trước', 'Từ lời kể của người dùng, mình tìm ra vấn đề thật sự rồi mới chọn cơ hội cho sản phẩm.'],

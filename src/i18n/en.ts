@@ -52,7 +52,7 @@ export const en: Record<string, string> = {
   'Hình minh hoạ: nhà thiết kế đang vẽ trên máy tính bảng': 'Illustration: a designer drawing on a tablet',
   'Kinh nghiệm làm việc': 'Work experience', 'Những nơi mình đã làm việc và vai trò ở từng chặng.': 'Where I have worked and my role at each stage.',
   'Muốn xem đầy đủ hơn?': 'Want the full picture?', 'Hiện tại': 'Current', 'Mô tả công việc sẽ được cập nhật.': 'Job description coming soon.',
-  'Cuối 2026 — Nay': 'Late 2026 — Present', '2025 — Nay': '2025 — Present', 'Moebit, từ xa': 'Moebit, remote', 'Lutech, bán thời gian': 'Lutech, part-time',
+  '10/2026 — Nay': 'Oct 2026 — Present', '09/2026 — Nay': 'Sep 2026 — Present', '05/2023 — 09/2026': 'May 2023 — Sep 2026', '06/2022 — 05/2023': 'Jun 2022 — May 2023', '03/2020 — 03/2022': 'Mar 2020 — Mar 2022', 'Moebit, từ xa': 'Moebit, remote', 'Lutech, bán thời gian': 'Lutech, part-time',
   'Thiết kế trải nghiệm đổi điểm tại sân bay và các cổng quản trị cho ACV, quản lý design system.': 'Designing the airport points redemption experience and admin portals for ACV, and managing the design system.',
   'Định hướng visual cho từng ứng dụng iOS và Android, thiết kế luồng mua gói Premium, lên kế hoạch và quản lý đội nhóm.': 'Setting the visual direction for each iOS and Android app, designing Premium purchase flows, planning and managing the team.',
   'Thiết kế sản phẩm SaaS, nền tảng giao dịch P2P, website và ứng dụng fitness, xây design system cho cả đội.': 'Designed SaaS products, a P2P trading platform, websites and a fitness app, and built the team design system.',
