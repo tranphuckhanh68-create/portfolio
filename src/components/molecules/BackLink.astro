@@ -1,0 +1,41 @@
+---
+// Nút quay lại ở trang chi tiết dự án: về đúng trang vừa xem (trang chủ, Tất cả dự án, hoặc loại Mobile app, Web app, Icon system, kèm số trang).
+// Mở thẳng bằng liên kết thì về trang loại của dự án.
+import Icon from '../atoms/Icon.astro';
+import { CATEGORIES, catLabel, type Category } from '../../lib/types';
+import { useI18n } from '../../i18n';
+interface Props { category: Category }
+const { t, l } = useI18n(Astro.url);
+const { category } = Astro.props;
+const places = Object.fromEntries([
+  ['/', t('Trang chủ')], ['/du-an', t('Tất cả dự án')], ...CATEGORIES.map((c) => [`/du-an/loai/${c.key}`, c.label]),
+].map(([path, name]) => [l(path).replace(/\/$/, ''), { name, tip: t('Về trang {name}', { name }) }]));
+---
+<a class="back" href={l(`/du-an/loai/${category}`)} data-places={JSON.stringify(places)} data-cursor-label={t('Về trang {name}', { name: catLabel(category) })}><Icon name="back" /><span>{catLabel(category)}</span></a>
+<script is:inline>
+  // Chạy ngay sau thẻ a để chữ không đổi trước mắt người xem
+  (() => {
+    const a = document.currentScript.previousElementSibling;
+    const places = JSON.parse(a.dataset.places);
+    const en = document.documentElement.lang === 'en';
+    // Đường dẫn trong cùng ngôn ngữ với trang này: đổi VN/ENG vẫn quay về đúng chỗ
+    const find = (url) => {
+      if (!url) return;
+      const u = new URL(url, location.origin);
+      if (u.origin !== location.origin) return;
+      const path = (en ? '/en' : '') + u.pathname.replace(/^\/en(?=\/|$)/, '').replace(/\/$/, '');
+      return places[path] && { ...places[path], href: (path || '/') + u.search + (path === (en ? '/en' : '') ? '#du-an' : '') };
+    };
+    let to = find(document.referrer);
+    try {
+      if (to) sessionStorage.setItem('project-from', to.href);
+      // Đi từ dự án này sang dự án khác: vẫn về danh sách đã xem trước đó
+      else if (document.referrer.startsWith(location.origin + '/') && /\/du-an\/[^/]+\/?$/.test(new URL(document.referrer).pathname)) to = find(sessionStorage.getItem('project-from'));
+      else sessionStorage.removeItem('project-from');
+    } catch {}
+    if (!to) return;
+    a.href = to.href;
+    a.dataset.cursorLabel = to.tip;
+    a.querySelector('span').textContent = to.name;
+  })();
+</script>

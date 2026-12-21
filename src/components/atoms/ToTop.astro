@@ -1,0 +1,14 @@
+---
+// Nút lên đầu trang: hiện khi đã cuộn xuống, ẩn khi về gần đầu
+import Icon from './Icon.astro';
+import { useI18n } from '../../i18n';
+const { t } = useI18n(Astro.url);
+---
+<button type="button" class="to-top" aria-label={t('Lên đầu trang')}><Icon name="up" /></button>
+<script>
+  const btn = document.querySelector<HTMLElement>('.to-top')!;
+  const toggle = () => btn.classList.toggle('on', scrollY > 400);
+  addEventListener('scroll', toggle, { passive: true });
+  toggle();
+  btn.addEventListener('click', () => scrollTo({ top: 0 })); // mượt hay không theo scroll-behavior của html
+</script>

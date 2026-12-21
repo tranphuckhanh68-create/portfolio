@@ -1,0 +1,15 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import ProjectsList from '../../../../components/organisms/ProjectsList.astro';
+import { getProjects } from '../../../../lib/sanity';
+import { CATEGORIES, catLabel, type Category } from '../../../../lib/types';
+import { inBothLangs, useI18n } from '../../../../i18n';
+export function getStaticPaths() {
+  return inBothLangs(CATEGORIES.map((c) => ({ params: { cat: c.key } })));
+}
+const { t, lang } = useI18n(Astro.url);
+const all = t(await getProjects(lang));
+const cat = Astro.params.cat as Category;
+const name = catLabel(cat);
+---
+<Base title={t('Dự án {name}', { name })} description={t('Các dự án {name} do Trần Phúc Khánh thiết kế, từ nghiên cứu đến giao diện hoàn chỉnh.', { name })} active="projects"><ProjectsList all={all} cat={cat} /></Base>

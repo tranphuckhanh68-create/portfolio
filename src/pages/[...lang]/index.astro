@@ -98,14 +98,21 @@ const exp = t([
     x.tabIndex = on ? 0 : -1;
     document.getElementById(x.getAttribute('aria-controls')!)!.hidden = !on;
   });
+  // Ghi tab vào địa chỉ (?tab=web) để từ trang chi tiết quay về vẫn đúng tab
+  const pick = (tab: HTMLElement) => {
+    select(tab);
+    history.replaceState(null, '', location.pathname + (tab === tabs[0] ? '' : `?tab=${tab.id.slice(4)}`) + location.hash);
+  };
+  const start = document.getElementById(`tab-${new URLSearchParams(location.search).get('tab')}`);
+  if (start) select(start);
   tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('click', () => pick(tab));
     tab.addEventListener('keydown', (e) => {
       const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
       if (to === undefined) return;
       e.preventDefault();
       const next = tabs[(to + tabs.length) % tabs.length];
-      select(next);
+      pick(next);
       next.focus();
     });
   });

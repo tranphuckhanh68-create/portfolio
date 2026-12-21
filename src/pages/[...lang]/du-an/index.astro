@@ -7,4 +7,4 @@ export const getStaticPaths = () => inBothLangs();
 const { t, lang } = useI18n(Astro.url);
 const all = t(await getProjects(lang));
 ---
-<Base title={t('Tất cả dự án')} description={t('Tất cả dự án thiết kế sản phẩm của Trần Phúc Khánh: ứng dụng di động, web app và bộ icon.')} active="projects"><ProjectsList all={all} page={1} /></Base>
+<Base title={t('Tất cả dự án')} description={t('Tất cả dự án thiết kế sản phẩm của Trần Phúc Khánh: ứng dụng di động, web app và bộ icon.')} active="projects"><ProjectsList all={all} /></Base>

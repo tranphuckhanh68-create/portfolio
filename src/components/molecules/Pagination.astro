@@ -1,15 +1,14 @@
 ---
-// Figma: Pagination (Pagination item + Pagination button)
+// Figma: Pagination (Pagination item + Pagination button). Số thẻ mỗi trang tuỳ màn hình, nên ProjectsList.astro điền trạng thái khi chạy.
 import Icon from '../atoms/Icon.astro';
 import { useI18n } from '../../i18n';
-interface Props { page: number; pages: number; hrefFor: (n: number) => string }
+/** max: số trang nhiều nhất có thể có (màn hình nhỏ nhất) */
+interface Props { max: number }
 const { t } = useI18n(Astro.url);
-const { page, pages, hrefFor } = Astro.props;
+const { max } = Astro.props;
 ---
-{pages > 1 && (
-  <nav class="pager" aria-label={t('Phân trang')}>
-    {page > 1 ? <a class="pg" href={hrefFor(page - 1)} data-cursor-label={t('Về trang trước')}><Icon name="prev" />{t('Trước')}</a> : <span class="pg off"><Icon name="prev" />{t('Trước')}</span>}
-    {Array.from({ length: pages }, (_, i) => i + 1).map((n) => <a class="pg" href={hrefFor(n)} aria-current={n === page ? 'page' : undefined} data-cursor-label={t(n === page ? 'Đang ở trang {n}' : 'Đến trang số {n}', { n })}>{n}</a>)}
-    {page < pages ? <a class="pg" href={hrefFor(page + 1)} data-cursor-label={t('Sang trang sau')}>{t('Sau')}<Icon name="next" /></a> : <span class="pg off">{t('Sau')}<Icon name="next" /></span>}
-  </nav>
-)}
+<nav class="pager" aria-label={t('Phân trang')} hidden>
+  <a class="pg" data-step="-1" aria-label={t('Về trang trước')} data-label={t('Về trang trước')}><Icon name="prev" /><span>{t('Trước')}</span></a>
+  {Array.from({ length: max }, (_, i) => i + 1).map((n) => <a class="pg" data-page={n} data-label={t('Đến trang số {n}', { n })} data-label-on={t('Đang ở trang {n}', { n })}>{n}</a>)}
+  <a class="pg" data-step="1" aria-label={t('Sang trang sau')} data-label={t('Sang trang sau')}><span>{t('Sau')}</span><Icon name="next" /></a>
+</nav>

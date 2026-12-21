@@ -15,16 +15,14 @@ export const en: Record<string, string> = {
 
   // Mô tả trang cho công cụ tìm kiếm
   'Tất cả dự án thiết kế sản phẩm của Trần Phúc Khánh: ứng dụng di động, web app và bộ icon.': 'All product design projects by Tran Phuc Khanh: mobile apps, web apps and icon systems.',
-  'Các dự án thiết kế sản phẩm của Trần Phúc Khánh, trang {n}.': 'Product design projects by Tran Phuc Khanh, page {n}.',
   'Các dự án {name} do Trần Phúc Khánh thiết kế, từ nghiên cứu đến giao diện hoàn chỉnh.': '{name} projects designed by Tran Phuc Khanh, from research to finished interface.',
-  'Các dự án {name} do Trần Phúc Khánh thiết kế, trang {n}.': '{name} projects designed by Tran Phuc Khanh, page {n}.',
   'Bài viết về {name} của Trần Phúc Khánh, Product Designer.': 'Articles on {name} by Tran Phuc Khanh, Product Designer.',
 
   // Nhãn cạnh con chuột (data-cursor-label), tối đa 28 ký tự
   'Mở CV': 'Open resume', 'Gửi email cho mình': 'Send me an email', 'Xem CV tiếng Việt': 'View resume in Vietnamese', 'Xem CV tiếng Anh': 'View resume in English',
   'Đến trang {n}': 'Go to {n}', 'Bạn đang ở mục này': 'You are here', 'Xem dự án {name}': 'View {name}', 'Lọc dự án {name}': 'Show {name} projects', 'Lọc bài {name}': 'Show {name} articles',
   'Đến phần {name}': 'Jump to {name}', 'Xem chi tiết': 'Show details', 'Thu gọn': 'Collapse', 'Xem bước {n}': 'Go to step {n}', 'Đến trang số {n}': 'Go to page {n}', 'Đang ở trang {n}': 'You are on page {n}',
-  'Về trang trước': 'Previous page', 'Sang trang sau': 'Next page', 'Về trang tất cả dự án': 'Back to all projects', 'Về trang tất cả bài viết': 'Back to all articles',
+  'Về trang trước': 'Previous page', 'Sang trang sau': 'Next page', 'Về trang {name}': 'Back to {name}', 'Lên đầu trang': 'Back to top', 'Về trang tất cả bài viết': 'Back to all articles',
   'Mở bản chạy thử': 'Open live demo',
 
   // Trang chủ
@@ -62,7 +60,7 @@ export const en: Record<string, string> = {
   // Dự án
   'Tất cả dự án': 'All projects', 'Toàn bộ sản phẩm mình đã thiết kế, sắp xếp từ mới nhất.': 'Every product I have designed, newest first.',
   'Lọc theo loại': 'Filter by type', 'Tất cả': 'All', 'Hiển thị {a} – {b} trong {n} dự án': 'Showing {a} – {b} of {n} projects',
-  'Dự án {name}': '{name} projects', 'Tất cả dự án · Trang {n}': 'All projects · Page {n}', 'Phân trang': 'Pagination', 'Trước': 'Previous', 'Sau': 'Next',
+  'Dự án {name}': '{name} projects', 'Phân trang': 'Pagination', 'Trước': 'Previous', 'Sau': 'Next',
   'Chưa có dự án ở mục này': 'No projects here yet',
   'Mình đang cập nhật thêm. Trong lúc chờ, bạn xem các dự án ở mục khác nhé.': 'More are on the way. Meanwhile, have a look at the other categories.',
   'File Figma': 'Figma file', 'Xem bản chạy thử': 'View live demo',

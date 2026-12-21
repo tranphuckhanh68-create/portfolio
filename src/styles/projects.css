@@ -48,6 +48,7 @@
   flex-wrap: wrap;
   margin-bottom: 32px;
   color: var(--n700);
+  scroll-margin-top: calc(var(--nav) + 24px);
 }
 
 .pic {
@@ -83,13 +84,18 @@
   transition: background .15s;
 }
 
-a.pg:hover {
+a.pg:not(.off):hover {
   background: var(--n400);
 }
 
 .pg[aria-current=page] {
   background: var(--ink);
   color: #fff;
+}
+
+.pager[hidden],
+.pg[hidden] {
+  display: none;
 }
 
 .pg.off {
@@ -116,6 +122,13 @@ a.pg:hover {
 
   .toolbar > span {
     font-size: 14px;
+  }
+}
+
+/* Điện thoại: Trước và Sau chỉ còn mũi tên để các số nằm gọn một hàng */
+@media (max-width: 480px) {
+  .pg span {
+    display: none;
   }
 }
 

@@ -19,7 +19,8 @@ export const CATEGORIES: { key: Category; label: string }[] = [
   { key: 'mobile', label: 'Mobile app' }, { key: 'web', label: 'Web app' }, { key: 'icon', label: 'Icon system' },
 ];
 export const catLabel = (c: Category) => CATEGORIES.find((x) => x.key === c)?.label ?? c;
-export const PAGE_SIZE = 10;
+/** Số dự án mỗi trang ở trang tổng quan; mobile là màn hình rộng tối đa 900px */
+export const PAGE_SIZE = { pc: 8, mobile: 4 };
 
 // ---------- Bài viết ----------
 export type PostCategory = 'design-system' | 'ux-research' | 'mobile' | 'process';

@@ -70,7 +70,8 @@
   gap: clamp(16px, 3vw, 44px);
 }
 
-.grid[hidden] {
+.grid[hidden],
+.card[hidden] {
   display: none;
 }
 

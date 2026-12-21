@@ -1,5 +1,6 @@
 ---
-// Trang tổng quan dự án: tab lọc, lưới thẻ (mobile: 2 cột), phân trang (10 dự án mỗi trang)
+// Trang tổng quan dự án: tab lọc, lưới thẻ (mobile: 2 cột), phân trang (PC 8, mobile 4 dự án mỗi trang).
+// Mọi thẻ đều có trong HTML, đoạn script bên dưới chỉ hiện các thẻ của trang đang xem (?page=2)
 import Decor from '../atoms/Decor.astro';
 import Breadcrumb from '../molecules/Breadcrumb.astro';
 import ProjectCard from '../molecules/ProjectCard.astro';
@@ -8,22 +9,68 @@ import EmptyState from '../molecules/EmptyState.astro';
 import Button from '../atoms/Button.astro';
 import { CATEGORIES, PAGE_SIZE, type Category, type Project } from '../../lib/types';
 import { useI18n } from '../../i18n';
-interface Props { all: Project[]; page: number; cat?: Category }
+interface Props { all: Project[]; cat?: Category }
 const { t, l } = useI18n(Astro.url);
-const { all, page, cat } = Astro.props;
+const { all, cat } = Astro.props;
 const list = cat ? all.filter((p) => p.category === cat) : all;
-const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
-const start = (page - 1) * PAGE_SIZE;
-const items = list.slice(start, start + PAGE_SIZE);
-const base = l(cat ? `/du-an/loai/${cat}` : '/du-an');
-const hrefFor = (n: number) => (n === 1 ? base : cat ? `${base}/${n}` : l(`/du-an/trang/${n}`));
 ---
 <section class="pad under-nav"><Decor n="01 / 05" tag="HERO" first /><div class="wrap">
   <div class="page-head"><Breadcrumb items={[{ label: t('Trang chủ'), href: l('/') }, { label: t('Dự án') }]} /><h1>{t('Tất cả dự án')}</h1><p class="sub">{t('Toàn bộ sản phẩm mình đã thiết kế, sắp xếp từ mới nhất.')}</p></div>
   <div class="toolbar">
     <nav class="tabs" aria-label={t('Lọc theo loại')}><a href={l('/du-an')} aria-current={!cat ? 'page' : undefined} data-cursor-label={t('Xem tất cả dự án')}>{t('Tất cả')}</a>{CATEGORIES.map((c) => <a href={l(`/du-an/loai/${c.key}`)} aria-current={cat === c.key ? 'page' : undefined} data-cursor-label={t('Lọc dự án {name}', { name: c.label })}>{c.label}</a>)}</nav>
-    {list.length > 0 && <span>{t('Hiển thị {a} – {b} trong {n} dự án', { a: start + 1, b: start + items.length, n: list.length })}</span>}
+    {list.length > 0 && <span id="range" data-text={t('Hiển thị {a} – {b} trong {n} dự án', { n: list.length })}>{t('Hiển thị {a} – {b} trong {n} dự án', { a: 1, b: list.length, n: list.length })}</span>}
   </div>
-  <div class="grid">{items.map((p, i) => <ProjectCard project={p} eager={i < 4} />)}{list.length === 0 && <EmptyState><Button href={l('/du-an')}>{t('Xem tất cả dự án')}</Button></EmptyState>}</div>
-  <Pagination page={page} pages={pages} hrefFor={hrefFor} />
+  <div class="grid" id="projects" data-pc={PAGE_SIZE.pc} data-mobile={PAGE_SIZE.mobile}>{list.map((p, i) => <ProjectCard project={p} eager={i < 4} />)}{list.length === 0 && <EmptyState><Button href={l('/du-an')}>{t('Xem tất cả dự án')}</Button></EmptyState>}</div>
+  {list.length > 0 && <Pagination max={Math.ceil(list.length / PAGE_SIZE.mobile)} />}
 </div></section>
+{list.length > 0 && <script is:inline>
+  // Chạy ngay khi danh sách vừa có, trước khi trình duyệt vẽ, để thẻ của trang khác không loé lên
+  (() => {
+    const grid = document.getElementById('projects');
+    const cards = [...grid.querySelectorAll('.card')];
+    const pager = document.querySelector('.pager');
+    const range = document.getElementById('range');
+    const small = matchMedia('(max-width: 900px)');
+    let page = 1, size = 0;
+    const hrefFor = (n) => location.pathname + (n > 1 ? '?page=' + n : '');
+    const link = (a, n, on) => {
+      a.classList.toggle('off', !on);
+      if (on) { a.href = hrefFor(n); a.dataset.cursorLabel = a.dataset.label; a.removeAttribute('aria-disabled'); }
+      else { a.removeAttribute('href'); delete a.dataset.cursorLabel; a.setAttribute('aria-disabled', 'true'); }
+    };
+    const show = (n) => {
+      size = Number(small.matches ? grid.dataset.mobile : grid.dataset.pc);
+      const pages = Math.ceil(cards.length / size);
+      page = Math.min(pages, Math.max(1, Math.floor(n) || 1));
+      const start = (page - 1) * size;
+      cards.forEach((c, i) => { c.hidden = i < start || i >= start + size; });
+      range.textContent = range.dataset.text.replace('{a}', start + 1).replace('{b}', Math.min(start + size, cards.length));
+      pager.querySelectorAll('[data-step]').forEach((a) => { const to = page + Number(a.dataset.step); link(a, to, to >= 1 && to <= pages); });
+      pager.querySelectorAll('[data-page]').forEach((a) => {
+        const k = Number(a.dataset.page);
+        a.hidden = k > pages;
+        link(a, k, true);
+        if (k === page) { a.setAttribute('aria-current', 'page'); a.dataset.cursorLabel = a.dataset.labelOn; } else a.removeAttribute('aria-current');
+      });
+      pager.hidden = false;
+    };
+    const fromUrl = () => show(Number(new URLSearchParams(location.search).get('page')));
+    pager.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href]');
+      if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const to = a.dataset.page ? Number(a.dataset.page) : page + Number(a.dataset.step);
+      if (to === page) return;
+      show(to);
+      history.pushState(null, '', hrefFor(page));
+      document.querySelector('.toolbar').scrollIntoView();
+    });
+    addEventListener('popstate', fromUrl);
+    // Xoay máy hoặc đổi cỡ cửa sổ: giữ trang có dự án đầu tiên đang xem
+    small.addEventListener('change', () => {
+      show(Math.floor((page - 1) * size / Number(small.matches ? grid.dataset.mobile : grid.dataset.pc)) + 1);
+      history.replaceState(null, '', hrefFor(page));
+    });
+    fromUrl();
+  })();
+</script>}
