@@ -85,7 +85,7 @@ export const en: Record<string, string> = {
   'Ly cà phê đá trước hiên quán nhiều cây xanh': 'Iced coffee on a leafy café terrace', 'Góc phố nhiều cây và đèn lồng': 'A street corner with trees and lanterns',
   'Chân dung Trần Phúc Khánh': 'Portrait of Tran Phuc Khanh',
   'Xem Portfolio': 'View portfolio', 'Từ thiết kế web đến thiết kế sản phẩm': 'From web design to product design',
-  'Mình là Khánh, Product Designer. Mình học Digital Marketing tại Đại học FPT Đà Nẵng và bước vào nghề thiết kế từ năm 2020.': "I'm Khanh, a Product Designer. I studied Digital Marketing at FPT University in Da Nang and started working in design in 2020.",
+  'Mình là Khánh, Product Designer. Mình học Thương mại điện tử tại Đại học FPT Đà Nẵng và bước vào nghề thiết kế từ năm 2020.': "I'm Khanh, a Product Designer. I studied E-Commerce at FPT University in Da Nang and started working in design in 2020.",
   'Hơn 6 năm qua, mình đi từ website, landing page đến dashboard khách sạn, nền tảng giao dịch P2P và ứng dụng di động. Dự án nào mình cũng bắt đầu từ nghiên cứu người dùng, rồi mới đến giao diện.': 'Over the past 6+ years I have moved from websites and landing pages to hotel dashboards, P2P trading platforms and mobile apps. Every project starts with user research before any interface.',
   'Hiện mình làm song song cho hai công ty: Moebit, với các sản phẩm cho ACV và design system, và Lutech, dẫn dắt thiết kế ứng dụng di động.': 'I currently work with two companies at once: Moebit, on products for ACV and the design system, and Lutech, leading mobile app design.',
   'Hình minh hoạ: nhà thiết kế ngồi làm việc và nói Hi': 'Illustration: a designer at work saying Hi',

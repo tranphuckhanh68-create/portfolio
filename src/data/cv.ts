@@ -33,7 +33,7 @@ export const resume: Record<'vn' | 'en', Resume> = {
       { label: 'Công cụ', items: ['Figma', 'Photoshop', 'Illustrator', 'Claude'] },
       { label: 'Lĩnh vực', items: ['Tài chính', 'Hàng không', 'Sức khỏe', 'Giáo dục', 'Thể thao', 'Thể hình', 'Gaming'] },
     ],
-    eduLabel: 'Học vấn', edu: ['Đại học FPT Đà Nẵng', 'Ngành Digital Marketing, xếp loại Xuất sắc', 'Chứng chỉ Google trên Coursera'], linksLabel: 'Liên kết',
+    eduLabel: 'Học vấn', edu: ['Đại học FPT Đà Nẵng', 'Cao đẳng, ngành Thương mại điện tử, xếp loại Giỏi', 'Chứng chỉ Google trên Coursera'], linksLabel: 'Liên kết',
   },
   en: {
     name: 'Tran Phuc Khanh', title: 'Product Designer & Design Lead',
@@ -53,7 +53,7 @@ export const resume: Record<'vn' | 'en', Resume> = {
       { label: 'Tools', items: ['Figma', 'Photoshop', 'Illustrator', 'Claude'] },
       { label: 'Industries', items: ['Finance', 'Aviation', 'Health', 'Education', 'Sports', 'Bodybuilding', 'Gaming'] },
     ],
-    eduLabel: 'Education', edu: ['FPT University Da Nang', 'Digital Marketing, GPA: Excellent', 'Google certificates on Coursera'], linksLabel: 'Links',
+    eduLabel: 'Education', edu: ['FPT University Da Nang', 'Advanced Diploma in E-Commerce, Distinction', 'Google certificates on Coursera'], linksLabel: 'Links',
   },
 };
 
