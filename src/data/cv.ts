@@ -17,7 +17,7 @@ export const CERTS = 'https://www.linkedin.com/in/rintran/details/certifications
 export const resume: Record<'vn' | 'en', Resume> = {
   vn: {
     name: 'Trần Phúc Khánh', title: 'Product Designer & Design Lead',
-    contact: [['Email', 'tranphuckhanh68@gmail.com', 'mailto:tranphuckhanh68@gmail.com'], ['Điện thoại / Zalo', '(+84) 867 689 482', 'tel:+84867689482'], ['Telegram', '@axestudio68', 'https://t.me/axestudio68']],
+    contact: [['Email', 'tranphuckhanh68@gmail.com', 'mailto:tranphuckhanh68@gmail.com'], ['Điện thoại / Zalo', '(+84) 867 689 482', 'tel:+84867689482'], ['Telegram', '@axestudio68', 'https://t.me/axestudio68'], ['Portfolio', 'hanhthikve.netlify.app', 'https://hanhthikve.netlify.app/']],
     aboutLabel: 'Giới thiệu',
     about: 'Xin chào 🎉, mình là Trần Phúc Khánh, một Product Designer với hơn 6 năm kinh nghiệm trong các sản phẩm SaaS, ứng dụng di động, giao dịch P2P, web3 và hệ thống booking. Mình đi cùng sản phẩm từ nghiên cứu, luồng người dùng đến giao diện hoàn chỉnh, và xây design system giúp cả đội làm việc nhanh, nhất quán.',
     expLabel: 'Kinh nghiệm làm việc',
@@ -37,7 +37,7 @@ export const resume: Record<'vn' | 'en', Resume> = {
   },
   en: {
     name: 'Tran Phuc Khanh', title: 'Product Designer & Design Lead',
-    contact: [['Email', 'tranphuckhanh68@gmail.com', 'mailto:tranphuckhanh68@gmail.com'], ['Phone / Zalo', '(+84) 867 689 482', 'tel:+84867689482'], ['Telegram', '@axestudio68', 'https://t.me/axestudio68']],
+    contact: [['Email', 'tranphuckhanh68@gmail.com', 'mailto:tranphuckhanh68@gmail.com'], ['Phone / Zalo', '(+84) 867 689 482', 'tel:+84867689482'], ['Telegram', '@axestudio68', 'https://t.me/axestudio68'], ['Portfolio', 'hanhthikve.netlify.app', 'https://hanhthikve.netlify.app/']],
     aboutLabel: 'Profile',
     about: 'Hi 🎉, my name is Tran Phuc Khanh. I’m a Product Designer with 6+ years of experience across SaaS, mobile apps, P2P trading and booking platforms. I take products from research and user flows to polished UI, and build the design systems that keep teams fast and consistent.',
     expLabel: 'Experience',
