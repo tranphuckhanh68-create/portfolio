@@ -1,9 +1,26 @@
 ---
-// Ô ảnh: có ảnh thì hiện ảnh, chưa có thì hiện ô giữ chỗ
+// Ô ảnh: có video thì phát video lặp không tiếng (ảnh làm ảnh chờ), có ảnh thì hiện ảnh, chưa có thì hiện ô giữ chỗ
 import { dims, sized, srcset } from '../../lib/sanity';
 import { useI18n } from '../../i18n';
-interface Props { src?: string; alt?: string; caption?: string; width?: number; sizes?: string }
+interface Props { src?: string; video?: string; alt?: string; caption?: string; width?: number; sizes?: string }
 const { t } = useI18n(Astro.url);
-const { src, alt = '', caption, width = 1200, sizes = '(max-width: 900px) calc(100vw - 40px), 1040px' } = Astro.props;
+const { src, video, alt = '', caption, width = 1200, sizes = '(max-width: 900px) calc(100vw - 40px), 1040px' } = Astro.props;
 ---
-<figure><div class="shot">{src ? <img srcset={srcset(src, [.3, .5, .75, 1].map((k) => Math.round(width * k)))} sizes={sizes} src={sized(src, width)} {...dims(src)} alt={alt} loading="lazy" /> : <span class="ph">{t('[ ẢNH ]')}</span>}</div>{caption && <figcaption>{caption}</figcaption>}</figure>
+<figure><div class="shot">{video ? <video src={video} poster={src && sized(src, width)} muted loop playsinline preload="none" controls data-loop aria-label={alt} /> : src ? <img srcset={srcset(src, [.3, .5, .75, 1].map((k) => Math.round(width * k)))} sizes={sizes} src={sized(src, width)} {...dims(src)} alt={alt} loading="lazy" /> : <span class="ph">{t('[ ẢNH ]')}</span>}</div>{caption && <figcaption>{caption}</figcaption>}</figure>
+<script>
+  // Chỉ phát khi video nằm trong màn hình. Người dùng tắt hiệu ứng chuyển động thì để ảnh chờ và nút phát.
+  const videos = document.querySelectorAll<HTMLVideoElement>('video[data-loop]');
+  if (videos.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const paused = new WeakSet<HTMLVideoElement>(); // người dùng tự bấm dừng thì không tự phát lại
+    const seen = new IntersectionObserver((list) => list.forEach(({ target, isIntersecting }) => {
+      const v = target as HTMLVideoElement;
+      if (isIntersecting) { if (!paused.has(v)) v.play().catch(() => {}); } else v.pause();
+      v.dataset.in = String(isIntersecting);
+    }), { threshold: .25 });
+    videos.forEach((v) => {
+      v.addEventListener('pause', () => { if (v.dataset.in === 'true') paused.add(v); });
+      v.addEventListener('play', () => paused.delete(v));
+      seen.observe(v);
+    });
+  }
+</script>

@@ -1,11 +1,14 @@
 export type Shot = { src?: string; alt?: string; caption?: string };
 export type Block =
   | { type: 'section'; title: string; text?: string }
-  | { type: 'image'; src?: string; alt?: string; caption?: string }
+  | { type: 'image'; src?: string; video?: string; alt?: string; caption?: string }
   | { type: 'pair'; items: Shot[] }
   | { type: 'gallery'; items: Shot[] }
   | { type: 'quote'; text: string; by?: string }
-  | { type: 'links'; items: ProjectDoc[] };
+  | { type: 'links'; items: ProjectDoc[] }
+  | { type: 'stats'; items: Stat[] };
+/** Một con số nổi bật, ví dụ { value: '+8%', label: 'Lượt truy cập' } */
+export type Stat = { value: string; label: string; note?: string };
 /** Tệp đính kèm dự án: SRS, user story, bảng số liệu… */
 export type ProjectDoc = { url: string; filename?: string; title?: string; description?: string };
 export type Category = 'mobile' | 'web' | 'icon';

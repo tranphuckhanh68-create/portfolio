@@ -26,7 +26,7 @@ export const sectionBlock = defineType({
   ],
   preview: { select: { title: 'title', subtitle: 'text' } },
 });
-export const imageBlock = defineType({ name: 'imageBlock', title: 'Một ảnh lớn', type: 'object', fields: shotFields, preview: { select: { title: 'caption', media: 'image' }, prepare: (v) => ({ ...v, title: v.title || 'Ảnh lớn' }) } });
+export const imageBlock = defineType({ name: 'imageBlock', title: 'Một ảnh lớn hoặc video lặp', type: 'object', fields: [...shotFields, defineField({ name: 'video', title: 'Video lặp (không bắt buộc)', type: 'file', options: { accept: 'video/mp4' }, description: 'MP4 16:9, không tiếng, nên dưới 3 MB. Có video thì ảnh ở trên làm ảnh chờ.' })], preview: { select: { title: 'caption', media: 'image' }, prepare: (v) => ({ ...v, title: v.title || 'Ảnh lớn' }) } });
 export const pairBlock = defineType({
   name: 'pairBlock', title: 'Hai ảnh cạnh nhau (trước / sau)', type: 'object',
   fields: [defineField({ name: 'items', title: 'Ảnh', type: 'array', of: [shot], validation: (r) => r.length(2) })],
@@ -56,6 +56,23 @@ export const linksBlock = defineType({
     preview: { select: { title: 'title', subtitle: 'url' } },
   })] })],
   preview: { select: { items: 'items' }, prepare: ({ items }) => ({ title: `Đường dẫn (${items?.length ?? 0})` }) },
+});
+
+export const statsBlock = defineType({
+  name: 'statsBlock', title: 'Con số nổi bật (chạy từ 0)', type: 'object',
+  fields: [defineField({ name: 'items', title: 'Con số', type: 'array', validation: (r) => r.min(2).max(4), of: [defineArrayMember({
+    type: 'object', name: 'stat', title: 'Con số',
+    fields: [
+      defineField({ name: 'value', title: 'Con số', type: 'string', description: 'Ví dụ: 13,7 triệu hoặc +8%', validation: (r) => r.required().max(16) }),
+      en('value', 'Con số'),
+      defineField({ name: 'label', title: 'Là số gì', type: 'string', validation: (r) => r.required().max(80) }),
+      en('label', 'Là số gì'),
+      defineField({ name: 'note', title: 'Ghi chú nhỏ', type: 'string', validation: (r) => r.max(120) }),
+      en('note', 'Ghi chú nhỏ'),
+    ],
+    preview: { select: { title: 'value', subtitle: 'label' } },
+  })] })],
+  preview: { select: { items: 'items' }, prepare: ({ items }) => ({ title: `Con số nổi bật (${items?.length ?? 0})` }) },
 });
 
 // ---------- Khối chỉ dùng trong bài viết ----------
