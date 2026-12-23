@@ -19,5 +19,5 @@ const stores = p.stores?.length ? p.stores : [...(/ios|iphone|ipad/i.test(platfo
   <div class="chips"><Chip>{catLabel(p.category)}</Chip>{(p.tags ?? []).slice(0, 2).map((t) => <Chip>{t}</Chip>)}</div>
   <h3>{p.title}</h3>
   <p>{p.summary}</p>
-  <div class="store"><span>{p.status}</span>{stores.length > 0 && <div class="store-icons">{stores.map((s) => <Icon name={s} />)}</div>}</div>
+  <div class="store"><span>{p.status}</span>{stores.length > 0 && <div class="store-icons">{stores.map((s) => <Icon name={s === 'live' ? 'google-color' : s} />)}</div>}</div>
 </a>

@@ -17,13 +17,13 @@ export type Project = {
   /** Ảnh bìa: thẻ dự án (PC, mobile) và đầu trang dự án (PC, mobile) */
   cardCover?: string; cardCoverMobile?: string; cover?: string; coverMobile?: string;
   status?: string; role?: string; period?: string; platform?: string; team?: string; tools?: string;
-  demoUrl?: string; stores?: ('apple' | 'ch-play')[]; appStoreUrl?: string; chPlayUrl?: string; figmaUrl?: string; figmaTitle?: string;
+  demoUrl?: string; stores?: ('apple' | 'ch-play' | 'live')[]; appStoreUrl?: string; chPlayUrl?: string; liveUrl?: string; figmaUrl?: string; figmaTitle?: string;
   githubRepo?: string; githubDescription?: string; githubLanguage?: string;
   documents?: ProjectDoc[];
   results?: { value: string; label: string }[]; body?: Block[];
 };
 export const CATEGORIES: { key: Category; label: string }[] = [
-  { key: 'mobile', label: 'Mobile app' }, { key: 'web', label: 'Web app' }, { key: 'icon', label: 'Icon system' },
+  { key: 'web', label: 'Web app' }, { key: 'mobile', label: 'Mobile app' }, { key: 'icon', label: 'Icon system' },
 ];
 export const catLabel = (c: Category) => CATEGORIES.find((x) => x.key === c)?.label ?? c;
 /** Số dự án mỗi trang ở trang tổng quan; mobile là màn hình rộng tối đa 900px */

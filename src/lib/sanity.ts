@@ -17,7 +17,7 @@ const shot = `{ "src": image.asset->url, ${tr('alt', 'caption')} }`;
 const query = `*[_type == "project" && defined(slug.current)] | order(coalesce(order, 999) asc, year desc, _createdAt desc) {
   title, "slug": slug.current, category, tags, year, featured, ${tr('summary', 'status', 'role', 'team', 'githubDescription')},
   ${img('cardCover')}, ${img('cardCoverMobile')}, ${img('cover')}, ${img('coverMobile')},
-  period, platform, tools, demoUrl, stores, appStoreUrl, chPlayUrl, figmaUrl, figmaTitle, githubRepo, githubLanguage,
+  period, platform, tools, demoUrl, stores, appStoreUrl, chPlayUrl, liveUrl, figmaUrl, figmaTitle, githubRepo, githubLanguage,
   "documents": documents[defined(file.asset)]{ "url": file.asset->url, "filename": file.asset->originalFilename, title, ${tr('description')} },
   results[]{ ${tr('value', 'label')} },
   body[]{

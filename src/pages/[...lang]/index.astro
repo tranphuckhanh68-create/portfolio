@@ -106,7 +106,7 @@ const exp = t([
   const start = document.getElementById(`tab-${new URLSearchParams(location.search).get('tab')}`);
   if (start) select(start);
   // Nút trong Empty state: mở tab Mobile app ngay tại chỗ (không có JavaScript thì link dẫn sang trang lọc)
-  document.querySelectorAll('#du-an .empty a').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); pick(tabs[0]); tabs[0].focus(); }));
+  document.querySelectorAll('#du-an .empty a').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); const mobile = document.getElementById('tab-mobile')!; pick(mobile); mobile.focus(); }));
   tabs.forEach((tab, i) => {
     tab.addEventListener('click', () => pick(tab));
     tab.addEventListener('keydown', (e) => {
