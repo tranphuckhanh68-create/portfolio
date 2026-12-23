@@ -75,7 +75,7 @@ export const project = defineType({
         ],
         preview: { select: { title: 'title', file: 'file.asset.originalFilename', subtitle: 'description' }, prepare: ({ title, file, subtitle }) => ({ title: title || file, subtitle }) } })] }),
     defineField({ name: 'body', title: 'Nội dung bài', type: 'array', group: 'body', description: 'Bắt đầu bằng một "Phần mới", rồi thêm ảnh hoặc trích dẫn bên dưới nó',
-      of: [defineArrayMember({ type: 'sectionBlock' }), defineArrayMember({ type: 'imageBlock' }), defineArrayMember({ type: 'pairBlock' }), defineArrayMember({ type: 'galleryBlock' }), defineArrayMember({ type: 'quoteBlock' })] }),
+      of: [defineArrayMember({ type: 'sectionBlock' }), defineArrayMember({ type: 'imageBlock' }), defineArrayMember({ type: 'pairBlock' }), defineArrayMember({ type: 'galleryBlock' }), defineArrayMember({ type: 'quoteBlock' }), defineArrayMember({ type: 'linksBlock' })] }),
     defineField({ name: 'results', title: 'Kết quả (tối đa 3 ô)', type: 'array', group: 'body', validation: (r) => r.max(3),
       of: [defineArrayMember({ type: 'object', name: 'result', fields: [defineField({ name: 'value', title: 'Con số', type: 'string', validation: (r) => r.required() }), defineField({ name: 'label', title: 'Diễn giải', type: 'string', validation: (r) => r.required() }), defineField({ name: 'valueEn', title: 'Con số (tiếng Anh)', type: 'string' }), defineField({ name: 'labelEn', title: 'Diễn giải (tiếng Anh)', type: 'string' })], preview: { select: { title: 'value', subtitle: 'label' } } })] }),
   ],

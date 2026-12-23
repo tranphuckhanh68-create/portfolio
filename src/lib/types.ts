@@ -4,7 +4,8 @@ export type Block =
   | { type: 'image'; src?: string; alt?: string; caption?: string }
   | { type: 'pair'; items: Shot[] }
   | { type: 'gallery'; items: Shot[] }
-  | { type: 'quote'; text: string; by?: string };
+  | { type: 'quote'; text: string; by?: string }
+  | { type: 'links'; items: ProjectDoc[] };
 /** Tệp đính kèm dự án: SRS, user story, bảng số liệu… */
 export type ProjectDoc = { url: string; filename?: string; title?: string; description?: string };
 export type Category = 'mobile' | 'web' | 'icon';

@@ -42,6 +42,21 @@ export const quoteBlock = defineType({
   fields: [defineField({ name: 'text', title: 'Câu trích', type: 'text', rows: 3, validation: (r) => r.required() }), en('text', 'Câu trích', 3), defineField({ name: 'by', title: 'Của ai', type: 'string' }), en('by', 'Của ai')],
   preview: { select: { title: 'text', subtitle: 'by' } },
 });
+export const linksBlock = defineType({
+  name: 'linksBlock', title: 'Đường dẫn tài liệu (README, trang web)', type: 'object',
+  fields: [defineField({ name: 'items', title: 'Đường dẫn', type: 'array', validation: (r) => r.min(1), of: [defineArrayMember({
+    type: 'object', name: 'docLink', title: 'Đường dẫn',
+    fields: [
+      defineField({ name: 'title', title: 'Tên hiển thị', type: 'string', validation: (r) => r.required() }),
+      en('title', 'Tên hiển thị'),
+      defineField({ name: 'url', title: 'Link', type: 'url', description: 'Trang phải mở được khi không đăng nhập', validation: (r) => r.required() }),
+      defineField({ name: 'description', title: 'Mô tả ngắn', type: 'string', validation: (r) => r.max(120) }),
+      en('description', 'Mô tả ngắn'),
+    ],
+    preview: { select: { title: 'title', subtitle: 'url' } },
+  })] })],
+  preview: { select: { items: 'items' }, prepare: ({ items }) => ({ title: `Đường dẫn (${items?.length ?? 0})` }) },
+});
 
 // ---------- Khối chỉ dùng trong bài viết ----------
 export const textBlock = defineType({ name: 'textBlock', title: 'Đoạn văn', type: 'object', fields: [defineField({ name: 'text', title: 'Nội dung', type: 'text', rows: 4, validation: (r) => r.required() })], preview: { select: { title: 'text' } } });

@@ -21,8 +21,9 @@ const query = `*[_type == "project" && defined(slug.current)] | order(coalesce(o
   "documents": documents[defined(file.asset)]{ "url": file.asset->url, "filename": file.asset->originalFilename, title, ${tr('description')} },
   results[]{ ${tr('value', 'label')} },
   body[]{
-    "type": select(_type == "sectionBlock" => "section", _type == "imageBlock" => "image", _type == "pairBlock" => "pair", _type == "galleryBlock" => "gallery", _type == "quoteBlock" => "quote"),
-    ${tr('title', 'text', 'by', 'caption', 'alt')}, "src": image.asset->url, items[]${shot}
+    "type": select(_type == "sectionBlock" => "section", _type == "imageBlock" => "image", _type == "pairBlock" => "pair", _type == "galleryBlock" => "gallery", _type == "quoteBlock" => "quote", _type == "linksBlock" => "links"),
+    ${tr('title', 'text', 'by', 'caption', 'alt')}, "src": image.asset->url,
+    "items": select(_type == "linksBlock" => items[]{ url, ${tr('title', 'description')} }, items[]${shot})
   }
 }`;
 
