@@ -25,7 +25,7 @@ export const en: Record<string, string> = {
   'Về trang trước': 'Previous page', 'Sang trang sau': 'Next page', 'Về trang {name}': 'Back to {name}', 'Lên đầu trang': 'Back to top', 'Về trang tất cả bài viết': 'Back to all articles',
   'Mở bản chạy thử': 'Open live demo',
 
-  'Tài liệu liên quan': 'Related documents', 'Phần tài liệu SRS hoặc user story từ các bên.': 'SRS or user story documents from each side.', 'Mở tài liệu': 'Open document', 'Mở tài liệu {ten}': 'Open document {ten}',
+  'Tài liệu liên quan': 'Related documents', 'Tài liệu mình tổng hợp thêm từ nguồn công khai.': 'Extra documents I compiled from public sources.', 'Mở tài liệu': 'Open document', 'Mở tài liệu {ten}': 'Open document {ten}',
 
   // Trang chủ
   'Bạn muốn xem một *ý tưởng*': 'Want to see how an *idea*', 'thành hình ra sao?': 'takes shape?',
@@ -89,15 +89,15 @@ export const en: Record<string, string> = {
   'Xem Portfolio': 'View portfolio', 'Từ thiết kế web đến thiết kế sản phẩm': 'From web design to product design',
   'Mình là Khánh, Product Designer. Mình học Thương mại điện tử tại Đại học FPT Đà Nẵng và bước vào nghề thiết kế từ năm 2020.': "I'm Khanh, a Product Designer. I studied E-Commerce at FPT University in Da Nang and started working in design in 2020.",
   'Hơn 6 năm qua, mình đi từ website, landing page đến dashboard khách sạn, nền tảng giao dịch P2P và ứng dụng di động. Dự án nào mình cũng bắt đầu từ nghiên cứu người dùng, rồi mới đến giao diện.': 'Over the past 6+ years I have moved from websites and landing pages to hotel dashboards, P2P trading platforms and mobile apps. Every project starts with user research before any interface.',
-  'Hiện mình làm song song cho hai công ty: Moebit, với các sản phẩm cho ACV và design system, và Lutech, dẫn dắt thiết kế ứng dụng di động.': 'I currently work with two companies at once: Moebit, on products for ACV and the design system, and Lutech, leading mobile app design.',
+  'Hiện mình làm song song cho hai công ty: Moebit, với các sản phẩm cho ACV và design system, và Lutech, dẫn dắt thiết kế ứng dụng di động. Ở cả hai nơi, mình giữ vai trò chủ chốt trong dự án rebranding, chạy A/B Testing, thiết kế theo chuẩn Accessibility (WCAG) và đánh giá sản phẩm sau khi ra mắt bằng Task Success Rate, Completion Time, Error Rate và Drop-off Rate.': 'I currently work with two companies at once: Moebit, on products for ACV and the design system, and Lutech, leading mobile app design. At both, I play a key role in rebranding, run A/B tests, design to Accessibility (WCAG) standards and evaluate products after launch with Task Success Rate, Completion Time, Error Rate and Drop-off Rate.',
   'Hình minh hoạ: nhà thiết kế ngồi làm việc và nói Hi': 'Illustration: a designer at work saying Hi',
   'Hành trình <span class="hl">của mình</span>': 'My <span class="hl">journey</span>',
   'Mỗi chặng dạy mình một điều khác nhau về thiết kế.': 'Each stage taught me something different about design.',
   'Bắt đầu': 'Getting started', 'Thiết kế website từ nghiên cứu đến UI, học visual design và UX cùng mentor.': 'Designed websites from research to UI, learning visual design and UX with a mentor.',
   'Đi sâu vào UX': 'Going deeper into UX', 'Làm landing page chuẩn SEO và dashboard khách sạn: quản lý phòng, đặt dịch vụ F&B.': 'Built SEO-ready landing pages and hotel dashboards: room management and F&B ordering.',
   'Làm sản phẩm': 'Building products', 'Thiết kế SaaS, nền tảng P2P và xây design system cho cả đội.': 'Designed SaaS and P2P platforms, and built the team design system.',
-  'Dẫn dắt đội nhóm': 'Leading a team', 'Định hướng visual và quản lý đội thiết kế các ứng dụng iOS, Android.': 'Set the visual direction and managed the design team for iOS and Android apps.',
-  'Làm việc từ xa': 'Working remotely', 'Thiết kế trải nghiệm đổi điểm tại sân bay và các cổng quản trị cho ACV.': 'Designing the airport points redemption experience and admin portals for ACV.',
+  'Dẫn dắt đội nhóm': 'Leading a team', 'Dẫn dắt rebranding và đội thiết kế ứng dụng iOS, Android, chạy A/B Testing và đo kết quả sau khi ra mắt.': 'Leading the rebranding and the design team for iOS and Android apps, running A/B tests and measuring results after launch.',
+  'Làm việc từ xa': 'Working remotely', 'Giữ vai trò chủ chốt trong dự án rebranding, thiết kế đổi điểm tại sân bay và cổng quản trị cho ACV theo chuẩn WCAG.': 'Played a key role in the rebranding and designed WCAG-compliant airport points redemption and admin portals for ACV.',
   'Cách mình': 'How I', 'làm việc': 'work', 'Bốn điều mình giữ trong mọi dự án, dù làm một mình hay cùng đội.': 'Four things I hold to in every project, solo or with a team.',
   'Hiểu người dùng trước': 'Understand users first', 'Từ lời kể của người dùng, mình tìm ra vấn đề thật sự rồi mới chọn cơ hội cho sản phẩm.': 'I find the real problem in what users tell me, then choose the product opportunity.',
   'Xây hệ thống dùng lâu dài': 'Build systems that last', 'Design token, component và guideline rõ ràng để mọi sản phẩm luôn nhất quán.': 'Clear design tokens, components and guidelines keep every product consistent.',

@@ -37,7 +37,7 @@ const jsonLd = projectLd(p, site, absolute(Astro.url.pathname, site), lang, desc
 const next = all.filter((x) => x.slug !== p.slug).slice(0, 4);
 const parts: (Part & { kind?: 'figma' | 'github' | 'docs' | 'results' })[] = groupParts(p.body, t('Tổng quan'));
 // Mã nguồn rồi tới tài liệu đứng đầu bài, trước Bối cảnh
-if (p.documents?.length) parts.unshift({ title: t('Tài liệu liên quan'), kind: 'docs', text: t('Phần tài liệu SRS hoặc user story từ các bên.'), blocks: [] });
+if (p.documents?.length) parts.unshift({ title: t('Tài liệu liên quan'), kind: 'docs', text: t('Tài liệu mình tổng hợp thêm từ nguồn công khai.'), blocks: [] });
 if (p.githubRepo) parts.unshift({ title: t('Mã nguồn'), kind: 'github', text: t('Mã nguồn của dự án được để công khai trên GitHub.'), blocks: [] });
 if (p.figmaUrl || p.figmaTitle) parts.push({ title: t('File thiết kế'), kind: 'figma', blocks: [] });
 if (p.results?.length) parts.push({ title: t('Kết quả'), kind: 'results', blocks: [] });
