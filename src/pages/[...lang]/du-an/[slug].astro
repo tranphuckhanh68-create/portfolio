@@ -12,6 +12,7 @@ import BackLink from '../../../components/molecules/BackLink.astro';
 import Blocks from '../../../components/molecules/Blocks.astro';
 import Toc from '../../../components/molecules/Toc.astro';
 import FigmaEmbed from '../../../components/molecules/FigmaEmbed.astro';
+import DocList from '../../../components/molecules/DocList.astro';
 import GithubRepoCard from '../../../components/molecules/GithubRepoCard.astro';
 import ProjectBar from '../../../components/molecules/ProjectBar.astro';
 import ProjectCard from '../../../components/molecules/ProjectCard.astro';
@@ -34,8 +35,9 @@ const description = projectDescription(p, raw.find((x) => x.slug === p.slug)!, l
 const image = p.cover || p.cardCover || p.coverMobile || p.cardCoverMobile;
 const jsonLd = projectLd(p, site, absolute(Astro.url.pathname, site), lang, description, new URL(shareImage(image), site).href, t, l);
 const next = all.filter((x) => x.slug !== p.slug).slice(0, 4);
-const parts: (Part & { kind?: 'figma' | 'github' | 'results' })[] = groupParts(p.body, t('Tổng quan'));
-// Mã nguồn đứng đầu bài, trước Bối cảnh
+const parts: (Part & { kind?: 'figma' | 'github' | 'docs' | 'results' })[] = groupParts(p.body, t('Tổng quan'));
+// Mã nguồn rồi tới tài liệu đứng đầu bài, trước Bối cảnh
+if (p.documents?.length) parts.unshift({ title: t('Tài liệu liên quan'), kind: 'docs', text: t('Phần tài liệu SRS hoặc user story từ các bên.'), blocks: [] });
 if (p.githubRepo) parts.unshift({ title: t('Mã nguồn'), kind: 'github', text: t('Mã nguồn của dự án được để công khai trên GitHub.'), blocks: [] });
 if (p.figmaUrl || p.figmaTitle) parts.push({ title: t('File thiết kế'), kind: 'figma', blocks: [] });
 if (p.results?.length) parts.push({ title: t('Kết quả'), kind: 'results', blocks: [] });
@@ -62,6 +64,7 @@ if (p.results?.length) parts.push({ title: t('Kết quả'), kind: 'results', bl
           <Blocks blocks={s.blocks} />
           {s.kind === 'figma' && <FigmaEmbed url={p.figmaUrl} title={p.figmaTitle} />}
           {s.kind === 'github' && <GithubRepoCard repo={p.githubRepo!} description={p.githubDescription} language={p.githubLanguage} />}
+          {s.kind === 'docs' && <DocList docs={p.documents!} />}
           {s.kind === 'results' && <div class="results">{p.results!.map((r) => <ResultTile {...r} />)}</div>}
         </section>
       ))}

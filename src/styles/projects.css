@@ -611,6 +611,83 @@ figcaption {
   margin-right: 8px;
 }
 
+.doc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  list-style: none;
+  padding: 0;
+}
+
+.doc-list a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 28px;
+  border-radius: 24px;
+  background: var(--n200);
+  transition: background .15s;
+}
+
+.doc-list a:hover {
+  background: var(--n300);
+}
+
+.doc-ic {
+  position: relative;
+  flex: none;
+  margin-left: 8px;
+}
+
+.doc-ic i {
+  position: absolute;
+  left: -8px;
+  bottom: 6px;
+  min-width: 40px;
+  padding: 0 5px;
+  border-radius: 4px;
+  color: #fff;
+  font: 700 11px/18px var(--font);
+  letter-spacing: .02em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.doc-tx {
+  flex: 1;
+  min-width: 0;
+}
+
+.doc-tx b {
+  display: block;
+  font: 500 18px/1.4 "JetBrains Mono", monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.doc-tx small {
+  display: block;
+  margin-top: 2px;
+  color: var(--n700);
+  font-size: 14px;
+}
+
+.doc-go {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--n300);
+  display: grid;
+  place-items: center;
+  transition: background .15s;
+}
+
+.doc-list a:hover .doc-go {
+  background: var(--n400);
+}
+
 .results {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -779,6 +856,26 @@ figcaption {
 
   .repo .top .btn {
     width: 100%;
+  }
+
+  .doc-list a {
+    gap: 12px;
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  .doc-tx b {
+    font: 500 14px/1.4 var(--font);
+  }
+
+  .doc-tx small {
+    font-size: 13px;
+  }
+
+  .doc-go {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
   }
 
   .nf {

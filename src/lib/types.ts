@@ -5,6 +5,8 @@ export type Block =
   | { type: 'pair'; items: Shot[] }
   | { type: 'gallery'; items: Shot[] }
   | { type: 'quote'; text: string; by?: string };
+/** Tệp đính kèm dự án: SRS, user story, bảng số liệu… */
+export type ProjectDoc = { url: string; filename?: string; title?: string; description?: string };
 export type Category = 'mobile' | 'web' | 'icon';
 export type Project = {
   title: string; slug: string; summary: string; category: Category; tags?: string[]; year?: string; featured?: boolean;
@@ -13,6 +15,7 @@ export type Project = {
   status?: string; role?: string; period?: string; platform?: string; team?: string; tools?: string;
   demoUrl?: string; stores?: ('apple' | 'ch-play')[]; appStoreUrl?: string; chPlayUrl?: string; figmaUrl?: string; figmaTitle?: string;
   githubRepo?: string; githubDescription?: string; githubLanguage?: string;
+  documents?: ProjectDoc[];
   results?: { value: string; label: string }[]; body?: Block[];
 };
 export const CATEGORIES: { key: Category; label: string }[] = [

@@ -1,6 +1,6 @@
 ---
 // Icon nét dùng chung
-interface Props { name: 'arrow' | 'back' | 'up' | 'prev' | 'next' | 'link' | 'out' | 'figma' | 'github' | 'apple' | 'ch-play' | 'mail' | 'phone' | 'send' | 'close' | 'discord' | 'external' | 'linkedin' | 'behance' | 'facebook' | 'google'; size?: number }
+interface Props { name: 'arrow' | 'back' | 'up' | 'prev' | 'next' | 'link' | 'out' | 'figma' | 'github' | 'apple' | 'ch-play' | 'mail' | 'phone' | 'send' | 'close' | 'discord' | 'external' | 'open' | 'linkedin' | 'behance' | 'facebook' | 'google'; size?: number }
 const { name, size = 20 } = Astro.props;
 const stroke: Record<string, string> = { arrow: 'M4 10h12M11 5l5 5-5 5', back: 'M16 10H4M9 5l-5 5 5 5', up: 'M10 16V4M5 9l5-5 5 5', prev: 'M12 5l-5 5 5 5', next: 'M8 5l5 5-5 5', out: 'M7 13l6-6M8 7h5v5', link: 'M8 12l4-4M7 9l-1.500 1.500a2.800 2.800 0 004 4L11 13M13 11l1.500-1.500a2.800 2.800 0 00-4-4L9 7' };
 // Icon trên khung 24
@@ -9,6 +9,7 @@ const line24: Record<string, string> = {
   phone: 'M5 4H9L10.6 8.2L8.4 9.8C9.6 12.35 11.65 14.41 14.2 15.6L15.8 13.4L20 15V19A1.6 1.6 0 0118.3 20.6C10.3 20.2 3.8 13.7 3.4 5.7A1.6 1.6 0 015 4Z',
   send: 'M9 13.2L3 11L21 4L17 19L11 14.5L18 7L9 13.2ZM9 13.2V19L12 15.8',
   close: 'M6 6l12 12M18 6L6 18',
+  open: 'M11 4H6a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2v-5M15 4h5v5M20 4l-9 9',
 };
 const solid24: Record<string, string> = {
   external: 'M11.24 2.01c.09 0 .19-.02.26.02.06.2.01 1.53.03 1.83-1.41.03-2.94 0-4.36 0H4.8c-.24.01-.53 0-.71.18-.17.16-.23.41-.23.63v14.68c.03.21.01.38.17.54.22.23.46.23.77.23h13.01c.55 0 1.13.02 1.69 0 .76-.04.64-.98.64-1.5v-6.14c.62-.01 1.23-.01 1.85 0-.03.51 0 1.24 0 1.77v3.34c0 .75.05 1.73-.08 2.44a2.4 2.4 0 01-2 1.91c-.61.09-1.4.05-2.02.05H4.61a2.5 2.5 0 01-2.56-2.1c-.07-.45-.04-1.49-.04-1.99V4.55a2.6 2.6 0 012.03-2.49c.38-.07.88-.05 1.27-.05h5.93ZM14.3 2.01c1.99-.03 3.99.01 5.98 0 .47 0 .96-.01 1.43 0 .09 0 .19-.02.26.02.04.08.02 1.38.02 1.57v6.09c-.4.01-1.04.02-1.44 0h-.42c.03-.38.01-1.09.01-1.5V5.18c-.56.51-1.17 1.15-1.71 1.69l-5.69 5.69c-.46.46-1.04 1.01-1.47 1.49l-1.31-1.31c.24-.28.73-.75 1.01-1.03l7.86-7.85c-1.11.04-2.28-.01-3.39.01-.37.01-.77-.02-1.14 0 .04-.49.01-1.34 0-1.86Z',

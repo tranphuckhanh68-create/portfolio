@@ -25,6 +25,8 @@ export const en: Record<string, string> = {
   'Về trang trước': 'Previous page', 'Sang trang sau': 'Next page', 'Về trang {name}': 'Back to {name}', 'Lên đầu trang': 'Back to top', 'Về trang tất cả bài viết': 'Back to all articles',
   'Mở bản chạy thử': 'Open live demo',
 
+  'Tài liệu liên quan': 'Related documents', 'Phần tài liệu SRS hoặc user story từ các bên.': 'SRS or user story documents from each side.', 'Mở tài liệu': 'Open document', 'Mở tài liệu {ten}': 'Open document {ten}',
+
   // Trang chủ
   'Bạn muốn xem một *ý tưởng*': 'Want to see how an *idea*', 'thành hình ra sao?': 'takes shape?',
   'Mình biến điều *phức tạp*': 'I turn *complex* problems', 'thành giao diện dễ dùng.': 'into simple interfaces.',

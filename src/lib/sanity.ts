@@ -18,6 +18,7 @@ const query = `*[_type == "project" && defined(slug.current)] | order(coalesce(o
   title, "slug": slug.current, category, tags, year, featured, ${tr('summary', 'status', 'role', 'team', 'githubDescription')},
   ${img('cardCover')}, ${img('cardCoverMobile')}, ${img('cover')}, ${img('coverMobile')},
   period, platform, tools, demoUrl, stores, appStoreUrl, chPlayUrl, figmaUrl, figmaTitle, githubRepo, githubLanguage,
+  "documents": documents[defined(file.asset)]{ "url": file.asset->url, "filename": file.asset->originalFilename, title, ${tr('description')} },
   results[]{ ${tr('value', 'label')} },
   body[]{
     "type": select(_type == "sectionBlock" => "section", _type == "imageBlock" => "image", _type == "pairBlock" => "pair", _type == "galleryBlock" => "gallery", _type == "quoteBlock" => "quote"),

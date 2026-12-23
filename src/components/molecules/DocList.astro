@@ -1,0 +1,20 @@
+---
+// Tài liệu liên quan: mỗi dòng một tệp, bấm vào dòng để mở hoặc tải
+import Icon from '../atoms/Icon.astro';
+import { docUrl, fileParts } from '../../lib/docs';
+import { useI18n } from '../../i18n';
+import type { ProjectDoc } from '../../lib/types';
+interface Props { docs: ProjectDoc[] }
+const { t } = useI18n(Astro.url);
+const { docs } = Astro.props;
+// Màu nhãn theo loại tệp
+const COLORS: Record<string, string> = { xls: '#3f9257', xlsx: '#3f9257', csv: '#3f9257', doc: '#2f6fd0', docx: '#2f6fd0', pdf: '#d0402f', ppt: '#c8591c', pptx: '#c8591c' };
+---
+<ul class="doc-list">{docs.map((d) => {
+  const { name, ext } = fileParts(d);
+  return <li><a href={docUrl(d)} target="_blank" rel="noopener" aria-label={t('Mở tài liệu {ten}', { ten: name })} data-cursor-label={t('Mở tài liệu')}>
+    <span class="doc-ic" aria-hidden="true"><svg width="40" height="48" viewBox="0 0 40 48" fill="none"><path d="M6 .5h20.500L39.500 13.500V42a5.500 5.500 0 01-5.500 5.500H6A5.500 5.500 0 01.500 42V6A5.500 5.500 0 016 .5z" fill="#fff" stroke="#e4e4e4"/><path d="M26.500 .5L39.500 13.500H30a3.500 3.500 0 01-3.500-3.500V.5z" fill="#d9d9d9"/></svg><i style={`background:${COLORS[ext] ?? '#565656'}`}>{ext || 'file'}</i></span>
+    <span class="doc-tx"><b>{name}</b>{d.description && <small>{d.description}</small>}</span>
+    <span class="doc-go"><Icon name="open" size={24} /></span>
+  </a></li>;
+})}</ul>
