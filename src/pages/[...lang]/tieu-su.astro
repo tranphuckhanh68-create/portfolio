@@ -5,9 +5,9 @@ import Decor from '../../components/atoms/Decor.astro';
 import Button from '../../components/atoms/Button.astro';
 import EmailButton from '../../components/atoms/EmailButton.astro';
 import CvButton from '../../components/atoms/CvButton.astro';
+import Socials from '../../components/atoms/Socials.astro';
 import Breadcrumb from '../../components/molecules/Breadcrumb.astro';
 import SectionHeader from '../../components/molecules/SectionHeader.astro';
-import { LINKS } from '../../data/site';
 import { inBothLangs, useI18n } from '../../i18n';
 export const getStaticPaths = () => inBothLangs();
 const { t, l } = useI18n(Astro.url);
@@ -35,13 +35,15 @@ const rules = t([
     <img class="ph2" src="/img/photo-left.webp" alt={t('Góc phố nhiều cây và đèn lồng')} />
     <img class="ph3" src="/img/portrait.webp" alt={t('Chân dung Trần Phúc Khánh')} />
   </div></div>
-  <h1>{t('Trần Phúc Khánh')}</h1><Button type="brand" href={LINKS.behance}>{t('Xem Portfolio')}</Button>
+  <Socials hero facebook />
+  <h1>{t('Trần Phúc Khánh')}</h1>
+  <p class="sub">{t('Xin chào! Mình là một Product Designer. Mình học Thương mại điện tử tại Đại học FPT Đà Nẵng và bước vào nghề thiết kế từ năm 2020.')}</p>
+  <div class="row cta"><CvButton type="brand" /><Button href={l('/du-an')} label={t('Xem tất cả dự án')}>{t('Xem dự án')}</Button><EmailButton /></div>
 </div></section>
 
 <section class="bio-sec"><Decor n="02 / 05" mn="02 / 04" tag="STORY" /><div class="wrap inset story">
   <div>
     <h2>{t('Từ thiết kế web đến thiết kế sản phẩm')}</h2>
-    <p class="big">{t('Mình là Khánh, Product Designer. Mình học Thương mại điện tử tại Đại học FPT Đà Nẵng và bước vào nghề thiết kế từ năm 2020.')}</p>
     <p>{t('Hơn 6 năm qua, mình đi từ website, landing page đến dashboard khách sạn, nền tảng giao dịch P2P và ứng dụng di động. Dự án nào mình cũng bắt đầu từ nghiên cứu người dùng, rồi mới đến giao diện.')}</p>
     <p>{t('Hiện mình làm song song cho hai công ty: Moebit, với các sản phẩm cho ACV và design system, và Lutech, dẫn dắt thiết kế ứng dụng di động. Ở cả hai nơi, mình giữ vai trò chủ chốt trong dự án rebranding, chạy A/B Testing, thiết kế theo chuẩn Accessibility (WCAG) và đánh giá sản phẩm sau khi ra mắt bằng Task Success Rate, Completion Time, Error Rate và Drop-off Rate.')}</p>
     <Licenses />
