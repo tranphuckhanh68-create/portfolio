@@ -22,16 +22,16 @@
   justify-content: center;
 }
 
-.hero .cta {
+:is(.hero, .bio-hero) .cta {
   gap: 16px;
 }
 
-.hero .cta .btn {
+:is(.hero, .bio-hero) .cta .btn {
   min-width: 200px;
 }
 
 /* Nút thứ hai: máy tính là "Xem dự án", mobile là "Gửi một email" */
-.hero .cta [data-open=email] {
+:is(.hero, .bio-hero) .cta [data-open=email] {
   display: none;
 }
 
@@ -78,14 +78,14 @@
     margin: 12px 0 20px;
   }
 
-  .hero .cta {
+  :is(.hero, .bio-hero) .cta {
     gap: 12px;
     flex-wrap: nowrap;
     width: 100%;
     max-width: 420px;
   }
 
-  .hero .cta .btn {
+  :is(.hero, .bio-hero) .cta .btn {
     flex: 1 1 0;
     min-width: 0;
     padding: 0 8px;
@@ -93,11 +93,11 @@
     font-size: clamp(15px, 4.4vw, 18px);
   }
 
-  .hero .cta .black {
+  :is(.hero, .bio-hero) .cta .black {
     display: none;
   }
 
-  .hero .cta [data-open=email] {
+  :is(.hero, .bio-hero) .cta [data-open=email] {
     display: inline-flex;
   }
 

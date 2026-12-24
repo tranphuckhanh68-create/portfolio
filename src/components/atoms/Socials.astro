@@ -1,15 +1,17 @@
 ---
-// Hàng icon mạng xã hội. Icon Google mở popup email.
+// Hàng icon mạng xã hội. hero: kiểu nhỏ ở đầu trang, icon cuối mở popup email.
+// facebook: đầu trang Tiểu sử, thay icon email bằng Facebook (LinkedIn, Facebook, Behance).
 import Icon from './Icon.astro';
 import { LINKS } from '../../data/site';
 import { useI18n } from '../../i18n';
-interface Props { hero?: boolean }
+interface Props { hero?: boolean; facebook?: boolean }
 const { t, l } = useI18n(Astro.url);
-const { hero = false } = Astro.props;
+const { hero = false, facebook = false } = Astro.props;
 ---
 <div class:list={['soc', { hero }]}>
   <a href={LINKS.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn"><Icon name="linkedin" /></a>
+  {facebook && <a href={LINKS.facebook} target="_blank" rel="noopener" aria-label="Facebook"><Icon name="facebook" /></a>}
   <a href={LINKS.behance} target="_blank" rel="noopener" aria-label="Behance"><Icon name="behance" /></a>
-  {hero ? <a href={l('/lien-he')} data-open="email" data-cursor-label={t('Gửi email cho mình')} aria-label={t('Gửi một email')}><Icon name="google" /></a>
-    : <a href={LINKS.facebook} target="_blank" rel="noopener" aria-label="Facebook"><Icon name="facebook" /></a>}
+  {!facebook && (hero ? <a href={l('/lien-he')} data-open="email" data-cursor-label={t('Gửi email cho mình')} aria-label={t('Gửi một email')}><Icon name="google" /></a>
+    : <a href={LINKS.facebook} target="_blank" rel="noopener" aria-label="Facebook"><Icon name="facebook" /></a>)}
 </div>
